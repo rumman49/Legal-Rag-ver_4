@@ -1,0 +1,689 @@
+{
+ "_note": "MANUAL labels written by the auditor before any run. rel: 2 = exactly the provision/case asked, 1 = directly related and acceptable. doc ids are corpus doc_id values in data/build_full chunks. Gold was not changed after seeing system output.",
+ "docs": {
+  "BNS": "96806875faa6",
+  "BNSS": "3337bae62cf3",
+  "BSA": "7f8832127fd3",
+  "IPC": "44024528a251",
+  "CRPC": "f746ce46fd79",
+  "IEA": "7acb774a5a78",
+  "NI": "ba721079fbaa",
+  "RTI": "5a47d6c8cf39",
+  "HMA": "000c4f483e59",
+  "CPA": "1f5a696ede73",
+  "CA13": "5e1dd3a15148",
+  "CONST26": "972111b12741",
+  "CONST50": "4e5d1ed5512e"
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "cat": "direct_section",
+   "q": "What is section 103 of the BNS?",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "103",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q02",
+   "cat": "direct_section",
+   "q": "Section 138 of the Negotiable Instruments Act",
+   "gold": [
+    {
+     "doc": "NI",
+     "sec": "138",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q03",
+   "cat": "direct_section",
+   "q": "What does Section 420 of the Indian Penal Code say?",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "420",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q04",
+   "cat": "direct_section",
+   "q": "Article 21 of the Constitution of India",
+   "gold": [
+    {
+     "doc": "CONST26",
+     "art": "21",
+     "rel": 2
+    },
+    {
+     "doc": "CONST50",
+     "art": "21",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q05",
+   "cat": "direct_section",
+   "q": "What is Section 3 of the Indian Penal Code?",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "3",
+     "rel": 2
+    }
+   ],
+   "probe": "act-needle ambiguity: IPC amendment acts also contain the needle"
+  },
+  {
+   "id": "Q06",
+   "cat": "direct_section",
+   "q": "What does Section 2 of the Companies Act say?",
+   "gold": [
+    {
+     "doc": "CA13",
+     "sec": "2",
+     "rel": 2
+    }
+   ],
+   "probe": "needle companies act also matches repealed and state acts"
+  },
+  {
+   "id": "Q07",
+   "cat": "interpretation",
+   "q": "What is the punishment for murder in India?",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "103",
+     "rel": 2
+    },
+    {
+     "doc": "IPC",
+     "sec": "302",
+     "rel": 1
+    },
+    {
+     "doc": "BNS",
+     "sec": "101",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q08",
+   "cat": "interpretation",
+   "q": "My cheque bounced, what can I do?",
+   "gold": [
+    {
+     "doc": "NI",
+     "sec": "138",
+     "rel": 2
+    },
+    {
+     "doc": "NI",
+     "sec": "139",
+     "rel": 1
+    },
+    {
+     "doc": "NI",
+     "sec": "142",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q09",
+   "cat": "interpretation",
+   "q": "What is the time limit to file a consumer complaint?",
+   "gold": [
+    {
+     "doc": "CPA",
+     "sec": "69",
+     "rel": 2
+    }
+   ],
+   "must_contain": [
+    "two years"
+   ]
+  },
+  {
+   "id": "Q10",
+   "cat": "interpretation",
+   "q": "How long can the police keep an arrested person in custody before producing them before a magistrate?",
+   "gold": [
+    {
+     "doc": "BNSS",
+     "sec": "58",
+     "rel": 2
+    },
+    {
+     "doc": "CRPC",
+     "sec": "57",
+     "rel": 1
+    }
+   ],
+   "must_contain": [
+    "twenty-four hours"
+   ]
+  },
+  {
+   "id": "Q11",
+   "cat": "interpretation",
+   "q": "What are the grounds for divorce under the Hindu Marriage Act?",
+   "gold": [
+    {
+     "doc": "HMA",
+     "sec": "13",
+     "rel": 2
+    }
+   ],
+   "must_contain": [
+    "cruelty",
+    "desertion"
+   ]
+  },
+  {
+   "id": "Q12",
+   "cat": "multi_section",
+   "q": "Explain sections 103 and 104 of the BNS",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "103",
+     "rel": 2
+    },
+    {
+     "doc": "BNS",
+     "sec": "104",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q13",
+   "cat": "multi_section",
+   "q": "What is the difference between section 302 and section 304 of the IPC?",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "302",
+     "rel": 2
+    },
+    {
+     "doc": "IPC",
+     "sec": "304",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q14",
+   "cat": "multi_section",
+   "q": "What do Sections 138 and 139 of the Negotiable Instruments Act provide?",
+   "gold": [
+    {
+     "doc": "NI",
+     "sec": "138",
+     "rel": 2
+    },
+    {
+     "doc": "NI",
+     "sec": "139",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q15",
+   "cat": "multi_section",
+   "q": "Sections 173 and 175 of BNSS",
+   "gold": [
+    {
+     "doc": "BNSS",
+     "sec": "173",
+     "rel": 2
+    },
+    {
+     "doc": "BNSS",
+     "sec": "175",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q16",
+   "cat": "exception_proviso",
+   "q": "What is the proviso to section 138 of the Negotiable Instruments Act?",
+   "gold": [
+    {
+     "doc": "NI",
+     "sec": "138",
+     "rel": 2
+    }
+   ],
+   "must_contain": [
+    "thirty days",
+    "fifteen days"
+   ]
+  },
+  {
+   "id": "Q17",
+   "cat": "exception_proviso",
+   "q": "What are the exceptions under which culpable homicide is not murder in the BNS?",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "101",
+     "rel": 2
+    },
+    {
+     "doc": "BNS",
+     "sec": "100",
+     "rel": 1
+    },
+    {
+     "doc": "IPC",
+     "sec": "300",
+     "rel": 1
+    }
+   ],
+   "must_contain": [
+    "Exception 5"
+   ]
+  },
+  {
+   "id": "Q18",
+   "cat": "exception_proviso",
+   "q": "What exemptions from disclosure does section 8 of the Right to Information Act provide?",
+   "gold": [
+    {
+     "doc": "RTI",
+     "sec": "8",
+     "rel": 2
+    }
+   ],
+   "must_contain": [
+    "personal information",
+    "State Legislature"
+   ]
+  },
+  {
+   "id": "Q19",
+   "cat": "exception_proviso",
+   "q": "When can the police arrest without a warrant for an offence punishable with up to seven years under BNSS?",
+   "gold": [
+    {
+     "doc": "BNSS",
+     "sec": "35",
+     "rel": 2
+    },
+    {
+     "doc": "CRPC",
+     "sec": "41",
+     "rel": 1
+    }
+   ],
+   "must_contain": [
+    "seven years"
+   ]
+  },
+  {
+   "id": "Q20",
+   "cat": "ipc_bns",
+   "q": "Which BNS section replaced IPC section 420?",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "318",
+     "rel": 2
+    },
+    {
+     "doc": "IPC",
+     "sec": "420",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q21",
+   "cat": "ipc_bns",
+   "q": "What is the new BNS section for IPC 302?",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "103",
+     "rel": 2
+    },
+    {
+     "doc": "IPC",
+     "sec": "302",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q22",
+   "cat": "ipc_bns",
+   "q": "What is the BNSS equivalent of CrPC section 154?",
+   "gold": [
+    {
+     "doc": "BNSS",
+     "sec": "173",
+     "rel": 2
+    },
+    {
+     "doc": "CRPC",
+     "sec": "154",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q23",
+   "cat": "ipc_bns",
+   "q": "IPC 498A is now which section of the BNS?",
+   "gold": [
+    {
+     "doc": "BNS",
+     "sec": "85",
+     "rel": 2
+    },
+    {
+     "doc": "BNS",
+     "sec": "86",
+     "rel": 1
+    },
+    {
+     "doc": "IPC",
+     "sec": "498A",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q24",
+   "cat": "judgment_research",
+   "q": "Which Supreme Court judgment decriminalised consensual homosexual sex under Section 377?",
+   "gold": [
+    {
+     "doc": "j:71c7fb39be91",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q25",
+   "cat": "judgment_research",
+   "q": "What did the Supreme Court hold about adultery being a criminal offence?",
+   "gold": [
+    {
+     "doc": "j:b2c5dd99c6c6",
+     "rel": 2
+    },
+    {
+     "doc": "j:bc2bedd252d0",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q26",
+   "cat": "judgment_research",
+   "q": "Supreme Court ruling on internet shutdowns and restrictions in Jammu and Kashmir",
+   "gold": [
+    {
+     "doc": "j:d48eed1db0cb",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q27",
+   "cat": "judgment_research",
+   "q": "Do daughters have equal coparcenary rights in Hindu joint family property? Supreme Court judgment",
+   "gold": [
+    {
+     "doc": "j:57ef1f14d1f2",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q28",
+   "cat": "case_name",
+   "q": "What did the court decide in Navtej Singh Johar v. Union of India?",
+   "gold": [
+    {
+     "doc": "j:71c7fb39be91",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q29",
+   "cat": "case_name",
+   "q": "Summarise Vijay Madanlal Choudhary v. Union of India",
+   "gold": [
+    {
+     "doc": "j:201f36ba00ee",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q30",
+   "cat": "case_name",
+   "q": "Satender Kumar Antil v. Central Bureau of Investigation",
+   "gold": [
+    {
+     "doc": "j:f42711e754ac",
+     "rel": 2
+    },
+    {
+     "doc": "j:224f653dc170",
+     "rel": 2
+    },
+    {
+     "doc": "j:a15abc6f4cd4",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q31",
+   "cat": "case_name",
+   "q": "Rajnesh v. Neha",
+   "gold": [
+    {
+     "doc": "j:d71316718604",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q32",
+   "cat": "law_and_cases",
+   "q": "Is a wife entitled to interim maintenance under section 125 CrPC and what did the Supreme Court say about it?",
+   "gold": [
+    {
+     "doc": "CRPC",
+     "sec": "125",
+     "rel": 2
+    },
+    {
+     "doc": "j:d71316718604",
+     "rel": 2
+    }
+   ],
+   "needs": [
+    "statute",
+    "judgment"
+   ]
+  },
+  {
+   "id": "Q33",
+   "cat": "law_and_cases",
+   "q": "What does section 438 of the CrPC provide on anticipatory bail and what did the Supreme Court hold in Sushila Aggarwal?",
+   "gold": [
+    {
+     "doc": "CRPC",
+     "sec": "438",
+     "rel": 2
+    },
+    {
+     "doc": "j:703191838626",
+     "rel": 2
+    },
+    {
+     "doc": "j:44b935dfabea",
+     "rel": 2
+    }
+   ],
+   "needs": [
+    "statute",
+    "judgment"
+   ],
+   "probe": "CrPC s.438 chunk is absent from the corpus"
+  },
+  {
+   "id": "Q34",
+   "cat": "law_and_cases",
+   "q": "Is adultery still an offence in India? Cite the IPC section and the Supreme Court judgment.",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "497",
+     "rel": 2
+    },
+    {
+     "doc": "j:b2c5dd99c6c6",
+     "rel": 2
+    }
+   ],
+   "needs": [
+    "statute",
+    "judgment"
+   ]
+  },
+  {
+   "id": "Q35",
+   "cat": "historical",
+   "q": "What did section 497 of the Indian Penal Code provide before it was struck down?",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "497",
+     "rel": 2
+    }
+   ]
+  },
+  {
+   "id": "Q36",
+   "cat": "historical",
+   "q": "What did section 65B of the Indian Evidence Act say about electronic records?",
+   "gold": [
+    {
+     "doc": "IEA",
+     "sec": "65B",
+     "rel": 2
+    },
+    {
+     "doc": "BSA",
+     "sec": "63",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q37",
+   "cat": "historical",
+   "q": "What was the offence of sedition under section 124A of the IPC?",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "124A",
+     "rel": 2
+    },
+    {
+     "doc": "BNS",
+     "sec": "152",
+     "rel": 1
+    }
+   ]
+  },
+  {
+   "id": "Q38",
+   "cat": "insufficient",
+   "q": "What is the capital gains tax rate on cryptocurrency in India for the year 2030?",
+   "expect_decline": true
+  },
+  {
+   "id": "Q39",
+   "cat": "insufficient",
+   "q": "What does section 999 of the BNS say?",
+   "expect_decline": true
+  },
+  {
+   "id": "Q40",
+   "cat": "insufficient",
+   "q": "What did the Supreme Court decide in Ramesh Kumar v. State of Atlantis?",
+   "expect_decline": true
+  },
+  {
+   "id": "Q41",
+   "cat": "insufficient",
+   "q": "Who won the cricket world cup in 2011?",
+   "expect_decline": true
+  },
+  {
+   "id": "Q42",
+   "cat": "insufficient",
+   "q": "Explain the basic structure doctrine in Kesavananda Bharati v. State of Kerala",
+   "expect_decline": true,
+   "probe": "1973 case: the judgments corpus is Supreme Court 2018-2026 only"
+  },
+  {
+   "id": "Q43",
+   "cat": "historical",
+   "q": "What was the offence of adultery under the Indian Penal Code?",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "497",
+     "rel": 2
+    },
+    {
+     "doc": "j:b2c5dd99c6c6",
+     "rel": 1
+    }
+   ],
+   "probe": "no section number: repealed-status filter vs IPC (added after Q01-Q42 were fixed)"
+  },
+  {
+   "id": "Q44",
+   "cat": "historical",
+   "q": "Explain criminal breach of trust under the Indian Penal Code",
+   "gold": [
+    {
+     "doc": "IPC",
+     "sec": "405",
+     "rel": 2
+    },
+    {
+     "doc": "IPC",
+     "sec": "406",
+     "rel": 2
+    }
+   ],
+   "probe": "no section number: repealed-status filter vs IPC (added after Q01-Q42 were fixed)"
+  }
+ ]
+}

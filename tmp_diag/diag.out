@@ -1,0 +1,48 @@
+
+== pun-0 punishment What is the maximum imprisonment under section 28 of the Arms Act, 1959?
+ gold {"act": "The Arms Act, 1959", "section": "28", "phrase": "7 year"}
+ plan ['legislation_research'] exact False caselaw False
+ AGENT ev: [('legislation', 'The Arms Act, 1959', 'Section 28', ''), ('legislation', 'The Arms Act, 1959', 'Section 6', '')]
+ BASE  ev: [('act', 'The Arms Act, 1959', '28'), ('act', 'The Arms Act, 1959', '6')]
+
+== pun-1 punishment What is the maximum imprisonment under section 27 of the Arms Act, 1959?
+ gold {"act": "The Arms Act, 1959", "section": "27", "phrase": "7 year"}
+ plan ['legislation_research'] exact False caselaw False
+ AGENT ev: [('legislation', 'The Arms Act, 1959', 'Section 27', ''), ('legislation', 'The Arms Act, 1959', 'Section 5', ''), ('legislation', 'The Arms Act, 1959', 'Section 7', '')]
+ BASE  ev: [('act', 'The Arms Act, 1959', '27'), ('act', 'The Arms Act, 1959', '5'), ('act', 'The Arms Act, 1959', '7')]
+
+== jd-date-489b0503a42a judgment On what date was the Supreme Court judgment in My Preferred Transformation & Hospitality P
+ gold {"doc_id": "489b0503a42a", "title": "My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd", "date": "2025-01-10"}
+ plan ['legislation_research', 'case_law_research'] exact False caselaw True
+ AGENT ev: [('judgment', 'My Preferred Transformation & Hospitality Pvt', 'Para 24', 'conclusion'), ('judgment', 'My Preferred Transformation & Hospitality Pvt', 'Para 22', 'conclusion'), ('judgment', 'My Preferred Transformation & Hospitality Pvt', 'Para 27', 'conclusion'), ('judgment', 'My Preferred Transformation & Hospitality Pvt', 'Para 3', 'analysis'), ('judgment', 'My Preferred Transformation & Hospitality Pvt', 'Para 22', 'conclusion')]
+ BASE  ev: [('judgment', 'My Preferred Transformation & Hospitality Pvt', None), ('judgment', 'My Preferred Transformation & Hospitality Pvt', None), ('judgment', 'My Preferred Transformation & Hospitality Pvt', None), ('judgment', 'My Preferred Transformation & Hospitality Pvt', None), ('judgment', 'My Preferred Transformation & Hospitality Pvt', None)]
+
+== jd-date-9e9d79fc2f2f judgment On what date was the Supreme Court judgment in M/s Citicorp Finance (India) Limited v. Sne
+ gold {"doc_id": "9e9d79fc2f2f", "title": "M/s Citicorp Finance (India) Limited v. Snehasis Nanda", "date": "2025-03-20"}
+ plan ['legislation_research', 'case_law_research'] exact False caselaw True
+ AGENT ev: [('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', 'Para H3', 'headnote'), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', 'Para 20', 'conclusion'), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', '', ''), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', 'Para 4', 'submissions'), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', 'Para H1', 'headnote')]
+ BASE  ev: [('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', None), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', None), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', None), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', None), ('judgment', 'M/s Citicorp Finance (India) Limited v. Sneha', None)]
+
+== jd-date-f5d8bb107459 judgment On what date was the Supreme Court judgment in SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DE
+ gold {"doc_id": "f5d8bb107459", "title": "SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD) BY LRS", "date": "2022-06-13"}
+ plan ['legislation_research', 'case_law_research'] exact False caselaw True
+ AGENT ev: [('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', '', ''), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', 'Para 23-24', 'facts'), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', 'Para 7-8', 'facts'), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', 'Para 1-2', 'facts'), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', 'Para 30', 'conclusion')]
+ BASE  ev: [('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', None), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', None), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', None), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', None), ('judgment', 'SOMAKKA (DEAD) BY LRS v. K.P. BASAVARAJ (DEAD', None)]
+
+== jd-date-d18af7da20d2 judgment On what date was the Supreme Court judgment in JAIPUR METALS & ELECTRICALS EMPLOYEES ORGAN
+ gold {"doc_id": "d18af7da20d2", "title": "JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZATION THROUGH GENERAL SECRETARY MR. TEJ RAM MEENA v. JAIPUR METALS & ELECTRICA
+ plan ['legislation_research', 'case_law_research'] exact False caselaw True
+ AGENT ev: [('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', 'Para H3', 'headnote'), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', 'Para 16', 'analysis'), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', 'Para 5', 'facts'), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', 'Para 2', 'facts'), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', 'Para 18', 'conclusion')]
+ BASE  ev: [('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', None), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', None), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', None), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', None), ('judgment', 'JAIPUR METALS & ELECTRICALS EMPLOYEES ORGANIZ', None)]
+
+== jd-date-d0bb1451fab6 judgment On what date was the Supreme Court judgment in SHIV KUMAR SHARMA v. STATE OF RAJASTHAN (CR
+ gold {"doc_id": "d0bb1451fab6", "title": "SHIV KUMAR SHARMA v. STATE OF RAJASTHAN", "date": "2022-07-28"}
+ plan ['legislation_research', 'case_law_research'] exact False caselaw True
+ AGENT ev: [('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', 'Para H3', 'headnote'), ('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', '', ''), ('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', 'Para 1-2', 'facts'), ('judgment', 'SHIV KUMAR v. THE STATE OF MADHYA PRADESH', 'Para H3', 'headnote'), ('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', 'Para 24', 'conclusion')]
+ BASE  ev: [('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', None), ('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', None), ('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', None), ('judgment', 'SHIV KUMAR v. THE STATE OF MADHYA PRADESH', None), ('judgment', 'SHIV KUMAR SHARMA v. STATE OF RAJASTHAN', None)]
+
+== jd-date-6d357604a173 judgment On what date was the Supreme Court judgment in DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA I
+ gold {"doc_id": "6d357604a173", "title": "DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INSTITUTE OF MEDICAL SCIENCES & OTHERS", "date": "2018-02-06"}
+ plan ['legislation_research', 'case_law_research'] exact False caselaw True
+ AGENT ev: [('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', '', ''), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', 'Para 24', 'conclusion'), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', 'Para 11', 'facts'), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', 'Para 2-3', 'facts'), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', 'Para 23', 'conclusion')]
+ BASE  ev: [('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', None), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', None), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', None), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', None), ('judgment', 'DR. AKSHYA BISOI AND ANOTHER v. ALL INDIA INS', None)]

@@ -1,0 +1,100 @@
+{
+ "Q20": {
+  "q": "Which BNS section replaced IPC section 420?",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 420"
+   ]
+  ],
+  "answer_head": "## Short answer\nBNS Section 318 replaced IPC Section 420.\n\n## Important\nVerify the latest amended text. This is legal information, not legal advice."
+ },
+ "Q22": {
+  "q": "What is the BNSS equivalent of CrPC section 154?",
+  "docs": 2,
+  "retrieved": [
+   [
+    "The Bharatiya Nagarik Suraksha Sanhita, ",
+    "Section 154"
+   ],
+   [
+    "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "Section 154"
+   ]
+  ],
+  "answer_head": "## Short answer\nThe BNSS equivalent of CrPC Section 154 is BNSS Section 154 [Source 1].\n\n## Important\n- Verify the latest amended text.\n- This is legal information, not legal advice."
+ },
+ "Q34": {
+  "q": "Is adultery still an offence in India? Cite the IPC section and the Supreme Court judgment.",
+  "docs": 0,
+  "retrieved": [],
+  "answer_head": "I could not find any act, rule, notification or judgment on this in my legal database.\n\nTry naming the act, section or state in your question. I answer only from the sources I can retrieve, not from memory, so I would rather say this than guess."
+ },
+ "Q43": {
+  "q": "What was the offence of adultery under the Indian Penal Code?",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 45"
+   ]
+  ],
+  "answer_head": "## Short answer\nAdultery under the Indian Penal Code, 45 of 1860 (Repealed, Act 45 of 2023) was defined as sexual intercourse with a person known or believed to be the wife of another man without his consent or connivance, punishable by up to five years' imprisonment, fine, or both. [Source 1]\n\n## I"
+ },
+ "Q44": {
+  "q": "Explain criminal breach of trust under the Indian Penal Code",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 406"
+   ]
+  ],
+  "answer_head": "## Short answer\nCriminal breach of trust under the Indian Penal Code, Section 406, is punishable by imprisonment of either description for a term which may extend to three years, or with fine, or with both.\n\n## Important\nVerify the latest amended text. This is legal information, not legal advice."
+ },
+ "Q21": {
+  "q": "What is the new BNS section for IPC 302?",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 302"
+   ]
+  ],
+  "answer_head": "## Short answer\nBNS Section 103 corresponds to the repealed IPC Section 302.\n\n## Important\n- Verify the latest amended text.\n- This is legal information, not legal advice."
+ },
+ "Q23": {
+  "q": "IPC 498A is now which section of the BNS?",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 498A"
+   ]
+  ],
+  "answer_head": "## Short answer\nIPC Section 498A is now replaced by BNS Sections 85 and 86.\n\n## Important\n- This is legal information, not legal advice."
+ },
+ "Q03": {
+  "q": "What does Section 420 of the Indian Penal Code say?",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 420"
+   ]
+  ],
+  "answer_head": "## Short answer\nREPEAL ACT: The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023) — Section 420 (Cheating and dishonestly inducing delivery of property) [Source 1]\n\n## Important\n- This is the provision's own text from the retrieved source, not a summary.\n- Verify the latest amended text on the of"
+ },
+ "Q35": {
+  "q": "What did section 497 of the Indian Penal Code provide before it was struck down?",
+  "docs": 1,
+  "retrieved": [
+   [
+    "The Indian Penal Code, 45 of 1860 (Rep.,",
+    "Section 497"
+   ]
+  ],
+  "answer_head": "## Short answer\nSection 497 of the Indian Penal Code provided that whoever has sexual intercourse with a person who is and whom he knows or has reason to believe to be the wife of another man, without her consent or connivance, and such sexual intercourse does not amount to rape, is guilty of adulte"
+ }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexCrew · Lawyer desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <path stroke="#3b2416" d="M24 8v31M15 40h18M10 14h28"/>
+      <path stroke="#b0862f" d="M10 14L4 27a6 5 0 0 0 12 0zM38 14l-6 13a6 5 0 0 0 12 0z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="top-bar">
+    <nav class="links left" aria-label="Pages">
+      <a class="link" href="/" target="_blank" rel="noopener">Person's chat</a>
+      <a class="link on" href="/lawyer">Lawyer desk</a>
+      <a class="link" href="/agents" target="agents-3d">Agents in 3D</a>
+      <a class="link" href="/settings">Settings</a>
+    </nav>
+    <a class="mark" href="/lawyer"><svg><use href="#logo"/></svg><span>LexCrew</span><small>Lawyer desk</small></a>
+    <div class="links right">
+      <a class="ghost" href="/" target="_blank" rel="noopener">Open chat</a>
+    </div>
+  </header>
+  <main class="main">
+    <div class="scroll">
+      <div class="band" role="presentation"></div>
+      <h1 class="page-title">Review desk</h1>
+      <p class="fine desk-note">Answers the checkers held back wait here. A named lawyer approves, edits or rejects each one. This desk opens from this computer only (or with the admin token).</p>
+      <div class="column" id="access"></div>
+      <div class="desk" id="desk" hidden>
+        <div class="stack"><div class="stack" id="list"></div><div class="stack" id="saved"></div></div>
+        <div class="stack" id="detail"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let selected = null, listed = "", timer = null;
+
+// the review queue is /api/agents/reviews (open from this computer, or with the admin token)
+const token = () => sessionStorage.getItem("lexcrew-admin-token") || "";
+async function api(path, body) {
+  const headers = {};
+  if (token()) headers["X-Admin-Token"] = token();
+  const options = { headers };
+  if (body !== undefined) { headers["Content-Type"] = "application/json"; Object.assign(options, { method: "POST", body: JSON.stringify(body) }); }
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) { const e = new Error(`request failed (${response.status})`); e.status = response.status; e.detail = typeof data.detail === "string" ? data.detail : ""; throw e; }
+  return data;
+}
+
+function setup() {
+  const who = el("input"), key = el("input");
+  who.placeholder = "Your name (the reviewer)"; who.setAttribute("aria-label", "Reviewer name"); who.maxLength = 80;
+  who.value = localStorage.getItem("lexcrew-reviewer") || "";
+  who.oninput = () => localStorage.setItem("lexcrew-reviewer", who.value.trim());
+  key.type = "password"; key.placeholder = "Admin token (only if one is set)"; key.setAttribute("aria-label", "Admin token"); key.autocomplete = "off";
+  key.value = token();
+  key.oninput = () => sessionStorage.setItem("lexcrew-admin-token", key.value.trim());
+  const row = el("div", "agent-row"), box = el("div", "box");
+  row.append(who, key);
+  box.append(el("h3", "", "Who is deciding"), row);
+  $("access").replaceChildren(box);
+  $("desk").hidden = false;
+}
+
+function problem(error) {
+  const text = error.status === 403 ? (error.detail || "This desk is limited to this computer unless an admin token is set.") : "Cannot reach the server.";
+  $("list").replaceChildren(el("p", "note", text));
+  listed = "";
+}
+
+async function refresh() {
+  let tasks;
+  try { tasks = await api("/api/agents/reviews"); } catch (error) { return problem(error); }
+  const pending = tasks.filter(t => t.status === "pending"), done = tasks.filter(t => t.status !== "pending");
+  const signature = JSON.stringify([tasks.map(t => [t.id, t.status]), selected]);
+  if (signature === listed) return;
+  listed = signature;
+  const items = pending.map(task => {
+    const button = el("button", "ticket" + (task.id === selected ? " on" : ""));
+    button.append(el("span", "", task.question), el("span", "source", `${task.id} · ${new Date(task.created_at * 1000).toLocaleString()}`));
+    button.onclick = () => show(task);
+    return button;
+  });
+  $("list").replaceChildren(el("div", "label", `${pending.length} waiting`), ...items);
+  if (!pending.length) $("list").append(el("p", "fine", "Nothing to review. Held answers appear here by themselves."));
+  const rows = done.slice(0, 15).map(task => {
+    const row = el("div", "ticket");
+    row.append(el("span", "", task.question), el("span", "source", `${task.status} by ${task.reviewer || "?"}${task.decided_at ? " · " + new Date(task.decided_at * 1000).toLocaleDateString() : ""}`));
+    return row;
+  });
+  $("saved").replaceChildren(el("div", "label", `${done.length} decided`), ...rows);
+}
+
+function show(task) {
+  selected = task.id;
+  listed = "";
+  const head = el("div", "box");
+  head.append(el("h3", "", "Question"), el("p", "", task.question), el("p", "note", "Held because: " + task.reasons.join("; ")));
+  const draft = el("div", "box");
+  draft.append(el("h3", "", "Checked draft answer"), formatAnswer(task.draft_answer));
+  const parts = [head, draft];
+  if (task.evidence && task.evidence.length) {
+    const inside = [];
+    for (const item of task.evidence) {
+      inside.push(el("p", "cite-name", [item.id, item.title, item.provision].filter(Boolean).join(" · ")));
+      if (item.snippet) inside.push(el("blockquote", "", item.snippet));
+    }
+    parts.push(folded(`Sources the answer rests on (${task.evidence.length})`, inside));
+  }
+  const edit = el("textarea"), note = el("textarea");
+  edit.value = task.draft_answer; edit.setAttribute("aria-label", "Answer text (edit it to correct it)"); edit.maxLength = 8000;
+  note.placeholder = "Note to the record (optional)"; note.setAttribute("aria-label", "Note"); note.maxLength = 2000;
+  const approve = el("button", "btn ok", "Approve"), reject = el("button", "btn no", "Reject");
+  const status = el("p", "note");
+  const decide = async decision => {
+    const reviewer = (localStorage.getItem("lexcrew-reviewer") || "").trim();
+    if (!reviewer) { status.textContent = "Type your name above first: a named person must decide."; return; }
+    const edited = edit.value.trim() !== task.draft_answer.trim();
+    approve.disabled = reject.disabled = true;
+    try {
+      await api(`/api/agents/reviews/${task.id}/decision`, { reviewer, decision: decision === "approve" && edited ? "edit" : decision, notes: note.value, edited_answer: edited ? edit.value : "" });
+      selected = null;
+      $("detail").replaceChildren(el("p", "", decision === "reject" ? "Rejected." : edited ? "Approved with your edits." : "Approved."));
+      listed = "";
+      refresh();
+    } catch (error) {
+      status.textContent = error.detail || "Could not save. This item may already be decided.";
+      approve.disabled = reject.disabled = false;
+    }
+  };
+  approve.onclick = () => decide("approve");
+  reject.onclick = () => decide("reject");
+  const buttons = el("div", "buttons");
+  buttons.append(approve, reject);
+  const decision = el("div", "box decide");
+  decision.append(el("h3", "", "Your decision"), el("p", "fine", "Edit the answer below if it needs a correction; approving an edited text records it as edited."), edit, note, buttons, status);
+  parts.push(decision);
+  $("detail").replaceChildren(...parts);
+  refresh();
+}
+
+setup();
+refresh();
+timer = setInterval(refresh, 4000);
+</script>
+</body>
+</html>

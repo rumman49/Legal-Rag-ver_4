@@ -1,0 +1,644 @@
+{
+ "bns_theft": {
+  "question": "What is the punishment for theft under section 303 of the BNS?",
+  "run_id": "ba295ae058b4",
+  "status": "completed",
+  "seconds": 14.2,
+  "llm_calls": 1,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "run_completed",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 28,
+  "token_events": 2,
+  "agents_started": [
+   "legislation_research",
+   "legal_analysis",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "Here A, though he may have committed criminal trespass and assault, has not committed theft, in as much as what he did was not done dishonestly."
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "(k) Again, if A, having pawned his watch to Z, takes it out of Z’s possession without Z’s consent, not having paid what he borrowed on the watch, he commits theft, though the watch is his own property in as much as he takes it dishonestly."
+   },
+   {
+    "status": "rejected",
+    "basis": [],
+    "coverage": 0.83,
+    "text": "The punishment for theft under section 303 of the BNS is imprisonment for not less than six months and/or fine."
+   }
+  ],
+  "rejected": [
+   {
+    "text": "The punishment for theft under section 303 of the BNS is imprisonment for not less than six months and/or fine.",
+    "reasons": [
+     "numbers not in cited evidence: ['6']"
+    ]
+   }
+  ],
+  "compliance_flags": [
+   "1 drafted claim(s) rejected as unsupported and 0 held back as needing further verification; none of them is in the answer.",
+   "The question asks about punishment, but no verified statement of the punishment was found in the retrieved text."
+  ],
+  "review_reasons": [],
+  "citations": [
+   "The Bharatiya Nyaya Sanhita, 2023 — Section 303"
+  ],
+  "answer": "- Here A, though he may have committed criminal trespass and assault, has not committed theft, in as much as what he did was not done dishonestly. [E1]\n- (k) Again, if A, having pawned his watch to Z, takes it out of Z’s possession without Z’s consent, not having paid what he borrowed on the watch, he commits theft, though the watch is his own property in as much as he takes it dishonestly. [E1]\n- Note: 1 drafted statement(s) could not be verified against the sources and were left out.\n- Note: The question asks about punishment, but no verified statement of the punishment was found in the retrieved text."
+ },
+ "puttaswamy_privacy": {
+  "question": "What did the Supreme Court hold in Puttaswamy about the right to privacy?",
+  "run_id": "7d6fa2ee1c1b",
+  "status": "awaiting_review",
+  "seconds": 56.1,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "human_review_required",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_awaiting_review",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 55,
+  "token_events": 18,
+  "agents_started": [
+   "legislation_research",
+   "case_law_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "paraphrase"
+    ],
+    "coverage": 1.0,
+    "text": "The Court held that the right to privacy is an integral part of both 'life' and 'personal liberty' under Article 21, and is intended to enable the rights bearer to develop her potential to the fullest extent made possible only in consonance with the constitutional values expressed in the Preamble as well as across Part III."
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "paraphrase"
+    ],
+    "coverage": 0.67,
+    "text": "The Court held that the right to privacy is a constitutionally protected right flowing from Article 21, and inbuilt in this right to privacy is the right to live with dignity, which is a postulate of right to privacy."
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [
+   "Case-law statements come from retrieved judgment text; confirm the citation in an official report."
+  ],
+  "review_reasons": [
+   "Unresolved high-severity objection: The claim does not accurately reflect the Supreme Court's holding regarding the right to privacy in Puttaswamy."
+  ],
+  "citations": [
+   "JUSTICE K. S. PUTTASWAMY (RETD.) v. UNION OF INDIA & ORS — Para 448",
+   "JUSTICE K. S. PUTTASWAMY (RETD.) v. UNION OF INDIA & ORS — Para 100"
+  ],
+  "answer": "PROVISIONAL DRAFT — NOT APPROVED. A human lawyer must review this before it is relied on.\n\n- The Court held that the right to privacy is an integral part of both 'life' and 'personal liberty' under Article 21, and is intended to enable the rights bearer to develop her potential to the fullest extent made possible only in consonance with the constitutional values expressed in the Preamble as well as across Part III. [E1]\n- The Court held that the right to privacy is a constitutionally protected right flowing from Article 21, and inbuilt in this right to privacy is the right to live with dignity, which is a postulate of right to privacy. [E3]"
+ },
+ "article19_speech": {
+  "question": "Which Supreme Court judgments explain freedom of speech under Article 19?",
+  "run_id": "0cc9463b3d69",
+  "status": "completed",
+  "seconds": 19.8,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_completed",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 42,
+  "token_events": 4,
+  "agents_started": [
+   "legislation_research",
+   "case_law_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote"
+    ],
+    "coverage": 0.57,
+    "text": "The Supreme Court judgments explain freedom of speech under Article 19."
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [
+   "E2 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal.",
+   "Opposing counsel noted: The draft claims are based on a misinterpretation of the evidence provided. The evidence only contains the text of Article 19 of the Constitution of India, with",
+   "The question asks for judgments, but no judgment could be verified for it; none is cited and none is inferred.",
+   "No judgments were found for this question."
+  ],
+  "review_reasons": [],
+  "citations": [
+   "The Constitution of India in English 2026 — Article 19",
+   "THE CONSTITUTION OF INDIA — Article 19"
+  ],
+  "answer": "- The Supreme Court judgments explain freedom of speech under Article 19. [E1, E2]\n- Note: E2 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal.\n- Note: The question asks for judgments, but no judgment could be verified for it; none is cited and none is inferred.\n- Note: No judgments were found for this question."
+ },
+ "bank_fraud_cbt": {
+  "question": "A bank employee misappropriated customer deposits. What is criminal breach of trust under the BNS?",
+  "run_id": "c10c125840c7",
+  "status": "awaiting_review",
+  "seconds": 24.4,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "human_review_required",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_awaiting_review",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 45,
+  "token_events": 12,
+  "agents_started": [
+   "legislation_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 0.83,
+    "text": "Criminal breach of trust under the BNS includes misappropriating or converting property to one's own use, or using property in violation of a legal contract or direction of law."
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [],
+  "review_reasons": [
+   "Unresolved high-severity objection: The claim does not account for the exceptions provided in the legislation, such as the employer's deduction of employee contributions and the warehouse-keeper's",
+   "Unresolved high-severity objection: The claim overstates the quote by including the phrase 'or wilfully suffers any other person so to do' which is not part of the core definition of criminal brea"
+  ],
+  "citations": [
+   "The Bharatiya Nyaya Sanhita, 2023 — Section 316"
+  ],
+  "answer": "PROVISIONAL DRAFT — NOT APPROVED. A human lawyer must review this before it is relied on.\n\n- Criminal breach of trust under the BNS includes misappropriating or converting property to one's own use, or using property in violation of a legal contract or direction of law. [E1]"
+ },
+ "pmla": {
+  "question": "How does the Prevention of Money Laundering Act apply to proceeds of a bank fraud?",
+  "run_id": "b9b70d8d140e",
+  "status": "completed",
+  "seconds": 24.3,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_completed",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 43,
+  "token_events": 10,
+  "agents_started": [
+   "legislation_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 0.93,
+    "text": "The Prevention of Money-Laundering Act applies to proceeds of crime including its concealment, possession, acquisition, use, and projecting or claiming as untainted property."
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [
+   "E3 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal.",
+   "Opposing counsel noted: The Prevention of Money-Laundering Act does not explicitly mention 'projecting or claiming as untainted property' as a process or activity connected with procee"
+  ],
+  "review_reasons": [],
+  "citations": [
+   "The Prevention of Money-Laundering Act, 2002 — Section 3"
+  ],
+  "answer": "- The Prevention of Money-Laundering Act applies to proceeds of crime including its concealment, possession, acquisition, use, and projecting or claiming as untainted property. [E3]\n- Note: E3 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal."
+ },
+ "private_defence": {
+  "question": "When does the right of private defence extend to causing death under the BNS?",
+  "run_id": "c116880f48a0",
+  "status": "completed",
+  "seconds": 24.3,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_completed",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 46,
+  "token_events": 13,
+  "agents_started": [
+   "legislation_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "The right of private defence of body extends to causing death under Section 38 of the Bharatiya Nyaya Sanhita, 2023"
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "The right of private defence of body does not extend to causing death under Section 39 of the Bharatiya Nyaya Sanhita, 2023"
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [
+   "Opposing counsel noted: Section 38 does not explicitly extend the right of private defence of body to causing death, only to other harms. The right of private defence of body does not "
+  ],
+  "review_reasons": [],
+  "citations": [
+   "The Bharatiya Nyaya Sanhita, 2023 — Section 38",
+   "The Bharatiya Nyaya Sanhita, 2023 — Section 39"
+  ],
+  "answer": "- The right of private defence of body extends to causing death under Section 38 of the Bharatiya Nyaya Sanhita, 2023. [E1]\n- The right of private defence of body does not extend to causing death under Section 39 of the Bharatiya Nyaya Sanhita, 2023. [E3]"
+ },
+ "false_arrest_bribery": {
+  "question": "Police arrested me without a reason and asked for a bribe, what are my remedies?",
+  "run_id": "62187a71fa95",
+  "status": "declined",
+  "seconds": 14.2,
+  "llm_calls": 0,
+  "event_types": [
+   "completed",
+   "handoff",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "run_completed",
+   "run_started",
+   "skipped",
+   "started",
+   "waiting"
+  ],
+  "events": 17,
+  "token_events": 0,
+  "agents_started": [
+   "legislation_research"
+  ],
+  "claim_audit": [],
+  "rejected": [],
+  "compliance_flags": [],
+  "review_reasons": [],
+  "citations": [],
+  "answer": "Mere legal database mein aapke is sawaal se jude koi kanoon, rules, notification ya judgment nahi mile.\n\nKripya Act ka naam, section ya state batakar dobara poochhiye. Main andaaze se jawab nahi deta, sirf uplabdh sources ke aadhar par; zarurat ho toh kisi advocate se salah lein."
+ },
+ "dk_basu": {
+  "question": "What are the D.K. Basu guidelines on arrest?",
+  "run_id": "dd37ae559c5f",
+  "status": "awaiting_review",
+  "seconds": 39.5,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "human_review_required",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_awaiting_review",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 75,
+  "token_events": 38,
+  "agents_started": [
+   "legislation_research",
+   "case_law_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "The particulars of all such police personnel who handle interrogation of the arrestee must be recorded in a register."
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "A person who has been arrested or detained and is being held in custody in a police station or interrogation center or other lock-up, shall be entitled to have one friend or relative or other person known to him or having interest in his welfare being informed, as soon as practicable, that he has been arrested and is being detained at the particular place."
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "The time, place of arrest and venue of custody of an arrestee must be notified by the police where the next friend or relative of the arrestee lives outside the district or town through th"
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [
+   "Case-law statements come from retrieved judgment text; confirm the citation in an official report."
+  ],
+  "review_reasons": [
+   "Unresolved high-severity objection: The claim about the police officer preparing a memo of arrest and attesting it by a witness is not supported by the evidence. The evidence only mentions the mem",
+   "Unresolved high-severity objection: The claim about the police officer preparing a memo of arrest and attesting it by a witness is not supported by the evidence. The evidence only mentions the mem",
+   "Unresolved high-severity objection: The claim about the police officer preparing a memo of arrest and attesting it by a witness is not supported by the evidence. The evidence only mentions the mem",
+   "Unresolved high-severity objection: The claim about the police officer preparing a memo of arrest and attesting it by a witness is not supported by the evidence. The evidence only mentions the mem",
+   "Unresolved high-severity objection: The claim about the police officer preparing a memo of arrest and attesting it by a witness is not supported by the evidence. The evidence only mentions the mem",
+   "Unresolved high-severity objection: The claim about the time, place of arrest and venue of custody being notified by the police is not supported by the evidence. The evidence only mentions the tim"
+  ],
+  "citations": [
+   "DR. ASHWANI KUMAR v. UNION OF INDIA AND ANOTHER — Para 37",
+   "SOCIAL ACTION FORUM FOR MANAV ADHIKAR AND ANOTHER v. UNION OF INDIA MINISTRY OF LAW AND JU",
+   "DR. SUBHASH KASHINATH MAHAJAN v. THE STATE OF MAHARASHTRA AND ANR — Para 37"
+  ],
+  "answer": "PROVISIONAL DRAFT — NOT APPROVED. A human lawyer must review this before it is relied on.\n\n- The particulars of all such police personnel who handle interrogation of the arrestee must be recorded in a register. [E1, E2, E3]\n- A person who has been arrested or detained and is being held in custody in a police station or interrogation center or other lock-up, shall be entitled to have one friend or relative or other person known to him or having interest in his welfare being informed, as soon as practicable, that he has been arrested and is being detained at the particular place. [E1, E2, E3]\n- The time, place of arrest and venue of custody of an arrestee must be notified by the police where the next friend or relative of the arrestee lives outside the district or town through th. [E1]"
+ },
+ "arnesh_kumar": {
+  "question": "What did Arnesh Kumar say about unnecessary arrest?",
+  "run_id": "8799ce5906d5",
+  "status": "awaiting_review",
+  "seconds": 29.4,
+  "llm_calls": 3,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "human_review_required",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "revision_done",
+   "revision_started",
+   "run_awaiting_review",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 51,
+  "token_events": 14,
+  "agents_started": [
+   "case_law_research",
+   "legislation_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "Arnesh Kumar observed that arrest is considered a tool for harassment and oppression."
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "Arnesh Kumar observed that the drastic power of arrest is to be exercised with caution."
+   }
+  ],
+  "rejected": [],
+  "compliance_flags": [
+   "Case-law statements come from retrieved judgment text; confirm the citation in an official report."
+  ],
+  "review_reasons": [
+   "Unresolved high-severity objection: The claim that 'Arnesh Kumar observed that arrest brings humiliation, curtails freedom and casts scars forever.' is not supported by the evidence. The relevant ",
+   "Unresolved high-severity objection: The claim that 'Arnesh Kumar observed that the drastic power of arrest is to be exercised with caution.' is not supported by the evidence. The relevant quote is",
+   "Unresolved high-severity objection: The claim that 'Arnesh Kumar observed that arrest is considered a tool for harassment and oppression.' is not supported by the evidence. The relevant quote is '"
+  ],
+  "citations": [
+   "DR. SUBHASH KASHINATH MAHAJAN v. THE STATE OF MAHARASHTRA AND ANR — Para H3"
+  ],
+  "answer": "PROVISIONAL DRAFT — NOT APPROVED. A human lawyer must review this before it is relied on.\n\n- Arnesh Kumar observed that arrest is considered a tool for harassment and oppression. [E1]\n- Arnesh Kumar observed that the drastic power of arrest is to be exercised with caution. [E1]"
+ },
+ "personal_liberty": {
+  "question": "How does Article 21 protect personal liberty?",
+  "run_id": "911f26004ce5",
+  "status": "completed",
+  "seconds": 14.2,
+  "llm_calls": 2,
+  "event_types": [
+   "completed",
+   "draft_ready",
+   "handoff",
+   "model_started",
+   "model_token",
+   "plan_created",
+   "plan_started",
+   "queued",
+   "retrieval_completed",
+   "run_completed",
+   "run_started",
+   "skipped",
+   "started",
+   "verification_completed",
+   "waiting"
+  ],
+  "events": 34,
+  "token_events": 5,
+  "agents_started": [
+   "legislation_research",
+   "legal_analysis",
+   "opposing_counsel",
+   "citation_checker",
+   "compliance"
+  ],
+  "claim_audit": [
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "Protection of life and personal liberty.—No person shall be deprived of his life or personal liberty except according to procedure established by law."
+   },
+   {
+    "status": "verified",
+    "basis": [
+     "quote",
+     "wording"
+    ],
+    "coverage": 1.0,
+    "text": "Protection of life and personal liberty.—No person shall be deprived of his life or personal liberty except according to procedure established by law."
+   },
+   {
+    "status": "needs_check",
+    "basis": [
+     "negation"
+    ],
+    "coverage": 0.64,
+    "text": "Article 21 protects personal liberty by ensuring no one can be deprived of life or personal liberty without following a law-based procedure"
+   }
+  ],
+  "rejected": [
+   {
+    "text": "Article 21 protects personal liberty by ensuring no one can be deprived of life or personal liberty without following a law-based procedure",
+    "reasons": [
+     "claim is negated (['without']) but the cited evidence is not"
+    ]
+   }
+  ],
+  "compliance_flags": [
+   "0 drafted claim(s) rejected as unsupported and 1 held back as needing further verification; none of them is in the answer.",
+   "E2 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal."
+  ],
+  "review_reasons": [],
+  "citations": [
+   "The Constitution of India in English 2026 — Article 21",
+   "THE CONSTITUTION OF INDIA — Article 21"
+  ],
+  "answer": "- Protection of life and personal liberty.—No person shall be deprived of his life or personal liberty except according to procedure established by law. [E1]\n- Protection of life and personal liberty.—No person shall be deprived of his life or personal liberty except according to procedure established by law. [E2]\n- Note: 1 drafted statement(s) could not be verified against the sources and were left out.\n- Note: E2 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal."
+ }
+}

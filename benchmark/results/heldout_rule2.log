@@ -1,0 +1,143 @@
+40 held-out questions
+[agents_new 1/40] punishment full       14.9s
+[agents_new 2/40] punishment partial    12.8s
+[agents_new 3/40] punishment full       14.0s
+[agents_new 4/40] punishment full        4.4s
+[agents_new 5/40] punishment full        4.1s
+[agents_new 6/40] punishment full        4.7s
+[agents_new 7/40] punishment full        4.5s
+[agents_new 8/40] punishment full        4.2s
+[agents_new 9/40] punishment full        5.2s
+[agents_new 10/40] punishment full       11.2s
+[agents_new 11/40] punishment full       16.1s
+[agents_new 12/40] punishment full       12.4s
+[agents_new 13/40] punishment full       13.4s
+[agents_new 14/40] punishment full       12.9s
+[agents_new 15/40] punishment full       12.6s
+[agents_new 16/40] punishment full       14.0s
+[agents_new 17/40] punishment full       11.2s
+[agents_new 18/40] punishment full       11.9s
+[agents_new 19/40] punishment full       12.5s
+[agents_new 20/40] punishment full       12.6s
+[agents_new 21/40] judgment   full      124.4s
+[agents_new 22/40] judgment   full       21.9s
+[agents_new 23/40] judgment   full       23.7s
+[agents_new 24/40] judgment   incorrect  27.5s
+[agents_new 25/40] judgment   full       19.2s
+[agents_new 26/40] judgment   full       24.5s
+[agents_new 27/40] judgment   full       30.3s
+[agents_new 28/40] judgment   full       14.2s
+[agents_new 29/40] judgment   full       29.0s
+[agents_new 30/40] judgment   full       27.1s
+[agents_new 31/40] lay        full       20.8s
+[agents_new 32/40] lay        full       24.9s
+[agents_new 33/40] lay        full       21.8s
+[agents_new 34/40] lay        full       24.1s
+[agents_new 35/40] lay        full       26.6s
+[agents_new 36/40] lay        full       42.6s
+[agents_new 37/40] lay        full       39.2s
+[agents_new 38/40] lay        incorrect  28.5s
+[agents_new 39/40] lay        incorrect  20.8s
+[agents_new 40/40] lay        full       31.9s
+{
+ "baseline": {
+  "n": 40,
+  "full": 37,
+  "fully_correct_pct": 92.5,
+  "partial": 1,
+  "incorrect": 2,
+  "by_category": {
+   "judgment": {
+    "n": 10,
+    "full": 9
+   },
+   "lay": {
+    "n": 10,
+    "full": 8
+   },
+   "punishment": {
+    "n": 20,
+    "full": 20
+   }
+  },
+  "citation_support_pct": 97.4,
+  "human_review_pct": 0.0,
+  "declined_pct": 2.5,
+  "avg_latency_s": 9.2,
+  "median_latency_s": 9.1,
+  "avg_llm_calls": 0.97
+ },
+ "agents_old": {
+  "n": 40,
+  "full": 32,
+  "fully_correct_pct": 80.0,
+  "partial": 2,
+  "incorrect": 6,
+  "by_category": {
+   "judgment": {
+    "n": 10,
+    "full": 9
+   },
+   "lay": {
+    "n": 10,
+    "full": 7
+   },
+   "punishment": {
+    "n": 20,
+    "full": 16
+   }
+  },
+  "citation_support_pct": 97.1,
+  "human_review_pct": 10.0,
+  "declined_pct": 12.5,
+  "avg_latency_s": 16.7,
+  "median_latency_s": 14.2,
+  "avg_llm_calls": 2.73
+ },
+ "agents_new": {
+  "n": 40,
+  "full": 36,
+  "fully_correct_pct": 90.0,
+  "partial": 1,
+  "incorrect": 3,
+  "by_category": {
+   "judgment": {
+    "n": 10,
+    "full": 9
+   },
+   "lay": {
+    "n": 10,
+    "full": 8
+   },
+   "punishment": {
+    "n": 20,
+    "full": 19
+   }
+  },
+  "citation_support_pct": 97.4,
+  "human_review_pct": 5.0,
+  "declined_pct": 5.0,
+  "avg_latency_s": 20.8,
+  "median_latency_s": 15.5,
+  "avg_llm_calls": 2.92
+ },
+ "retrieval_k4": {
+  "recall_at_4_pct": 95.0,
+  "precision_at_4_pct": 83.5,
+  "by_category": {
+   "punishment": {
+    "recall": 100.0,
+    "precision": 87.5
+   },
+   "judgment": {
+    "recall": 100.0,
+    "precision": 95.0
+   },
+   "lay": {
+    "recall": 80.0,
+    "precision": 64.2
+   }
+  }
+ }
+}
+-> C:\Projects\Legal-Rag-ver_4\benchmark\results\heldout_rule2.json

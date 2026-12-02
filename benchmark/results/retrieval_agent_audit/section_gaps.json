@@ -1,0 +1,52 @@
+{
+ "BNS": {
+  "expected": 358,
+  "numeric_present": 358,
+  "missing": 0
+ },
+ "BNSS": {
+  "expected": 531,
+  "numeric_present": 531,
+  "missing": 0
+ },
+ "BSA": {
+  "expected": 170,
+  "numeric_present": 170,
+  "missing": 0
+ },
+ "IPC": {
+  "expected": 511,
+  "numeric_present": 491,
+  "missing": 20
+ },
+ "CrPC": {
+  "expected": 484,
+  "numeric_present": 363,
+  "missing": 121
+ },
+ "IEA": {
+  "expected": 167,
+  "numeric_present": 164,
+  "missing": 3
+ },
+ "NI": {
+  "expected": 148,
+  "numeric_present": 148,
+  "missing": 0
+ },
+ "CPC": {
+  "expected": 158,
+  "numeric_present": 158,
+  "missing": 0
+ },
+ "Companies2013": {
+  "expected": 470,
+  "numeric_present": 470,
+  "missing": 0
+ },
+ "Contract": {
+  "expected": 266,
+  "numeric_present": 266,
+  "missing": 0
+ }
+}

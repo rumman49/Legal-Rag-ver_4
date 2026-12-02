@@ -1,0 +1,145 @@
+{
+ "n_scored": 39,
+ "overall": {
+  "hit@4": 0.795,
+  "recall@4_rel2": 0.731,
+  "precision@4_lowerbound": 0.59,
+  "mrr": 0.756,
+  "ndcg@4": 0.689,
+  "correct_act_or_case": 0.821
+ },
+ "correct_section_rate": 0.71,
+ "correct_judgment_rate": 0.583,
+ "by_category": {
+  "case_name": {
+   "n": 4,
+   "hit@4": 1.0,
+   "recall@4_rel2": 1.0,
+   "precision@4_lb": 0.875,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": 1.0
+  },
+  "direct_section": {
+   "n": 6,
+   "hit@4": 1.0,
+   "recall@4_rel2": 1.0,
+   "precision@4_lb": 0.875,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": 1.0
+  },
+  "exception_proviso": {
+   "n": 4,
+   "hit@4": 1.0,
+   "recall@4_rel2": 1.0,
+   "precision@4_lb": 0.438,
+   "mrr": 0.875,
+   "ndcg@4": 0.821,
+   "correct_act_or_case": 1.0
+  },
+  "historical": {
+   "n": 5,
+   "hit@4": 0.6,
+   "recall@4_rel2": 0.6,
+   "precision@4_lb": 0.6,
+   "mrr": 0.6,
+   "ndcg@4": 0.53,
+   "correct_act_or_case": 0.6
+  },
+  "interpretation": {
+   "n": 5,
+   "hit@4": 0.8,
+   "recall@4_rel2": 0.8,
+   "precision@4_lb": 0.2,
+   "mrr": 0.7,
+   "ndcg@4": 0.637,
+   "correct_act_or_case": 1.0
+  },
+  "ipc_bns": {
+   "n": 4,
+   "hit@4": 0.5,
+   "recall@4_rel2": 0.0,
+   "precision@4_lb": 0.5,
+   "mrr": 0.5,
+   "ndcg@4": 0.129,
+   "correct_act_or_case": 0.5
+  },
+  "judgment_research": {
+   "n": 4,
+   "hit@4": 0.75,
+   "recall@4_rel2": 0.75,
+   "precision@4_lb": 0.688,
+   "mrr": 0.75,
+   "ndcg@4": 0.707,
+   "correct_act_or_case": 0.75
+  },
+  "law_and_cases": {
+   "n": 3,
+   "hit@4": 0.333,
+   "recall@4_rel2": 0.167,
+   "precision@4_lb": 0.083,
+   "mrr": 0.167,
+   "ndcg@4": 0.129,
+   "correct_act_or_case": 0.333
+  },
+  "multi_section": {
+   "n": 4,
+   "hit@4": 1.0,
+   "recall@4_rel2": 1.0,
+   "precision@4_lb": 0.875,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": 1.0
+  }
+ },
+ "decline_questions": {
+  "n": 5,
+  "correctly_declined": 5
+ },
+ "mean_latency_s": 11.1
+}
+Q01 direct_section hit 1 rels [2] ret 1 | ['The Bharatiya Nyaya Sanhita,|103']
+Q02 direct_section hit 1 rels [2] ret 1 | ['The Negotiable Instruments A|138']
+Q03 direct_section hit 1 rels [2] ret 1 | ['The Indian Penal Code, 45 of|420']
+Q04 direct_section hit 1 rels [2, 2] ret 2 | ['The Constitution of India in|21', 'THE CONSTITUTION OF INDIA|21']
+Q05 direct_section hit 1 rels [2] ret 1 | ['The Indian Penal Code, 45 of|3']
+Q06 direct_section hit 1 rels [2, 0, 0, 0] ret 6 | ['The Companies Act, 2013|2', 'The Rajasthan Non-Trading Co|2', 'The Telangana Non-trading Co|2', 'The Andhra Pradesh Non-tradi|2', 'The Companies Act, 2013|133', 'The Companies Act, 2013|410']
+Q07 interpretation hit 1 rels [0, 2, 0, 0] ret 4 | ['The Bharatiya Nyaya Sanhita,|105', 'The Bharatiya Nyaya Sanhita,|103', 'The Bharatiya Nyaya Sanhita,|104', 'The Bharatiya Nyaya Sanhita,|110']
+Q08 interpretation hit 1 rels [2, 0, 0, 0] ret 4 | ['The Negotiable Instruments A|138', 'The Banking, Public Financia|4', 'The Payment and Settlement S|25', 'SUNIL TODI & ORS v. STATE OF|analysis']
+Q09 interpretation hit 1 rels [2, 0, 0, 0] ret 4 | ['The Consumer Protection Act,|69', 'TELECOM CONSUMERS PROTECTION|11', 'TELECOM CONSUMERS PROTECTION|', 'Consumer Protection Act No 6|24A']
+Q10 interpretation hit 0 rels [0, 0, 0, 0] ret 4 | ['The Madras District Police A|23', 'THE RULES TO REGULATE PROCEE|11', 'The Bharatiya Nagarik Suraks|187', 'THE CONSTITUTION OF INDIA|22']
+Q11 interpretation hit 1 rels [2, 0, 0, 0] ret 4 | ['The Hindu Marriage Act, 1955|13', 'The Hindu Marriage Act, 1955|13B', 'The Hindu Marriage Act, 1955|13A', 'The Hindu Marriage Act, 1955|23A']
+Q12 multi_section hit 1 rels [2, 2] ret 2 | ['The Bharatiya Nyaya Sanhita,|103', 'The Bharatiya Nyaya Sanhita,|104']
+Q13 multi_section hit 1 rels [2, 2] ret 2 | ['The Indian Penal Code, 45 of|302', 'The Indian Penal Code, 45 of|304']
+Q14 multi_section hit 1 rels [2, 2] ret 2 | ['The Negotiable Instruments A|138', 'The Negotiable Instruments A|139']
+Q15 multi_section hit 1 rels [2, 2, 0, 0] ret 4 | ['The Bharatiya Nagarik Suraks|173', 'The Bharatiya Nagarik Suraks|175', 'The Bharatiya Nagarik Suraks|64', 'The Bharatiya Nagarik Suraks|65']
+Q16 exception_proviso hit 1 rels [2] ret 1 | ['The Negotiable Instruments A|138']
+Q17 exception_proviso hit 1 rels [0, 2, 0, 0] ret 4 | ['The Bharatiya Nyaya Sanhita,|105', 'The Bharatiya Nyaya Sanhita,|101', 'The Bharatiya Nyaya Sanhita,|110', 'The Bharatiya Nyaya Sanhita,|103']
+Q18 exception_proviso hit 1 rels [2, 0, 0, 0] ret 4 | ['The Right to Information Act|8', 'Goa Right to Information Act|8', 'The Right to Information|8', 'The Right to Information Act|6']
+Q19 exception_proviso hit 1 rels [2, 0, 0, 0] ret 6 | ['The Bharatiya Nagarik Suraks|35', 'The Bharatiya Nagarik Suraks|170', 'The Bharatiya Nagarik Suraks|55', 'The Bharatiya Nagarik Suraks|47', 'The Bharatiya Nagarik Suraks|394', 'The Bharatiya Nagarik Suraks|39']
+Q20 ipc_bns hit 0 rels [] ret 0 | []
+Q21 ipc_bns hit 1 rels [1] ret 1 | ['The Indian Penal Code, 45 of|302']
+Q22 ipc_bns hit 0 rels [] ret 0 | []
+Q23 ipc_bns hit 1 rels [1] ret 1 | ['The Indian Penal Code, 45 of|498A']
+Q24 judgment_research hit 1 rels [2, 0, 2, 2] ret 4 | ['NAVTEJ SINGH JOHAR & ORS v. |conclusion', 'SUPRIYO @ SUPRIYA CHAKRABORT|analysis', 'NAVTEJ SINGH JOHAR & ORS v. |analysis', 'NAVTEJ SINGH JOHAR & ORS v. |headnote']
+Q25 judgment_research hit 1 rels [2, 2, 2, 2] ret 4 | ['JOSEPH SHINE v. UNION OF IND|conclusion', 'JOSEPH SHINE v. UNION OF IND|headnote', 'JOSEPH SHINE v. UNION OF IND|analysis', 'JOSEPH SHINE v. UNION OF IND|analysis']
+Q26 judgment_research hit 1 rels [2, 2, 2, 2] ret 4 | ['ANURADHA BHASIN v. UNION OF |headnote', 'ANURADHA BHASIN v. UNION OF |analysis', 'ANURADHA BHASIN v. UNION OF |headnote', 'ANURADHA BHASIN v. UNION OF |analysis']
+Q27 judgment_research hit 0 rels [0, 0, 0, 0] ret 4 | ['Ram Charan & Ors v. Sukhram |conclusion', 'VITHALDAS JAGANNATH KHATRI (|analysis', 'PRASANTA KUMAR SAHOO & ORS v|analysis', 'DANAMMA @ SUMAN SURPUR & ANR|analysis']
+Q28 case_name hit 1 rels [2, 0, 0, 2] ret 5 | ['NAVTEJ SINGH JOHAR & ORS v. |', 'SUPRIYO @ SUPRIYA CHAKRABORT|analysis', 'LT. COL. NITISHA & ORS v. UN|analysis', 'NAVTEJ SINGH JOHAR & ORS v. |conclusion', 'NAVTEJ SINGH JOHAR & ORS v. |headnote']
+Q29 case_name hit 1 rels [2, 2, 2, 2] ret 4 | ['VIJAY MADANLAL CHOUDHARY & O|conclusion', 'VIJAY MADANLAL CHOUDHARY & O|analysis', 'VIJAY MADANLAL CHOUDHARY & O|header', 'VIJAY MADANLAL CHOUDHARY & O|headnote']
+Q30 case_name hit 1 rels [2, 2, 2, 2] ret 4 | ['Satender Kumar Antil v. Cent|headnote', 'Satender Kumar Antil v. Cent|', 'SATENDER KUMAR ANTIL v. CENT|facts', 'Satender Kumar Antil v. Cent|conclusion']
+Q31 case_name hit 1 rels [2, 2, 2, 2] ret 5 | ['RAJNESH v. NEHA & ANR|', 'RAJNESH v. NEHA & ANR|headnote', 'RAJNESH v. NEHA & ANR|header', 'RAJNESH v. NEHA & ANR|conclusion', 'RAJNESH v. NEHA & ANR|headnote']
+Q32 law_and_cases hit 1 rels [0, 2, 0, 0] ret 4 | ['The Code of Criminal Procedu|125', 'The Code of Criminal Procedu|125', 'THE CODE OF CRIMINAL PROCEDU|125', 'the Code of Criminal Procedu|125']
+Q33 law_and_cases hit 0 rels [0, 0, 0, 0] ret 4 | ['THE CODE OF CRIMINAL PROCEDU|438', 'the Code of Criminal Procedu|438', 'THE CODE OF CRIMINAL PROCEDU|437', 'THE CODE OF CRIMINAL PROCEDU|376']
+Q34 law_and_cases hit 0 rels [] ret 0 | []
+Q35 historical hit 1 rels [2] ret 1 | ['The Indian Penal Code, 45 of|497']
+Q36 historical hit 1 rels [2] ret 1 | ['The Indian Evidence Act, 187|65B']
+Q37 historical hit 1 rels [2] ret 1 | ['The Indian Penal Code, 45 of|124A']
+Q38 insufficient DECLINED []
+Q39 insufficient DECLINED []
+Q40 insufficient DECLINED []
+Q41 insufficient DECLINED []
+Q42 insufficient DECLINED []
+Q43 historical hit 0 rels [] ret 0 | []
+Q44 historical hit 0 rels [] ret 0 | []

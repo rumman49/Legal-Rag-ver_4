@@ -181,7 +181,36 @@ class CorpusStore:
                     return out
         return out
 
-    def vector_search(self, query: str, k: int = 40, predicate=None, as_passage: bool = False) -> List[Document]:
+    @staticmethod
+    def _query_rows(collection, emb, n: int, collections: tuple = ()):
+        """(id, text, meta, distance) rows. With preferred split collections, query those first and fall back
+        to the original collection when they return too few rows (cross-collection fallback)."""
+        def run(col, count):
+            r = col.query(query_embeddings=[emb], n_results=count, include=["documents", "metadatas", "distances"])
+            return list(zip(r["ids"][0], r["documents"][0], r["metadatas"][0], r["distances"][0]))
+        if collections:
+            try:
+                from app.rag import collections as C
+                if C.split_ready():
+                    rows = []
+                    for name in collections:
+                        try:
+                            rows += run(C.get_collection(name), n)
+                        except Exception:
+                            pass
+                    rows.sort(key=lambda r: r[3])
+                    if len(rows) >= max(3, n // 4):
+                        return rows[:n]
+                    seen = {r[0] for r in rows}
+                    rows += [r for r in run(collection, n) if r[0] not in seen]
+                    rows.sort(key=lambda r: r[3])
+                    return rows[:n]
+            except Exception:
+                pass
+        return run(collection, n)
+
+    def vector_search(self, query: str, k: int = 40, predicate=None, as_passage: bool = False,
+                      collections: tuple = ()) -> List[Document]:
         """Nearest chunks by embedding; Chroma returns ids, text comes from this store.
 
         With a metadata `predicate`, over-fetches and keeps the first k chunks that pass it (the store's
@@ -192,11 +221,9 @@ class CorpusStore:
         # HyDE: a hypothetical provision is a passage, so it is embedded like the corpus ("passage: ").
         emb_fn = get_embedding_function()
         emb = emb_fn.embed_documents([query])[0] if as_passage else emb_fn.embed_query(query)
-        res = collection.query(query_embeddings=[emb], n_results=k * 5 if predicate else k,
-                               include=["documents", "metadatas", "distances"])
+        rows = self._query_rows(collection, emb, k * 5 if predicate else k, collections)
         out: List[Document] = []
-        for cid, text, meta, dist in zip(res["ids"][0], res["documents"][0],
-                                         res["metadatas"][0], res["distances"][0]):
+        for cid, text, meta, dist in rows:
             idx = self.by_id.get(cid)
             if idx is not None:
                 base = self.docs[idx]

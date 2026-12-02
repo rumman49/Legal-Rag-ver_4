@@ -383,6 +383,15 @@ def bench_names(block: str) -> List[str]:
     return out
 
 
+# JUDIS print-outs (the Supreme Court's own archive, 1950-2000s) open with a labelled block instead of a law-report header:
+#   PETITIONER: X  Vs.  RESPONDENT: Y  DATE OF JUDGMENT: 18/12/1996  BENCH: A, B  CITATION: 1978 AIR 597 ...
+JUDIS_PARTIES_RE = re.compile(r"PETITIONER:\s*(.{2,200}?)\s+V(?:s|ersus)\.?\s+RESPONDENT:\s*(.{2,200}?)\s+(?:DATE\s+OF|BENCH|CITATION|ACT:)",
+                              re.I | re.S)
+JUDIS_BENCH_RE = re.compile(r"\bBENCH:\s*(.{3,300}?)\s*(?:CITATION|CITATOR|ACT:|HEADNOTE|JUDGMENT:|BENCH:|$)", re.I | re.S)
+JUDIS_CITATION_RE = re.compile(r"\bCITATION:\s*(.{5,200}?)\s*(?:CITATOR|ACT:|HEADNOTE|JUDGMENT:)", re.I | re.S)
+SIGNATURE_DATE_RE = re.compile(r"(?:NEW\s+DELHI|DELHI|Dated|DATED)[\s;:,.\-]*([A-Za-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})", re.I)
+
+
 def judgment_fields(text: str, given: Optional[Dict] = None) -> Dict:
     """Regex metadata for a judgment; values in `given` (from JSON fields) win over regex guesses."""
     given = given or {}
@@ -461,6 +470,31 @@ def judgment_fields(text: str, given: Optional[Dict] = None) -> Dict:
     out["statutes_cited"] = join(f"{label.get(k.lower()[:3], 's.')} {n} {a.strip()}"
                                  for k, n, a in STATUTE_CITE_RE.findall(text)[:60])
 
+    # JUDIS-format and signature-line fallbacks: only fill what the generic extraction could not find.
+    top = text[:1200]
+    if not out.get("court") and re.search(r"SUPREME\s+COURT\s+OF\s+INDIA", top, re.I):
+        out["court"], out["court_level"], out["jurisdiction"] = "Supreme Court of India", "supreme_court", "Central"
+    jp = JUDIS_PARTIES_RE.search(top)
+    if jp and not out.get("case_title") and not given.get("case_title"):
+        p1, p2 = party(jp.group(1)), party(jp.group(2))
+        if p1 and p2:
+            out["petitioner"], out["respondent"], out["case_title"] = p1, p2, f"{p1} v. {p2}"
+    if not out.get("judges"):
+        jb = JUDIS_BENCH_RE.search(top)
+        if jb:
+            names = [re.sub(r"\s+", " ", n).strip(" ,.") for n in re.split(r",|\bAND\b|;", jb.group(1)) if len(n.strip(" ,.")) > 2]
+            out["judges"] = join(dict.fromkeys(names))
+    if not out.get("citation"):
+        jc = JUDIS_CITATION_RE.search(top)
+        if jc:
+            out["citation"] = re.sub(r"\s+", " ", jc.group(1)).strip()
+    if not out.get("decision_date"):
+        sig = SIGNATURE_DATE_RE.findall(text[-2500:])
+        parsed = [parse_date(s) for s in sig]
+        parsed = [d for d in parsed if d]
+        if parsed:
+            out["decision_date"] = parsed[-1]
+            out["decision_year"] = int(parsed[-1][:4])
     for label, rx in OUTCOME_RES:
         if rx.search(tail):
             out["outcome"] = label

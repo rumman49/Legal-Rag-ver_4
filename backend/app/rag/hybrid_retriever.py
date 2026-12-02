@@ -24,7 +24,7 @@ from app.rag.bm25_index import get_bm25_index, reset_bm25_index
 from app.rag.corpus_store import get_corpus_store, reset_corpus_store
 from app.rag.legal_refs import extract_references, strong_acts
 from app.rag.query_filters import QueryFilters, describe, make_predicate, parse_filters
-from app.rag.strategies import cross_references, expand_legal_terms
+from app.rag.strategies import cross_references, expand_legal_terms, topic_queries
 from app.rag.reranker import get_shared_reranker, legal_rerank
 
 logger = logging.getLogger(__name__)
@@ -64,6 +64,12 @@ def _case_name_matches(query: str, docs: List[Document]) -> bool:
     return all(any(t in titles for t in toks) for toks in sides)
 
 
+JUDGMENT_INTENT_RE = re.compile(
+    r"\b(?:judg(?:e)?ments?|case\s*law|precedents?|supreme\s+court|high\s+court|landmark|ruling|rulings|"
+    r"held|v\.|vs\.?|versus|cases?\s+on)\b", re.I)
+LEGAL_MIN_STATUTE = float(os.environ.get('LEGAL_MIN_STATUTE', '0.62'))  # statutes: lay questions score lower
+CENTRAL_BONUS = float(os.environ.get('CENTRAL_BONUS', '0.08'))  # central acts over state acts when no state is named
+STATUTE_BONUS = float(os.environ.get('STATUTE_BONUS', '0.10'))          # ranking preference for statutes over cases
 LEGAL_POOL = 10          # first-stage survivors scored by the cross-encoder
 LEGAL_MIN_SCORE = float(os.environ.get('LEGAL_MIN_SCORE', '0.65'))  # calibrated on the full benchmark
 JUDGMENT_MIN_SCORE = 0.3  # minimum rerank score for a judgment to be shown
@@ -75,8 +81,10 @@ def _top_score(docs: List[Document]) -> float:
 
 
 def _judgments_only(predicate):
+    # (flagged below: _hybrid must not add statute-only candidates to a judgments-only search)
     def pred(meta: Dict) -> bool:
         return meta.get("document_type") == "judgment" and (predicate is None or predicate(meta))
+    pred.judgments_only = True
     return pred
 
 
@@ -230,6 +238,13 @@ class LegalHybridRetriever:
                 for r in refs:
                     if not r.get("act_needle"):
                         r["act_needle"] = needle
+        # A bare "Article N" means the Constitution of India. Looking it up exactly beats a semantic search,
+        # where the rest of the question ("Ajay Hasia v. ...") can push the article out of the top results.
+        store = get_corpus_store()
+        if any(r.get("article_no") and not r.get("act_needle") for r in refs) and store.has_act("constitution of india"):
+            for r in refs:
+                if r.get("article_no") and not r.get("act_needle"):
+                    r["act_needle"] = "constitution of india"
         pinned, pool = self._exact_candidates(query, refs)
 
         named_refs = [r for r in refs if r.get("act_needle")]
@@ -244,7 +259,7 @@ class LegalHybridRetriever:
                 # without rule numbers, so search within the named act. _hybrid restricts results to that
                 # act, so no other statute is substituted.
                 logger.info(f"No numbered match for {[r['raw'] for r in refs]}; searching within the named act.")
-                docs = self._hybrid(query, top_k, pool, predicate)
+                docs = self._hybrid(query, top_k, pool, predicate, filters=filters)
                 if docs:
                     return docs
             elif all_indexed:
@@ -254,9 +269,9 @@ class LegalHybridRetriever:
             # The statute's own text is not available (act not indexed, or only a schedule without rule
             # numbers). Judgments that discuss the provision can still answer; no other statute is substituted.
             logger.info(f"Statute text for {[r['raw'] for r in refs]} unavailable; searching judgments.")
-            return self._hybrid(query, top_k, [], _judgments_only(predicate), restrict_act=False)
+            return self._hybrid(query, top_k, [], _judgments_only(predicate), restrict_act=False, filters=filters)
 
-        docs = self._hybrid(query, top_k, pool, predicate)
+        docs = self._hybrid(query, top_k, pool, predicate, filters=filters)
 
         # A bare "Article 44" / "section 103" with no act: keep only results with that number, so
         # unrelated semantic neighbours are not shown as citations. Articles match only articles:
@@ -348,11 +363,15 @@ class LegalHybridRetriever:
     # ----- semantic hybrid ----------------------------------------------------------------------
 
     def _hybrid(self, query: str, top_k: int, pool: List[Document], predicate=None,
-                restrict_act: bool = True) -> List[Document]:
+                restrict_act: bool = True, filters: Optional[QueryFilters] = None) -> List[Document]:
         store = get_corpus_store()
+        collections = getattr(filters, "collections", ()) if filters is not None else ()
         if predicate is not None:
             pool = [d for d in pool if predicate(d.metadata)]
-        vector_docs = store.vector_search(query, k=CANDIDATE_POOL, predicate=predicate)
+        # Lay phrasings are expanded to statutory wording for the embedding too, not only for BM25.
+        vquery = expand_legal_terms(query)
+        vector_docs = store.vector_search(vquery, k=CANDIDATE_POOL, predicate=predicate,
+                                          collections=collections)
 
         # Devanagari queries: the corpus text is English, so BM25 only matches the few bilingual
         # notifications, and the English reranker scores Hindi at random. The multilingual embedding
@@ -366,9 +385,35 @@ class LegalHybridRetriever:
             bm25_query = expand_legal_terms(query)
             bm25_docs = [bm25.docs[i] for i, _ in bm25.search(bm25_query, k=CANDIDATE_POOL, predicate=predicate)]
 
+        # Plain-language questions ("my cheque bounced") are answered by statutes. Judgments are longer and
+        # more numerous, so they crowd statutes out of the candidate lists unless statutes get their own lists.
+        statute_first = (not devanagari and not getattr(predicate, "judgments_only", False)
+                         and not JUDGMENT_INTENT_RE.search(query))
+        extra: List[List[Document]] = []
+        central_first = False
+        if statute_first:
+            def stat_pred(m, _p=predicate):
+                return m.get("document_type") != "judgment" and (_p is None or _p(m))
+            extra.append(store.vector_search(vquery, k=CANDIDATE_POOL, predicate=stat_pred, collections=collections))
+            extra.append([bm25.docs[i] for i, _ in bm25.search(bm25_query, k=CANDIDATE_POOL, predicate=stat_pred)])
+            if not parse_filters(query).jurisdictions:
+                # No state named: most plain-language questions mean the central act (Motor Vehicles Act, RERA),
+                # but ~8,000 state acts outnumber them, so central statutes get their own candidate lists too.
+                central_first = True
+                def central_pred(m, _p=predicate):
+                    return (m.get("document_type") != "judgment" and m.get("jurisdiction") == "Central"
+                            and (_p is None or _p(m)))
+                extra.append(store.vector_search(vquery, k=CANDIDATE_POOL, predicate=central_pred, collections=collections))
+                extra.append([bm25.docs[i] for i, _ in bm25.search(bm25_query, k=CANDIDATE_POOL, predicate=central_pred)])
+            # Mixed-topic lay questions: search each topic's statutory phrasing alone so none is drowned out.
+            topic_pred = central_pred if central_first else stat_pred
+            for topic in topic_queries(query):
+                extra.append(store.vector_search(topic, k=CANDIDATE_POOL, predicate=topic_pred, collections=collections))
+                extra.append([bm25.docs[i] for i, _ in bm25.search(topic, k=CANDIDATE_POOL, predicate=topic_pred)])
+
         fused: Dict[str, float] = {}
         rep: Dict[str, Document] = {}
-        for ranked in (pool, vector_docs, bm25_docs):
+        for ranked in (pool, vector_docs, bm25_docs, *extra):
             for rank, doc in enumerate(ranked, 1):
                 key = provision_key(doc.metadata) or doc.page_content[:100]
                 fused[key] = fused.get(key, 0.0) + 1.0 / (RRF_K + rank)
@@ -392,15 +437,46 @@ class LegalHybridRetriever:
                 return []
 
         # Copies, so reranker metadata writes never leak into the shared BM25 documents.
-        pool_docs = [Document(page_content=d.page_content, metadata=dict(d.metadata))
-                     for d in candidates[:RERANK_POOL]]
+        def copies(ds):
+            return [Document(page_content=d.page_content, metadata=dict(d.metadata)) for d in ds]
+
+        pool_docs = copies(candidates[:RERANK_POOL])
         if devanagari:
             ranked = pool_docs[:top_k]
         else:
             # The cross-encoder scores statutory wording; lay questions get their legal phrasing appended.
-            ranked = self.reranker.rerank(expand_legal_terms(query), pool_docs, top_k=max(top_k, LEGAL_POOL))
-            # Second stage: multilingual cross-encoder + legal priors (heading overlap, judgment part).
-            ranked = legal_rerank(expand_legal_terms(query), ranked, top_k=top_k)
+            q2 = expand_legal_terms(query)
+            if statute_first:
+                stat = [d for d in candidates if d.metadata.get("document_type") != "judgment"]
+                judg = [d for d in candidates if d.metadata.get("document_type") == "judgment"]
+                topics = topic_queries(query)
+                if topics:
+                    # Mixed-topic question: the cross-encoder scores a diffuse combined question low against every
+                    # provision, so each topic is scored on its own statutory phrasing and the lists are interleaved.
+                    per_topic = []
+                    for t in topics:
+                        first_t = self.reranker.rerank(t, copies(stat[:RERANK_POOL]), top_k=LEGAL_POOL)
+                        per_topic.append(legal_rerank(t, first_t, top_k=top_k, statute_bonus=STATUTE_BONUS,
+                                                      central_bonus=CENTRAL_BONUS if central_first else 0.0))
+                    ranked, seen_keys = [], set()
+                    for rank in range(top_k):
+                        for lst in per_topic:
+                            if rank < len(lst):
+                                k = provision_key(lst[rank].metadata) or lst[rank].page_content[:100]
+                                if k not in seen_keys:
+                                    seen_keys.add(k)
+                                    ranked.append(lst[rank])
+                    ranked = ranked[:top_k]
+                else:
+                    first = self.reranker.rerank(q2, copies(stat[:RERANK_POOL]), top_k=LEGAL_POOL)
+                    if judg:
+                        first += self.reranker.rerank(q2, copies(judg[:12]), top_k=3)
+                    ranked = legal_rerank(q2, first, top_k=top_k, statute_bonus=STATUTE_BONUS,
+                                          central_bonus=CENTRAL_BONUS if central_first else 0.0)
+            else:
+                ranked = self.reranker.rerank(q2, pool_docs, top_k=max(top_k, LEGAL_POOL))
+                # Second stage: multilingual cross-encoder + legal priors (heading overlap, judgment part).
+                ranked = legal_rerank(q2, ranked, top_k=top_k)
             # Drop weak matches so off-topic questions reach the "no provisions found" decline path.
             strong = [d for d in ranked if (d.metadata.get("rerank_score") or 0.0) >= settings.RETRIEVAL_MIN_SCORE]
             if not strong:
@@ -418,7 +494,8 @@ class LegalHybridRetriever:
             strong = [d for d in strong if d.metadata.get("document_type") != "judgment"
                       or (d.metadata.get("rerank_score") or 0.0) >= JUDGMENT_MIN_SCORE]
             # Off-topic gate: the cross-encoder gives near-zero probability to questions the text does not answer.
-            strong = [d for d in strong if d.metadata.get("legal_score", 1.0) >= LEGAL_MIN_SCORE]
+            strong = [d for d in strong if d.metadata.get("legal_score", 1.0)
+                      >= (LEGAL_MIN_SCORE if d.metadata.get("document_type") == "judgment" else LEGAL_MIN_STATUTE)]
             ranked = strong
         # Ranking ran on the best-matching chunk; the LLM gets the whole provision it belongs to.
         # merged() copies the chunk's metadata, so rerank scores carry over.

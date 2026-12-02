@@ -1,0 +1,358 @@
+[
+ {
+  "kind": "prov_exact",
+  "q": "What does section 161 of the The Insolvency and Bankruptcy Code, 2016 say?",
+  "act": "The Insolvency and Bankruptcy Code, 2016.",
+  "sec": "161",
+  "facts": [
+   [
+    "7",
+    "day"
+   ]
+  ],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 156 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+  "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+  "sec": "156",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 184 of the the Code of Criminal Procedure Act say?",
+  "act": "the Code of Criminal Procedure Act",
+  "sec": "184",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 62 of the The Indian Contract Act, 1872 say?",
+  "act": "The Indian Contract Act, 1872",
+  "sec": "62",
+  "facts": [
+   [
+    "000",
+    "rupee"
+   ]
+  ],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 174 of the The Motor Vehicles Act, 1988 say?",
+  "act": "The Motor Vehicles Act, 1988",
+  "sec": "174",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 137 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+  "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+  "sec": "137",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 300 of the The Bharatiya Nyaya Sanhita, 2023 say?",
+  "act": "The Bharatiya Nyaya Sanhita, 2023",
+  "sec": "300",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 104 of the The Code of Civil Procedure, 1908 say?",
+  "act": "The Code of Civil Procedure, 1908",
+  "sec": "104",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 198 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+  "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+  "sec": "198",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 28 of the The Negotiable Instruments Act, 1881 say?",
+  "act": "The Negotiable Instruments Act, 1881",
+  "sec": "28",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Constitution of Advisory Committee under the The Information Technology Act, 2000",
+  "act": "The Information Technology Act, 2000",
+  "sec": "88",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Riding on running board, etc under the The Motor Vehicles Act, 1988",
+  "act": "The Motor Vehicles Act, 1988",
+  "sec": "123",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Provisions in respect of officers and other employees of inter-State co-operative society under the The Companies Act, 2013",
+  "act": "The Companies Act, 2013",
+  "sec": "378N",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "State Council for Right to Information under the Goa Right to Information Act, 1997",
+  "act": "Goa Right to Information Act, 1997",
+  "sec": "11",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Requirements of policies and limits of liability under the The Motor Vehicles Act, 1988",
+  "act": "The Motor Vehicles Act, 1988",
+  "sec": "147",
+  "facts": [
+   [
+    "7",
+    "day"
+   ]
+  ],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Punishment for false evidence under the The Bharatiya Nyaya Sanhita, 2023",
+  "act": "The Bharatiya Nyaya Sanhita, 2023",
+  "sec": "229",
+  "facts": [
+   [
+    "7",
+    "year"
+   ],
+   [
+    "10",
+    "thousand"
+   ]
+  ],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Accident in doing a lawful act under the The Bharatiya Nyaya Sanhita, 2023",
+  "act": "The Bharatiya Nyaya Sanhita, 2023",
+  "sec": "18",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "prov_nl",
+  "q": "Exercise of powers of Advocate-General outside presidency-towns under the The Code of Civil Procedure, 1908",
+  "act": "The Code of Civil Procedure, 1908",
+  "sec": "93",
+  "facts": [],
+  "gold_found_in_corpus": true
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise J. VEDHASINGH v. R.M. GOVINDAN & ORS",
+  "doc_id": "32c99b7f1401",
+  "title": "J. VEDHASINGH v. R.M. GOVINDAN & ORS."
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise Bherulal Bhimaji Oswal(D) by Lrs. v. Madhusudan N. Kumbhare",
+  "doc_id": "b2c7feb1ea20",
+  "title": "Bherulal Bhimaji Oswal(D) by Lrs. v. Madhusudan N. Kumbhare"
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise MATHEW ALEXANDER v. MOHAMMED SHAFI AND ANR",
+  "doc_id": "7021f20a412c",
+  "title": "MATHEW ALEXANDER v. MOHAMMED SHAFI AND ANR."
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise Tankadhar Tripathy v. Dipali Das",
+  "doc_id": "09c0daf3db5e",
+  "title": "Tankadhar Tripathy v. Dipali Das"
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise The Auroville Foundation v. Navroz Kersasp Mody & Ors",
+  "doc_id": "372dcf60fb57",
+  "title": "The Auroville Foundation v. Navroz Kersasp Mody & Ors"
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise GOVERNMENT OF NCT OF DELHI AND ANR. v. MOHD. ZUBAIR AND ANR",
+  "doc_id": "509b4a2af711",
+  "title": "GOVERNMENT OF NCT OF DELHI AND ANR. v. MOHD. ZUBAIR AND ANR."
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise HANUMAN LAXMAN AROSKAR v. UNION OF INDIA",
+  "doc_id": "eb8eb0159860",
+  "title": "HANUMAN LAXMAN AROSKAR v. UNION OF INDIA"
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise NKGSB COOPERATIVE BANK LIMITED v. SUBIR CHAKRAVARTY & ORS",
+  "doc_id": "815c212737ea",
+  "title": "NKGSB COOPERATIVE BANK LIMITED v. SUBIR CHAKRAVARTY & ORS."
+ },
+ {
+  "kind": "case_para",
+  "q": "Which Supreme Court judgment held: This is because in respect of the sale of an immovable property, worth value which makes the sale deed compulsorily registrable, the genuineness of the denial of title cannot be decided based on presumptions and oral assertations ignoring a",
+  "doc_id": "8a0f30588c2c",
+  "title": "GOPI @ GOVERDHANNATH (D) BY LRS. & ORS. v. SRI BALLABH VYAS"
+ },
+ {
+  "kind": "case_para",
+  "q": "Which Supreme Court judgment held: Section 26 (b) of the Act clearly bars filing of civil suit to examine the legality of the order passed by the Prescribed Authority under the Act.",
+  "doc_id": "e43f4676f4ae",
+  "title": "MEG RAJ (DEAD) THR. L.RS. & ORS. v. MANPHOOL(DEAD) THR. L.RS. & ORS."
+ },
+ {
+  "kind": "case_para",
+  "q": "Which Supreme Court judgment held: The concerned contract contained provisions for liquidated damages for breach of contract, particularly breach of deadlines set in the contract.",
+  "doc_id": "90810b33345a",
+  "title": "WELSPUN SPECIALTY SOLUTIONS LIMITED (FORMERLY KNOWN AS REMI METALS GUJARAT LTD. v. OIL AND NATURAL GAS CORPORATION LTD."
+ },
+ {
+  "kind": "case_para",
+  "q": "Which Supreme Court judgment held: In case he does not own the tug, he has to provide documents to prove that he has entered into a lease for charter hire of tug(s) for deploying them in the Port Trust during the period of the contract.",
+  "doc_id": "5442dd4a13ed",
+  "title": "GREAT EASTERN SHIPPING CO. LTD. v. STATE OF KARNATAKA & ORS."
+ },
+ {
+  "kind": "lay",
+  "q": "how do I get a divorce by mutual consent",
+  "acts": [
+   "hindu marriage",
+   "special marriage",
+   "divorce"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "my neighbour is occupying part of my land",
+  "acts": [
+   "specific relief",
+   "limitation",
+   "transfer of property",
+   "civil procedure",
+   "nyaya",
+   "penal"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "can I adopt a child",
+  "acts": [
+   "adoption",
+   "juvenile justice"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "what happens when a company becomes insolvent",
+  "acts": [
+   "insolvency and bankruptcy"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "how do I register a sale deed",
+  "acts": [
+   "registration act"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "what is the punishment for murder",
+  "acts": [
+   "nyaya",
+   "penal"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "I was fired from my job without notice",
+  "acts": [
+   "industrial disputes",
+   "employment",
+   "standing orders"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "can I get bail if arrested for theft",
+  "acts": [
+   "criminal procedure",
+   "nagarik"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "a factory is polluting the river near my village",
+  "acts": [
+   "environment",
+   "water"
+  ]
+ },
+ {
+  "kind": "lay",
+  "q": "someone forged my signature on a document",
+  "acts": [
+   "nyaya",
+   "penal"
+  ]
+ },
+ {
+  "kind": "none",
+  "q": "recommend a good movie for tonight"
+ },
+ {
+  "kind": "none",
+  "q": "Who won the 2011 cricket world cup?"
+ },
+ {
+  "kind": "none",
+  "q": "Write me a poem about the sea"
+ },
+ {
+  "kind": "none",
+  "q": "Best restaurants in Mumbai"
+ },
+ {
+  "kind": "none",
+  "q": "how to fix a leaking tap"
+ },
+ {
+  "kind": "none",
+  "q": "section 9999 of the Bharatiya Nyaya Sanhita"
+ },
+ {
+  "kind": "none",
+  "q": "What does section 9999 of the Bharatiya Nyaya Sanhita, 2023 say?"
+ },
+ {
+  "kind": "none",
+  "q": "Summarise Ramesh Kumar Atlantis v. Union of Mars"
+ }
+]

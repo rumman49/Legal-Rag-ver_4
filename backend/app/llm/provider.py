@@ -79,7 +79,10 @@ def get_llm(provider: Optional[str] = None, model_name: Optional[str] = None) ->
         return ChatOllama(
             base_url=settings.OLLAMA_BASE_URL,
             model=target_model,
-            temperature=0.1
+            temperature=0.1,
+            keep_alive=settings.OLLAMA_KEEP_ALIVE,
+            num_predict=settings.OLLAMA_NUM_PREDICT,
+            num_ctx=4096,
         )
 
 

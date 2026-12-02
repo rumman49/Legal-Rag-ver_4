@@ -1,0 +1,854 @@
+{
+ "config": {
+  "PROMPT_ITEMS": 4,
+  "PROMPT_TOTAL_CHARS": 4800,
+  "SOURCE_CHAR_CAP": 1800,
+  "num_ctx": 4096,
+  "shared_model": "qwen2.5:7b",
+  "max_revision_cycles": 1,
+  "agent_max_tokens": {
+   "supervisor": 300,
+   "legislation_research": 900,
+   "rules_research": 900,
+   "case_law_research": 900,
+   "legal_analysis": 700,
+   "opposing_counsel": 500,
+   "citation_checker": 900,
+   "compliance": 900,
+   "explainer": 700,
+   "human_review": 900
+  }
+ },
+ "scenarios": [
+  {
+   "scenario": "S1_direct_ni138",
+   "question": "What does section 138 of the Negotiable Instruments Act say?",
+   "status": "answered",
+   "plan_agents": [
+    "legislation_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 1,
+   "evidence_by_kind": {
+    "legislation": 1,
+    "rule": 0,
+    "judgment": 0
+   },
+   "analysis_prompt_chars": 2146,
+   "analysis_system_chars": 933,
+   "analysis_sees_items": [
+    {
+     "id": "E1",
+     "kind": "legislation",
+     "label": "The Negotiable Instruments Act, 1881 — Section 138",
+     "part": "",
+     "full_chars": 1950,
+     "in_prompt": true,
+     "shown_chars": 1950,
+     "pct_of_full": 100
+    }
+   ],
+   "analysis_does_not_see": [],
+   "required_strings_in_analysis_prompt": {
+    "thirty days": true,
+    "fifteen days": true,
+    "Explanation": true
+   },
+   "opposing_prompt_same_evidence": "opposing skipped",
+   "llm_calls": 1,
+   "verified_claims": [
+    {
+     "text": "A cheque returned unpaid for insufficiency of funds is an offence punishable with imprisonment up to two years, or fine up to twice the cheque amount, or both.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "punished with imprisonment for 2[a term which may be extended to two"
+    },
+    {
+     "text": "The section applies only if the cheque was presented within six months and the payee gave notice in writing within thirty days.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "the cheque has been presented to the bank within a period of"
+    }
+   ],
+   "rejected_claims": [],
+   "compliance": {
+    "risk": "medium",
+    "requires_human_review": false,
+    "review_reasons": [],
+    "flags": [
+     "E1 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal."
+    ]
+   },
+   "final_answer": "- A cheque returned unpaid for insufficiency of funds is an offence punishable with imprisonment up to two years, or fine up to twice the cheque amount, or both. [E1]\n- The section applies only if the cheque was presented within six months and the payee gave notice in writing within thirty days. [E1]\n- Note: E1 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal.",
+   "answer_chars": 424,
+   "trace": [
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "drafted",
+     "ms": 0,
+     "claims": 2
+    },
+    {
+     "agent": "citation_checker",
+     "status": "ok",
+     "ms": 7,
+     "verified": 2,
+     "rejected": 0
+    },
+    {
+     "agent": "compliance",
+     "status": "ok",
+     "ms": 0,
+     "risk": "medium",
+     "human_review": false
+    }
+   ]
+  },
+  {
+   "scenario": "S2_exception_bns101",
+   "question": "What are the exceptions under which culpable homicide is not murder in the BNS?",
+   "status": "answered",
+   "plan_agents": [
+    "legislation_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 1,
+   "evidence_by_kind": {
+    "legislation": 1,
+    "rule": 0,
+    "judgment": 0
+   },
+   "analysis_prompt_chars": 5012,
+   "analysis_system_chars": 933,
+   "analysis_sees_items": [
+    {
+     "id": "E1",
+     "kind": "legislation",
+     "label": "The Bharatiya Nyaya Sanhita, 2023 — Section 101",
+     "part": "",
+     "full_chars": 5291,
+     "in_prompt": true,
+     "shown_chars": 4800,
+     "pct_of_full": 91
+    }
+   ],
+   "analysis_does_not_see": [],
+   "required_strings_in_analysis_prompt": {
+    "Exception 1": true,
+    "Exception 5": false,
+    "grave and sudden provocation": true
+   },
+   "opposing_prompt_same_evidence": false,
+   "llm_calls": 2,
+   "verified_claims": [
+    {
+     "text": "Culpable homicide is murder if the act is done with the intention of causing death.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "if the act by which the death is caused is done with"
+    }
+   ],
+   "rejected_claims": [],
+   "compliance": {
+    "risk": "low",
+    "requires_human_review": false,
+    "review_reasons": [],
+    "flags": []
+   },
+   "final_answer": "- Culpable homicide is murder if the act is done with the intention of causing death. [E1]",
+   "answer_chars": 90,
+   "trace": [
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "drafted",
+     "ms": 0,
+     "claims": 1
+    },
+    {
+     "agent": "citation_checker",
+     "status": "ok",
+     "ms": 0,
+     "verified": 1,
+     "rejected": 0
+    },
+    {
+     "agent": "compliance",
+     "status": "ok",
+     "ms": 0,
+     "risk": "low",
+     "human_review": false
+    }
+   ]
+  },
+  {
+   "scenario": "S3_multi_bns103_104",
+   "question": "Explain sections 103 and 104 of the BNS",
+   "status": "answered",
+   "plan_agents": [
+    "legislation_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 2,
+   "evidence_by_kind": {
+    "legislation": 2,
+    "rule": 0,
+    "judgment": 0
+   },
+   "analysis_prompt_chars": 977,
+   "analysis_system_chars": 933,
+   "analysis_sees_items": [
+    {
+     "id": "E1",
+     "kind": "legislation",
+     "label": "The Bharatiya Nyaya Sanhita, 2023 — Section 103",
+     "part": "",
+     "full_chars": 456,
+     "in_prompt": true,
+     "shown_chars": 456,
+     "pct_of_full": 100
+    },
+    {
+     "id": "E2",
+     "kind": "legislation",
+     "label": "The Bharatiya Nyaya Sanhita, 2023 — Section 104",
+     "part": "",
+     "full_chars": 237,
+     "in_prompt": true,
+     "shown_chars": 237,
+     "pct_of_full": 100
+    }
+   ],
+   "analysis_does_not_see": [],
+   "required_strings_in_analysis_prompt": {
+    "imprisonment for life": true
+   },
+   "opposing_prompt_same_evidence": "opposing skipped",
+   "llm_calls": 1,
+   "verified_claims": [
+    {
+     "text": "Whoever commits murder shall be punished with death or imprisonment for life and fine.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "Whoever commits murder shall be punished with death or imprisonment for life,"
+    },
+    {
+     "text": "A person already under sentence of imprisonment for life who commits murder shall be punished with death or life imprisonment.",
+     "evidence_ids": [
+      "E2"
+     ],
+     "quote": "Whoever, being under sentence of imprisonment for life, commits murder,"
+    }
+   ],
+   "rejected_claims": [],
+   "compliance": {
+    "risk": "low",
+    "requires_human_review": false,
+    "review_reasons": [],
+    "flags": []
+   },
+   "final_answer": "- Whoever commits murder shall be punished with death or imprisonment for life and fine. [E1]\n- A person already under sentence of imprisonment for life who commits murder shall be punished with death or life imprisonment. [E2]",
+   "answer_chars": 227,
+   "trace": [
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "drafted",
+     "ms": 0,
+     "claims": 2
+    },
+    {
+     "agent": "citation_checker",
+     "status": "ok",
+     "ms": 0,
+     "verified": 2,
+     "rejected": 0
+    },
+    {
+     "agent": "compliance",
+     "status": "ok",
+     "ms": 0,
+     "risk": "low",
+     "human_review": false
+    }
+   ]
+  },
+  {
+   "scenario": "S4_law_and_case",
+   "question": "Is a wife entitled to interim maintenance under section 125 CrPC and what did the Supreme Court say about it?",
+   "status": "pending_human_review",
+   "plan_agents": [
+    "legislation_research",
+    "case_law_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    },
+    {
+     "agent_kind": "judg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 6,
+   "evidence_by_kind": {
+    "legislation": 4,
+    "rule": 0,
+    "judgment": 2
+   },
+   "analysis_prompt_chars": 5512,
+   "analysis_system_chars": 933,
+   "analysis_sees_items": [
+    {
+     "id": "E1",
+     "kind": "legislation",
+     "label": "The Code of Criminal Procedure 1973, 02 of 1974 (Rep., Act 46 of 2023)",
+     "part": "",
+     "full_chars": 3391,
+     "in_prompt": true,
+     "shown_chars": 1200,
+     "pct_of_full": 35
+    },
+    {
+     "id": "E2",
+     "kind": "legislation",
+     "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023 — Section 144",
+     "part": "",
+     "full_chars": 4153,
+     "in_prompt": true,
+     "shown_chars": 1200,
+     "pct_of_full": 29
+    },
+    {
+     "id": "E3",
+     "kind": "legislation",
+     "label": "The Code of Criminal Procedure 1973, 02 of 1974 (Rep., Act 46 of 2023)",
+     "part": "",
+     "full_chars": 3429,
+     "in_prompt": true,
+     "shown_chars": 1200,
+     "pct_of_full": 35
+    },
+    {
+     "id": "E4",
+     "kind": "legislation",
+     "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023 — Section 145",
+     "part": "",
+     "full_chars": 1264,
+     "in_prompt": true,
+     "shown_chars": 1200,
+     "pct_of_full": 95
+    }
+   ],
+   "analysis_does_not_see": [
+    "E5:judgment",
+    "E6:judgment"
+   ],
+   "required_strings_in_analysis_prompt": {
+    "interim maintenance": true
+   },
+   "opposing_prompt_same_evidence": false,
+   "llm_calls": 2,
+   "verified_claims": [
+    {
+     "text": "A magistrate may order a person with sufficient means to pay monthly maintenance to a wife unable to maintain herself.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "125. (1) If any person having sufficient means"
+    },
+    {
+     "text": "The Supreme Court laid down guidelines on interim maintenance.",
+     "evidence_ids": [
+      "E5"
+     ],
+     "quote": "interim maintenance and expenses of proceeding, as the"
+    }
+   ],
+   "rejected_claims": [],
+   "compliance": {
+    "risk": "high",
+    "requires_human_review": true,
+    "review_reasons": [
+     "Answer relies on law that is recorded as repealed or historical."
+    ],
+    "flags": [
+     "E1 (The Code of Criminal Procedure 1973, 02 of 1974 (Rep., Act 46 of 2023) — Section 125) is recorded as repealed: historical, not current law",
+     "The question refers to the IPC/CrPC/Evidence Act. No verified old-to-new section mapping is available, so none is asserted.",
+     "Case-law statements come from retrieved judgment text; confirm the citation in an official report."
+    ]
+   },
+   "final_answer": "PROVISIONAL DRAFT — NOT APPROVED. A human lawyer must review this before it is relied on.\n\n- A magistrate may order a person with sufficient means to pay monthly maintenance to a wife unable to maintain herself. [E1]\n- The Supreme Court laid down guidelines on interim maintenance. [E5]\n- Note: Part of this answer rests on law the corpus records as repealed or no longer in force.\n- Note: The question refers to the IPC/CrPC/Evidence Act. No verified old-to-new section mapping is available, so none is asserted.",
+   "answer_chars": 513,
+   "trace": [
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "drafted",
+     "ms": 10,
+     "claims": 2
+    },
+    {
+     "agent": "citation_checker",
+     "status": "ok",
+     "ms": 7,
+     "verified": 2,
+     "rejected": 0
+    },
+    {
+     "agent": "compliance",
+     "status": "ok",
+     "ms": 0,
+     "risk": "high",
+     "human_review": true
+    }
+   ]
+  },
+  {
+   "scenario": "S5_proviso_rti8",
+   "question": "What exemptions from disclosure does section 8 of the Right to Information Act provide?",
+   "status": "answered",
+   "plan_agents": [
+    "legislation_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 1,
+   "evidence_by_kind": {
+    "legislation": 1,
+    "rule": 0,
+    "judgment": 0
+   },
+   "analysis_prompt_chars": 3849,
+   "analysis_system_chars": 933,
+   "analysis_sees_items": [
+    {
+     "id": "E1",
+     "kind": "legislation",
+     "label": "The Right to Information Act, 2005 — Section 8",
+     "part": "",
+     "full_chars": 3630,
+     "in_prompt": true,
+     "shown_chars": 3630,
+     "pct_of_full": 100
+    }
+   ],
+   "analysis_does_not_see": [],
+   "required_strings_in_analysis_prompt": {
+    "State Legislature": true,
+    "personal information": true,
+    "cabinet papers": true
+   },
+   "opposing_prompt_same_evidence": false,
+   "llm_calls": 2,
+   "verified_claims": [
+    {
+     "text": "There is no obligation to give information that would prejudicially affect the sovereignty and integrity of India.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "disclosure of which would prejudicially affect the sovereignty and integrity"
+    }
+   ],
+   "rejected_claims": [],
+   "compliance": {
+    "risk": "medium",
+    "requires_human_review": false,
+    "review_reasons": [],
+    "flags": [
+     "E1 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal."
+    ]
+   },
+   "final_answer": "- There is no obligation to give information that would prejudicially affect the sovereignty and integrity of India. [E1]\n- Note: E1 has recorded amendments; the text shown is the corpus version, so confirm it is current on the official portal.",
+   "answer_chars": 244,
+   "trace": [
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "drafted",
+     "ms": 0,
+     "claims": 1
+    },
+    {
+     "agent": "citation_checker",
+     "status": "ok",
+     "ms": 4,
+     "verified": 1,
+     "rejected": 0
+    },
+    {
+     "agent": "compliance",
+     "status": "ok",
+     "ms": 0,
+     "risk": "medium",
+     "human_review": false
+    }
+   ]
+  },
+  {
+   "scenario": "S6_revision_drops_verified_claims",
+   "question": "What is the punishment for murder, and for murder by a person already serving a life sentence, under the BNS?",
+   "status": "answered",
+   "plan_agents": [
+    "legislation_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 2,
+   "evidence_by_kind": {
+    "legislation": 2,
+    "rule": 0,
+    "judgment": 0
+   },
+   "analysis_prompt_chars": 1047,
+   "analysis_system_chars": 933,
+   "analysis_sees_items": [
+    {
+     "id": "E1",
+     "kind": "legislation",
+     "label": "The Bharatiya Nyaya Sanhita, 2023 — Section 103",
+     "part": "",
+     "full_chars": 456,
+     "in_prompt": true,
+     "shown_chars": 456,
+     "pct_of_full": 100
+    },
+    {
+     "id": "E2",
+     "kind": "legislation",
+     "label": "The Bharatiya Nyaya Sanhita, 2023 — Section 104",
+     "part": "",
+     "full_chars": 237,
+     "in_prompt": true,
+     "shown_chars": 237,
+     "pct_of_full": 100
+    }
+   ],
+   "analysis_does_not_see": [],
+   "required_strings_in_analysis_prompt": {},
+   "opposing_prompt_same_evidence": false,
+   "llm_calls": 3,
+   "verified_claims": [
+    {
+     "text": "Whoever commits murder shall be punished with death or imprisonment for life and fine.",
+     "evidence_ids": [
+      "E1"
+     ],
+     "quote": "Whoever commits murder shall be punished with death or imprisonment for life,"
+    }
+   ],
+   "rejected_claims": [],
+   "compliance": {
+    "risk": "medium",
+    "requires_human_review": false,
+    "review_reasons": [],
+    "flags": [
+     "Opposing counsel noted: Draft may overstate the scope of section 104"
+    ]
+   },
+   "final_answer": "- Whoever commits murder shall be punished with death or imprisonment for life and fine. [E1]",
+   "answer_chars": 93,
+   "trace": [
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "drafted",
+     "ms": 0,
+     "claims": 3
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "ok",
+     "ms": 0,
+     "attempt": 0,
+     "model": "injected"
+    },
+    {
+     "agent": "legal_analysis",
+     "status": "revised",
+     "ms": 0,
+     "verified": 1,
+     "rejected": 0
+    },
+    {
+     "agent": "citation_checker",
+     "status": "ok",
+     "ms": 17,
+     "verified": 1,
+     "rejected": 0
+    },
+    {
+     "agent": "compliance",
+     "status": "ok",
+     "ms": 0,
+     "risk": "medium",
+     "human_review": false
+    }
+   ]
+  },
+  {
+   "scenario": "S7_no_evidence",
+   "question": "What does section 999 of the BNS say?",
+   "status": "declined",
+   "plan_agents": [
+    "legislation_research"
+   ],
+   "retriever_calls": [
+    {
+     "agent_kind": "leg",
+     "top_k": 4
+    }
+   ],
+   "evidence_items": 0,
+   "evidence_by_kind": {
+    "legislation": 0,
+    "rule": 0,
+    "judgment": 0
+   },
+   "analysis_prompt_chars": null,
+   "analysis_system_chars": null,
+   "analysis_sees_items": [],
+   "analysis_does_not_see": [],
+   "required_strings_in_analysis_prompt": {},
+   "opposing_prompt_same_evidence": "opposing skipped",
+   "llm_calls": 0,
+   "verified_claims": [],
+   "rejected_claims": [],
+   "compliance": null,
+   "final_answer": "'section 999 of the BNS' is not in my legal database. The act may not have a provision with that number, or it has not been indexed. Please check the number; I will not guess what it says.",
+   "answer_chars": 188,
+   "trace": []
+  }
+ ],
+ "citation_checker_probes": [
+  {
+   "probe": "P1 faithful claim",
+   "accepted": true,
+   "reasons": [],
+   "should_be_accepted": true,
+   "checker_correct": true
+  },
+  {
+   "probe": "P2 negation inverted (claim says the opposite, quote real)",
+   "accepted": true,
+   "reasons": [],
+   "should_be_accepted": false,
+   "checker_correct": false
+  },
+  {
+   "probe": "P3 wrong penalty number that exists elsewhere in text (15)",
+   "accepted": true,
+   "reasons": [],
+   "should_be_accepted": false,
+   "checker_correct": false
+  },
+  {
+   "probe": "P4 qualification dropped (applies whenever cheque returned)",
+   "accepted": true,
+   "reasons": [],
+   "should_be_accepted": false,
+   "checker_correct": false
+  },
+  {
+   "probe": "P5 non-existent section 999",
+   "accepted": false,
+   "reasons": [
+    "numbers not in cited evidence: ['999']",
+    "provision 999 is not in cited evidence"
+   ],
+   "should_be_accepted": false,
+   "checker_correct": true
+  },
+  {
+   "probe": "P6 quote from a different evidence item than cited",
+   "accepted": false,
+   "reasons": [
+    "quote not found in cited evidence",
+    "claim wording is not supported by the cited evidence"
+   ],
+   "should_be_accepted": false,
+   "checker_correct": true
+  },
+  {
+   "probe": "P7 holding cited to counsel submissions only",
+   "accepted": false,
+   "reasons": [
+    "holding attributed to the court but cited text is submissions",
+    "counsel's submission presented as a finding",
+    "claim wording is not supported by the cited evidence"
+   ],
+   "should_be_accepted": false,
+   "checker_correct": true
+  },
+  {
+   "probe": "P8 holding cited to submissions + an unrelated analysis item (E3)",
+   "accepted": true,
+   "reasons": [],
+   "should_be_accepted": false,
+   "checker_correct": false
+  },
+  {
+   "probe": "P9 wrong act for a real provision (attributes NI 138 text to BNS)",
+   "accepted": false,
+   "reasons": [
+    "numbers not in cited evidence: ['2023']",
+    "act 'Bharatiya Nyaya Sanhita, 2023' is not in cited evidence"
+   ],
+   "should_be_accepted": false,
+   "checker_correct": true
+  },
+  {
+   "probe": "P10 paraphrase with reversed party (drawer/payee swapped)",
+   "accepted": true,
+   "reasons": [],
+   "should_be_accepted": false,
+   "checker_correct": false
+  }
+ ],
+ "generation_context_truncation": [
+  {
+   "provision": "NI s138",
+   "full_chars": 1950,
+   "shown_chars": 1795,
+   "pct_shown": 92,
+   "required_present_full": {
+    "thirty days": true,
+    "fifteen days": true,
+    "Explanation": true
+   },
+   "required_present_in_llm_context": {
+    "thirty days": true,
+    "fifteen days": true,
+    "Explanation": true
+   },
+   "truncation_marker_shown_to_model": true
+  },
+  {
+   "provision": "BNS s101",
+   "full_chars": 5291,
+   "shown_chars": 1797,
+   "pct_shown": 34,
+   "required_present_full": {
+    "Exception 1": true,
+    "Exception 5": false,
+    "consent": false
+   },
+   "required_present_in_llm_context": {
+    "Exception 1": false,
+    "Exception 5": false,
+    "consent": false
+   },
+   "truncation_marker_shown_to_model": true
+  },
+  {
+   "provision": "RTI s8",
+   "full_chars": 3630,
+   "shown_chars": 1800,
+   "pct_shown": 50,
+   "required_present_full": {
+    "personal information": true,
+    "State Legislature": true,
+    "cabinet papers": true
+   },
+   "required_present_in_llm_context": {
+    "personal information": false,
+    "State Legislature": true,
+    "cabinet papers": true
+   },
+   "truncation_marker_shown_to_model": true
+  },
+  {
+   "provision": "BNS s103",
+   "full_chars": 456,
+   "shown_chars": 456,
+   "pct_shown": 100,
+   "required_present_full": {
+    "five or more persons": true
+   },
+   "required_present_in_llm_context": {
+    "five or more persons": true
+   },
+   "truncation_marker_shown_to_model": false
+  },
+  {
+   "provision": "CRPC s125",
+   "full_chars": 3391,
+   "shown_chars": 1796,
+   "pct_shown": 53,
+   "required_present_full": {
+    "Explanation": true,
+    "Provided": true
+   },
+   "required_present_in_llm_context": {
+    "Explanation": true,
+    "Provided": true
+   },
+   "truncation_marker_shown_to_model": true
+  }
+ ]
+}

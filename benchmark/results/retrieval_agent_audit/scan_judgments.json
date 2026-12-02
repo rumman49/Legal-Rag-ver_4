@@ -1,0 +1,182 @@
+{
+ "judgment_body_chunks": 342364,
+ "chunks_with_margin_letters": 104687,
+ "role_cues": {
+  "n_header": 26495,
+  "n_headnote": 45113,
+  "n_facts": 87751,
+  "facts_chunk_with_holding_language": 4829,
+  "n_submissions": 43827,
+  "n_analysis": 106152,
+  "n_conclusion": 30771,
+  "n_issues": 2255,
+  "submissions_chunk_with_holding_language": 2373,
+  "analysis_chunk_with_counsel_language": 2152,
+  "conclusion_chunk_with_counsel_language": 1771
+ },
+ "docs": 6915,
+ "docs_with_conclusion_over_40pct": 91,
+ "docs_ge40_chunks": 2731,
+ "docs_with_no_conclusion": 195,
+ "docs_with_no_analysis": 521,
+ "samples_conclusion": [
+  {
+   "doc": "c19439a9fb59",
+   "title": "In Re: Recruitment of Visually Impaired in Judicial Services",
+   "para": "5",
+   "head": "ARTICLE 21 – FREEDOM OF EXPRESSION AND OPINION, AND\nACCESS TO INFORMATION\nStates Parties shall take all appropriate measures to\nensure that persons with disabilities can exercise the\nright to freedom of expression and opinion, including the\nfreedom to seek, re"
+  },
+  {
+   "doc": "ed6d2023f0a0",
+   "title": "ASSESSING OFFICER CIRCLE (INTERNATIONAL TAXATION) 2(2)(2) NE",
+   "para": "84",
+   "head": "84. In Case Concerning Kasikili/Sedudu Island- Botswana v Namibia85\ntoo, practice was given signifi cance. The ICJ held, quoting from the\ncommentary of the ILC, that “(t)he importance of such subsequent practice\nin the application of the treaty, as an element "
+  },
+  {
+   "doc": "1ad998d99f7e",
+   "title": "DHARANI SUGARS AND CHEMICALS LTD. v. UNION OF INDIA & ORS.",
+   "para": "45",
+   "head": "(b) of sub-section (1), the Bank shall have due regard to the\nconditions in which, and the objects for which, the institution has\nbeen established, its statutory responsibilities, if any, and the effect\nthe business of such financial institution is likely to h"
+  },
+  {
+   "doc": "8ec982db372f",
+   "title": "Girish Gandhi v. The State of Uttar Pradesh & Ors.",
+   "para": "7",
+   "head": "[2024] 8 S.C.R.\nall FIRs in the concerned State, for cases mentioned in the chart\nset out hereinabove. The same set of sureties is permitted to stand\nas surety in all the States. We feel that this direction will meet the\nends of justice and will be proportiona"
+  },
+  {
+   "doc": "8f5d96a38a77",
+   "title": "M/S SOUTH INDIAN BANK LTD. & ORS. v. NAVEEN MATHEW PHILIP & ",
+   "para": "17",
+   "head": "A\nB\nC\nD\nE\nF\nG\nH\nSUPREME COURT REPORTS\n[2023] 4 S.C.R.\nbound to keep in view while exercising power under Article\n226 of the Constitution.\n45. It is true that the rule of exhaustion of alternative\nremedy is a rule of discretion and not one of compulsion,\nbut it"
+  },
+  {
+   "doc": "5d4a4031f17e",
+   "title": "ROMILA THAPAR AND ORS. v. UNION OF INDIA AND ORS.",
+   "para": "37",
+   "head": "They are also found to be\nproviding strategic inputs in furtherance of the objective of armed\nrebellion as per the strategic document of the banned terrorist\norganisation namely Communist Party of India (Maoist).”\nThe petition was initially taken up for hearin"
+  },
+  {
+   "doc": "538c05a4ae2c",
+   "title": "MADRAS BAR ASSOCIATION v. UNION OF INDIA AND ANR.",
+   "para": "60",
+   "head": "This was the express conclusion\ndrawn in Hinds case [Hinds v. R., 1977 AC 195 : (1976) 2\nWLR 366 : (1976) 1 All ER 353 (PC)]. In Hinds case\n[Hinds v. R., 1977 AC 195 : (1976) 2 WLR 366 : (1976) 1 All\nER 353 (PC)], it was acknowledged that Parliament was not\npr"
+  },
+  {
+   "doc": "8064a09b687f",
+   "title": "UNION OF INDIA & ANR. v. PUSHPAVATHI & ORS. ETC.",
+   "para": "44",
+   "head": "44. In view of the foregoing discussion, we are of the view that\nthe High Court was right in entertaining the writ petitions filed by the\nrespondents (landowners) and was eventfully right in allowing the same\non merits."
+  },
+  {
+   "doc": "b4949323df39",
+   "title": "Oil and Natural Gas Corporation Ltd. v. M/s G & T Beckfield ",
+   "para": "5",
+   "head": "Roy8 in the context of\nArbitration Act 1940 (for short 1940 Act), a Constitution Bench of\nthis Court observed that if the arbitration agreement or the contract\nitself provides for award of interest on the amount found due\nfrom one party to the other, no questi"
+  },
+  {
+   "doc": "9473f5c5bf6f",
+   "title": "M/S. RELIANCE ASSET RECONSTRUCTION COMPANY LTD. v. M/S HOTEL",
+   "para": "34",
+   "head": "34. The letter dated 23rd April 2019 again is not an acknowledgment\nand admission of liability. The language and tone of the letter makes it\nabsolutely clear that the liability was denied. The Corporate Debtor\ncontended that it had paid more than the double th"
+  },
+  {
+   "doc": "3e5fa2858b82",
+   "title": "HASMUKHLAL MADHAVLAL PATEL AND ANR. v. AMBIKA FOOD PRODUCTS ",
+   "para": "52",
+   "head": "(a) such further] shares shall be offered to the persons who, at\nthe date of the offer, are holders of the equity shares of the\ncompany, in proportion, as nearly as circumstances admit, to the\ncapital paid up on those shares at that date;\n(b) the offer aforesa"
+  },
+  {
+   "doc": "b2c5dd99c6c6",
+   "title": "JOSEPH SHINE v. UNION OF INDIA",
+   "para": "58",
+   "head": "The law must also reflect their status as equals in a marriage,\nentitled to the constitutional guarantees of privacy and dignity. The opinion\ndelivered on behalf of four judges in Puttaswamy held thus: “130…As society evolves, so must constitutional doctrine. "
+  },
+  {
+   "doc": "1584deb9deb3",
+   "title": "Peter Augustine v. K.V. Xavier and Others",
+   "para": "5",
+   "head": "[2025] 5 S.C.R.\n15.  We are thus of the considered view that the learned Single Judge\nof the High Court has erred in remitting the matter on the second\noccasion and as a consequence, the present appeal deserves to\nbe allowed.\n16.  In the result, we pass the fo"
+  },
+  {
+   "doc": "38caca738a87",
+   "title": "COMMISSIONER OF GST AND CENTRAL EXCISE v. M/s CITI BANK N. A",
+   "para": "112",
+   "head": "(zu), (zv), (zw), (zx), (zy), (zz), (zza), (zzb), (zzc), (zzd), (zze),\n(zzf), (zzg), (zzh), (zzi), (zzk), (zzl), (zzm), (zzn), (zzo), (zzp),"
+  },
+  {
+   "doc": "ecab7f173436",
+   "title": "COMMON CAUSE (A REGD. SOCIETY) v. UNION OF INDIA & ANOTHER",
+   "para": "197",
+   "head": "A\nB\nC\nD\nE\nF\nG\nH\nSUPREME COURT REPORTS\n[2018] 6 S.C.R.\nought to be made. Such instructions are called an advance\ndirective. One type of advance directive simply designates who\nthe surrogate decision-maker should be. A more substantive\nadvance directive, often c"
+  },
+  {
+   "doc": "f50d2ed2c1f5",
+   "title": "ROJER MATHEW v. SOUTH INDIAN BANK LTD. & ORS.",
+   "para": "231",
+   "head": "(c) more than six months elapse from the date of the reception of the Bill by the\nother House without the Bill being passed by it, the President may, unless the\nBill has elapsed by reason of a dissolution of the House of the People, notify to\nthe Houses by mes"
+  }
+ ],
+ "samples_submissions": [
+  {
+   "doc": "9028c6a4bad7",
+   "title": "YAMAL MANOJBHAI v. UNION OF INDIA & ORS",
+   "para": "11",
+   "head": "11. During the course of the hearing, a preliminary objection has\nbeen raised by the learned counsel appearing on behalf of the respondent\n[KRISHNA MURARI, J.]\n\nA\nB\nC\nD\nE\nF\nG\nH\nSUPREME COURT REPORTS\n[2023] 4 S.C.R.\nstating that since the original relief sought"
+  },
+  {
+   "doc": "1292af1417c7",
+   "title": "AARAV JAIN v. THE BIHAR PUBLIC SERVICE COMMISSION & ORS.",
+   "para": "14-15",
+   "head": "14. Upon such submissions, it has been submitted that the decision\nof the Commission rejecting their candidature was per se illegal,\nunwarranted, unreasonable and too harsh. All the eight appellants who\nwere duly qualified and duly selected have been deprived "
+  },
+  {
+   "doc": "cd91c722d18e",
+   "title": "Vikas Chandra v. State of Uttar Pradesh & Anr.",
+   "para": "1",
+   "head": "[2024] 2 S.C.R.\nin Application under Section 482 No.5961 of 2013. As per the\nimpugned order, in invocation of the power under Section 482 of the\nCode of Criminal Procedure, 1973 (for short “the Cr.PC”), the High\nCourt quashed the order dated 05.04.2012 passed "
+  },
+  {
+   "doc": "bd0673645ba2",
+   "title": "DLF HOME DEVELOPERS LIMITED v. RAJAPURA HOMES PRIVATE LIMITE",
+   "para": "13",
+   "head": "13. Drawing force from the decisions of this Court in the cases of\n(i) Duro Felgura, S.A. v. Gangavaram Port Limited1, (ii) Garware\nWall Ropes Limited v. Coastal Marine Constructions and\nEngineering Limited2, (iii) Mayavati Trading Private Limited v.\nPradyuat "
+  },
+  {
+   "doc": "9f5977038f85",
+   "title": "M/S. INDSIL HYDRO POWER AND MANGANESE LIMITED v. STATE OF KE",
+   "para": "28",
+   "head": "In the drought year of 2002-\n03, 50% of the total generation from the project was during summer\nmonths by utilizing the water from Anayirankal dam.”\nM/S. INDSIL HYDRO POWER AND MANGANESE LIMITED v. STATE OF KERALA AND OTHERS [UDAY UMESH LALIT, J.]\nA\nB\nC\nD\nE\nF\n"
+  },
+  {
+   "doc": "522ccbffd865",
+   "title": "Assistant Commissioner of Income Tax & Another v. M/s Omaxe ",
+   "para": "10",
+   "head": "[2026] 10 S.C.R. Assistant Commissioner of Income Tax & Another v. M/s Omaxe Limited\nfraud or misrepresentation. In Brij Lal and Ors. v. CIT,5 it was\nheld that Chapter XIX-A of the Act, 1961, is a self-contained\ncode. Accordingly, Section 147 of the Act, 1961,"
+  },
+  {
+   "doc": "7ebc764fb912",
+   "title": "MOHD. MUSTAFA v. UNION OF INDIA & ORS.",
+   "para": "11",
+   "head": "11. Mr. Maninder Singh, learned Senior Counsel, stated that\nRespondent No.4 has an exemplary record of service and is a highly\ndecorated officer with more medals than the Appellant. Responding to\nsubmissions of the Appellant pertaining to the report filed in t"
+  },
+  {
+   "doc": "a2acdaf96416",
+   "title": "UNION OF INDIA v. SANJIV CHATURVEDI",
+   "para": "5",
+   "head": "It is submitted that the judgment ought not to be read\nas constricting the scope of Article 226(2). Therefore, to this extent the\ndecision of this Court in the case of Alapan Bandyopadhyay (supra)\nmay require reconsideration.\n5.2 It is further submitted by Shr"
+  },
+  {
+   "doc": "5e90759777ca",
+   "title": "DECCAN PAPER MILLS CO. LTD. v. REGENCY MAHAVIR PROPERTIES & ",
+   "para": "23",
+   "head": "A\nB\nC\nD\nE\nF\nG\nH\n“ ...Sections 42 and 43, as indicated above, go together, and are\nmeant to be coextensive in their operation. That being so, a\ndeclaratory judgment in respect of a disputed status, will be binding\nnot only upon the parties actually before the c"
+  },
+  {
+   "doc": "53003021a92f",
+   "title": "SAMEER KAPOOR AND ANOTHER v. THE STATE THROUGH SUB-DIVISION ",
+   "para": "11",
+   "head": "11. Now so far as question no.2 is concerned, it is the specific\ncase on behalf of the appellants that the application submitted by\nrespondent No.2 for letters of administration under Section 228 of the\nAct is barred by the law of limitation as provided under "
+  }
+ ]
+}

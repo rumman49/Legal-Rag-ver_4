@@ -1,0 +1,20 @@
+..............................Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  17%|#6        | 33/199 [00:00<00:00, 307.89it/s]Loading weights:  32%|###2      | 64/199 [00:00<00:00, 289.60it/s]Loading weights:  55%|#####4    | 109/199 [00:00<00:00, 347.77it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 540.67it/s]
+.........
+----------------------------------------------------------------------
+Ran 39 tests in 124.534s
+
+OK
+to_human_review_and_is_not_auto_approved (backend.tests.test_agents.PipelineTests.test_personal_advice_goes_to_human_review_and_is_not_auto_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Projects\Legal-Rag-ver_4\backend\tests\test_agents.py", line 260, in test_personal_advice_goes_to_human_review_and_is_not_auto_approved
+    self.assertEqual(r["status"], "pending_human_review")
+AssertionError: 'answered' != 'pending_human_review'
+- answered
++ pending_human_review
+
+
+----------------------------------------------------------------------
+Ran 39 tests in 156.586s
+
+FAILED (failures=1)

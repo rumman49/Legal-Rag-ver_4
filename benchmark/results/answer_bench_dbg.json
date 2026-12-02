@@ -1,0 +1,80 @@
+{
+ "finished": "2026-12-02 05:43",
+ "model": "qwen2.5:3b",
+ "mode": "shared",
+ "assign": "",
+ "gpu_peak_mib": 6966,
+ "summary": {
+  "baseline": {
+   "n": 2,
+   "full": 2,
+   "partial": 0,
+   "incorrect": 0,
+   "fully_correct_pct": 100.0,
+   "by_category": {
+    "judgment": {
+     "n": 2,
+     "full": 2,
+     "partial": 0,
+     "incorrect": 0
+    }
+   },
+   "citation_accuracy_pct": 100.0,
+   "false_decline_pct": 0.0,
+   "refusal_quality_pct": 0.0,
+   "evidence_support_pct": null,
+   "avg_latency_s": 66.6,
+   "p95_latency_s": 9.6,
+   "avg_llm_calls": 1
+  }
+ },
+ "summary_text": "model=qwen2.5:3b mode=shared assign=- n=2 gpu_peak_mib=6966\nbaseline  FULL 2/2 = 100.0%  partial 0  incorrect 0  cite 100.0%  false-decline 0.0%  refusal 0.0%  support None  lat 66.6s (p95 9.6)  calls 1\n    judgment   full 2/2 partial 0 incorrect 0",
+ "rows": {
+  "baseline": [
+   {
+    "id": "jd-date-489b0503a42a",
+    "category": "judgment",
+    "q": "On what date was the Supreme Court judgment in My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd (CIVIL APPEAL No. 336/2025) decided?",
+    "status": null,
+    "verdict": "full",
+    "cite_ok": true,
+    "declined": false,
+    "notes": [],
+    "latency_s": 123.6,
+    "llm_calls": 1,
+    "claims_verified": 0,
+    "claims_rejected": 0,
+    "answer": "The Supreme Court judgment in My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd (CIVIL APPEAL No. 336/2025) was decided on 2025-01-10.",
+    "citations": [
+     "My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd, Supreme Court of India (",
+     "My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd, Supreme Court of India (",
+     "My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd, Supreme Court of India (",
+     "My Preferred Transformation & Hospitality Pvt. Ltd. & Anr v. M/s Faridabad Implements Pvt. Ltd, Supreme Court of India ("
+    ],
+    "error": null
+   },
+   {
+    "id": "jd-date-9e9d79fc2f2f",
+    "category": "judgment",
+    "q": "On what date was the Supreme Court judgment in M/s Citicorp Finance (India) Limited v. Snehasis Nanda (CIVIL APPEAL No. 14157/2024) decided?",
+    "status": null,
+    "verdict": "full",
+    "cite_ok": true,
+    "declined": false,
+    "notes": [],
+    "latency_s": 9.6,
+    "llm_calls": 1,
+    "claims_verified": 0,
+    "claims_rejected": 0,
+    "answer": "## Short answer\nThe Supreme Court judgment in M/s Citicorp Finance (India) Limited v. Snehasis Nanda (CIVIL APPEAL No. 14157/2024) was decided on 2025-03-20.\n\n## Details\n- [Source 1] JUDGMENT: M/s Citicorp Finance (India) Limited v. Snehasis Nanda | Court: Supreme Court of India | Decided: 2025-03-20 | Citation: [2025] 3 S.C.R. 866; 2025 INSC 371 | Case no.: CIVIL APPEAL No. 14157/2024\n\n## Important\n- The judgment is applicable to all of India (Central).\n- The judgment is not state-specific.\n- Verify the latest amended text.",
+    "citations": [
+     "M/s Citicorp Finance (India) Limited v. Snehasis Nanda, Supreme Court of India (2025-03-20), Para H3 M/s Citicorp Financ",
+     "M/s Citicorp Finance (India) Limited v. Snehasis Nanda, Supreme Court of India (2025-03-20), Para 20 M/s Citicorp Financ",
+     "M/s Citicorp Finance (India) Limited v. Snehasis Nanda, Supreme Court of India (2025-03-20) M/s Citicorp Finance (india)",
+     "M/s Citicorp Finance (India) Limited v. Snehasis Nanda, Supreme Court of India (2025-03-20), Para 4 M/s Citicorp Finance"
+    ],
+    "error": null
+   }
+  ]
+ }
+}

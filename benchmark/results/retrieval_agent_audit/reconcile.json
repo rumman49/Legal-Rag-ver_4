@@ -1,0 +1,29 @@
+{
+ "jsonl_chunks": 1203724,
+ "chroma_original": 1205898,
+ "jsonl_not_in_chroma_original": 0,
+ "chroma_original_not_in_jsonl": 2174,
+ "chroma_only_ids_by_split": {
+  "legal_legislation": 926,
+  "legal_regulations": 0,
+  "legal_judgments": 453,
+  "legal_other": 795
+ },
+ "chroma_only_ids_in_no_split": 0,
+ "original_not_in_any_split": 1516,
+ "original_not_in_split_equals_sig_dups": true,
+ "sig_dups_by_type": {
+  "schedule": 302,
+  "regulation": 527,
+  "act": 337,
+  "rule": 157,
+  "notification": 119,
+  "amendment_act": 8,
+  "ordinance": 3,
+  "order": 28,
+  "circular": 27,
+  "judgment": 8
+ },
+ "split_vs_plan_mismatch": 0,
+ "split_ids_not_in_original": 0
+}

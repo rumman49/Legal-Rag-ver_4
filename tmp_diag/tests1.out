@@ -1,0 +1,67 @@
+.....F...F...FF.......F.....F.Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  23%|##2       | 45/199 [00:00<00:00, 448.95it/s]Loading weights:  45%|####5     | 90/199 [00:00<00:00, 318.28it/s]Loading weights:  63%|######3   | 126/199 [00:00<00:00, 332.31it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 485.26it/s]
+.........
+======================================================================
+FAIL: test_all_claims_unsupported_declines (backend.tests.test_agents.PipelineTests.test_all_claims_unsupported_declines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Projects\Legal-Rag-ver_4\backend\tests\test_agents.py", line 224, in test_all_claims_unsupported_declines
+    self.assertEqual(r["status"], "declined")
+AssertionError: 'answered' != 'declined'
+- answered
++ declined
+
+
+======================================================================
+FAIL: test_llm_down_reports_error_not_invented_answer (backend.tests.test_agents.PipelineTests.test_llm_down_reports_error_not_invented_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Projects\Legal-Rag-ver_4\backend\tests\test_agents.py", line 231, in test_llm_down_reports_error_not_invented_answer
+    self.assertEqual(r["status"], "error")
+AssertionError: 'answered' != 'error'
+- answered
++ error
+
+
+======================================================================
+FAIL: test_opposing_counsel_revision_one_cycle (backend.tests.test_agents.PipelineTests.test_opposing_counsel_revision_one_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Projects\Legal-Rag-ver_4\backend\tests\test_agents.py", line 267, in test_opposing_counsel_revision_one_cycle
+    self.assertEqual(llm.calls.count("legal_analysis"), 2)          # draft + one revision, never more
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_personal_advice_goes_to_human_review_and_is_not_auto_approved (backend.tests.test_agents.PipelineTests.test_personal_advice_goes_to_human_review_and_is_not_auto_approved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Projects\Legal-Rag-ver_4\backend\tests\test_agents.py", line 250, in test_personal_advice_goes_to_human_review_and_is_not_auto_approved
+    self.assertEqual(r["status"], "pending_human_review")
+AssertionError: 'answered' != 'pending_human_review'
+- answered
++ pending_human_review
+
+
+======================================================================
+FAIL: test_fabricated_quote_rejected (backend.tests.test_agents.VerifyTests.test_fabricated_quote_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Projects\Legal-Rag-ver_4\backend\tests\test_agents.py", line 85, in test_fabricated_quote_rejected
+    self.assertFalse(check_claim(c, self.ev()).supported)
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_decline_closes_stream_and_skips_unreached (backend.tests.test_agent_events.EventFlowTests.test_decline_closes_stream_and_skips_unreached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:\Projects\Legal-Rag-ver_4\backend\tests\test_agent_events.py", line 127, in test_decline_closes_stream_and_skips_unreached
+    self.assertEqual(res["status"], "declined")
+AssertionError: 'answered' != 'declined'
+- answered
++ declined
+
+
+----------------------------------------------------------------------
+Ran 39 tests in 104.652s
+
+FAILED (failures=6)

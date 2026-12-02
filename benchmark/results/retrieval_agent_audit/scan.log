@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Projects\Legal-Rag-ver_4\benchmark\results\retrieval_agent_audit\scripts\scan_chunks.py", line 76, in <module>
+    json.dump({k: [{a: b for a, b in s.items()} for s in v] for k, v in samples.items()}, open("scan_samples.json", "w"), indent=1, ensure_ascii=False)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 180, in dump
+    fp.write(chunk)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u03bc' in position 290: character maps to <undefined>

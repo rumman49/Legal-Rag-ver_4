@@ -1,0 +1,3 @@
+evidence found for 8 of 8 cases
+{"model": "qwen3:4b", "cases": 8, "valid_json": 0, "quotes_verbatim": 0, "key_fact_present": 0, "avg_s": 245.0, "llm_calls": 16, "vram_mib": null, "gpu_used_mib": 7906}
+{"model": "qwen2.5:3b", "cases": 8, "valid_json": 0, "quotes_verbatim": 0, "key_fact_present": 0, "avg_s": 244.6, "llm_calls": 16, "vram_mib": 3721, "gpu_used_mib": 7780}

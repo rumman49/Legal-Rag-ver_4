@@ -1,0 +1,24 @@
+tag=smoke arch=multi n=4
+fully correct : 0/4 = 0.0%
+partial       : 0/4 = 0.0%
+incorrect     : 4/4 = 100.0%
+refusal rate  : 75.0%   held for human review: 0
+citation accuracy (expected authority cited): 0.0%
+source relevance (precision of cited sources): 0.0%
+claim-to-evidence support (answer numbers found in sources): 100.0%
+legal provision accuracy: 0.0%
+case-law accuracy: 0.0%
+avg response time: 123.6s   avg LLM calls/question: 0.50
+GPU memory used (whole GPU incl. other processes), peak: 7745 MiB
+
+by kind:
+  prov_nl    n= 1 correct= 0 partial= 0 incorrect= 1
+  lay        n= 1 correct= 0 partial= 0 incorrect= 1
+  case_name  n= 1 correct= 0 partial= 0 incorrect= 1
+  prov_exact n= 1 correct= 0 partial= 0 incorrect= 1
+
+non-correct:
+  incorrect prov_nl    declined              miss=[] unsup=[] | Constitution of Advisory Committee under the The Information Technology Act, 200
+  incorrect lay        declined              miss=[] unsup=[] | someone forged my signature on a document
+  incorrect case_name  declined              miss=[] unsup=[] | Summarise Bherulal Bhimaji Oswal(D) by Lrs. v. Madhusudan N. Kumbhare
+  incorrect prov_exact error                 miss=[['7', 'day']] unsup=[] | What does section 161 of the The Insolvency and Bankruptcy Code, 2016 say?

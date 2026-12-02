@@ -1,12 +1,13 @@
 """Legal RAG Studio - Main FastAPI Application."""
 import logging
+import os
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 
 # Ensure backend directory is in sys.path so 'app.*' modules resolve seamlessly
 BACKEND_DIR = Path(__file__).resolve().parent / "backend"
@@ -14,6 +15,8 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from app.api.routes import router
+from app.api.agents_routes import router as agents_router
+from app.api.acquisition_routes import router as acquisition_router
 from app.core.config import settings
 from app.core.db_service import init_db
 
@@ -38,6 +41,9 @@ async def lifespan(_app: FastAPI):
         logger.info("Models and vector index pre-warmed.")
     except Exception:
         logger.exception("Model pre-warming failed; the first query will load them instead")
+    if os.environ.get("ACQ_SCHEDULER") == "1":      # scheduled ingestion is opt-in
+        from app.acquisition.pipeline import start_scheduler
+        start_scheduler()
     yield
 
 
@@ -55,12 +61,23 @@ if _cors_origins:
         CORSMiddleware,
         allow_origins=_cors_origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "DELETE"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Content-Type", "X-Admin-Token"],
     )
 
 # Register API routes
 app.include_router(router)
+app.include_router(agents_router)
+app.include_router(acquisition_router)
+
+@app.middleware("http")
+async def no_stale_pages(request, call_next):
+    """The pages are small and change often: always revalidate, so a browser never shows an old UI."""
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/") or request.url.path in ("/lawyer", "/coverage", "/agents"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
 
 # Mount static files directory
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -75,6 +92,30 @@ def serve_index():
     if index_path.exists():
         return FileResponse(str(index_path))
     return {"message": "Legal RAG Studio API Backend is active. Visit /docs for OpenAPI specifications."}
+
+
+@app.get("/lawyer")
+def serve_lawyer():
+    """Human-review desk (held answers)."""
+    return FileResponse(str(STATIC_DIR / "lawyer.html"))
+
+
+@app.get("/coverage")
+def serve_coverage():
+    """What the search index holds."""
+    return FileResponse(str(STATIC_DIR / "coverage.html"))
+
+
+@app.get("/settings")
+def serve_settings():
+    """Customisation lives in the Agent Control Center (agents, models, connectors, prompts)."""
+    return RedirectResponse("/static/agents.html")
+
+
+@app.get("/agents")
+def serve_agents():
+    """The LexCrew 3D agents room (live view of /api/agents/runs)."""
+    return FileResponse(str(STATIC_DIR / "lexcrew.html"))
 
 
 if __name__ == "__main__":

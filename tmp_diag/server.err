@@ -1,0 +1,172 @@
+INFO:     Will watch for changes in these directories: ['C:\\Projects\\Legal-Rag-ver_4\\backend\\app']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [17056] using WatchFiles
+INFO:     Started server process [17840]
+INFO:     Waiting for application startup.
+2026-12-02 13:23:59,257 INFO db_service: MySQL Database 'legal_rag_db_v4' is ready.
+2026-12-02 13:23:59,321 INFO db_service: MySQL Database tables initialized successfully!
+2026-12-02 13:23:59,321 INFO legal_rag: Pre-warming embeddings and ChromaDB...
+2026-12-02 13:23:59,321 INFO app.rag.chroma_manager: [LOCAL CACHE] Using locally saved HuggingFace model from: C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base
+2026-12-02 13:23:59,337 INFO sentence_transformers.base.model: Loading SentenceTransformer model from C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 103/199 [00:00<00:00, 990.49it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1134.50it/s]
+2026-12-02 13:24:01,833 INFO legal_rag: Pre-warming FlashRank reranker...
+2026-12-02 13:24:02,036 INFO legal_rag: Loading corpus text and building BM25 keyword index...
+2026-12-02 13:24:36,366 INFO app.rag.corpus_store: [CORPUS] Loaded 1203724 chunks from 215006d42b58/chunks.jsonl and 2640 uploaded chunks; 656406 provisions.
+2026-12-02 13:26:30,037 INFO app.rag.bm25_index: [BM25] Indexed 1206364 chunks, 783498 terms.
+2026-12-02 13:26:30,045 INFO legal_rag: Models and vector index pre-warmed.
+INFO:     Application startup complete.
+2026-12-02 13:28:46,022 INFO app.rag.law_mapping_service: LawMappingService initialized: 590 IPC->BNS, 526 CrPC->BNSS, 187 IEA->BSA mappings.
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.43it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.43it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 12.95it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 12.90it/s]
+2026-12-02 13:28:57,371 INFO sentence_transformers.base.model: No modules.json found for C:\Projects\Legal-Rag-ver_4\data\models\bge-reranker-v2-m3, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   1%|          | 2/393 [00:00<00:20, 19.31it/s]Loading weights:   4%|▍         | 16/393 [00:00<00:04, 88.47it/s]Loading weights:   8%|▊         | 33/393 [00:00<00:03, 118.90it/s]Loading weights:  12%|█▏        | 48/393 [00:00<00:02, 130.02it/s]Loading weights:  18%|█▊        | 70/393 [00:00<00:02, 157.77it/s]Loading weights:  22%|██▏       | 88/393 [00:00<00:01, 158.06it/s]Loading weights:  27%|██▋       | 106/393 [00:00<00:01, 149.59it/s]Loading weights:  31%|███       | 122/393 [00:00<00:01, 149.63it/s]Loading weights:  35%|███▌      | 138/393 [00:01<00:01, 136.18it/s]Loading weights:  41%|████      | 162/393 [00:01<00:01, 156.70it/s]Loading weights:  45%|████▌     | 178/393 [00:01<00:01, 144.84it/s]Loading weights:  49%|████▉     | 193/393 [00:01<00:01, 139.71it/s]Loading weights:  53%|█████▎    | 210/393 [00:01<00:01, 141.16it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 258.18it/s]
+2026-12-02 13:29:11,188 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:29:16,447 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:29:22,957 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:29:57,856 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 31.58it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 107.46it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.70it/s]
+2026-12-02 13:30:09,476 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:30:16,235 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:30:22,107 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:30:38,276 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:01<00:00,  1.68s/it]Batches: 100%|██████████| 1/1 [00:01<00:00,  1.68s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 69.47it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 80.36it/s]
+2026-12-02 13:30:47,716 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:30:53,871 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:30:59,001 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 13:33:20,329 INFO watchfiles.main: 2 changes detected
+WARNING:  WatchFiles detected changes in 'backend\app\corpus_build\metadata.py', 'backend\app\corpus_build\segmenter.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [17840]
+2026-12-02 13:33:54,848 INFO watchfiles.main: 9 changes detected
+INFO:     Started server process [18152]
+INFO:     Waiting for application startup.
+2026-12-02 13:34:03,098 INFO db_service: MySQL Database 'legal_rag_db_v4' is ready.
+2026-12-02 13:34:03,143 INFO db_service: MySQL Database tables initialized successfully!
+2026-12-02 13:34:03,148 INFO legal_rag: Pre-warming embeddings and ChromaDB...
+2026-12-02 13:34:03,148 INFO app.rag.chroma_manager: [LOCAL CACHE] Using locally saved HuggingFace model from: C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base
+2026-12-02 13:34:03,165 INFO sentence_transformers.base.model: Loading SentenceTransformer model from C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 56/199 [00:00<00:00, 499.47it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 946.44it/s]
+2026-12-02 13:34:05,938 INFO legal_rag: Pre-warming FlashRank reranker...
+2026-12-02 13:34:06,195 INFO legal_rag: Loading corpus text and building BM25 keyword index...
+2026-12-02 13:34:35,845 INFO watchfiles.main: 1 change detected
+WARNING:  WatchFiles detected changes in 'backend\app\corpus_build\segmenter.py'. Reloading...
+2026-12-02 13:35:05,748 INFO app.rag.corpus_store: [CORPUS] Loaded 1203724 chunks from 215006d42b58/chunks.jsonl and 2640 uploaded chunks; 656406 provisions.
+2026-12-02 13:36:39,887 INFO app.rag.bm25_index: [BM25] Indexed 1206364 chunks, 783498 terms.
+2026-12-02 13:36:39,894 INFO legal_rag: Models and vector index pre-warmed.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18152]
+2026-12-02 13:36:47,523 INFO watchfiles.main: 8 changes detected
+WARNING:  WatchFiles detected changes in 'backend\app\corpus_build\segmenter.py'. Reloading...
+Traceback (most recent call last):
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\numpy\__init__.py", line 122, in <module>
+    from numpy.__config__ import show_config
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\numpy\__config__.py", line 4, in <module>
+    from numpy._core._multiarray_umath import (
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\numpy\_core\__init__.py", line 24, in <module>
+    from . import multiarray
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\numpy\_core\multiarray.py", line 11, in <module>
+    from . import _multiarray_umath, overrides
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1322, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1256, in _find_spec
+  File "<frozen importlib._bootstrap>", line 1226, in __exit__
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Projects\Legal-Rag-ver_4\main.py", line 17, in <module>
+    from app.api.routes import router
+  File "C:\Projects\Legal-Rag-ver_4\backend\app\api\routes.py", line 24, in <module>
+    from app.rag.hybrid_retriever import LegalHybridRetriever, reset_retrieval_caches
+  File "C:\Projects\Legal-Rag-ver_4\backend\app\rag\hybrid_retriever.py", line 28, in <module>
+    from app.rag.reranker import get_shared_reranker, legal_rerank
+  File "C:\Projects\Legal-Rag-ver_4\backend\app\rag\reranker.py", line 5, in <module>
+    from flashrank import Ranker, RerankRequest
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\flashrank\__init__.py", line 1, in <module>
+    from .Ranker import Ranker, RerankRequest
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\flashrank\Ranker.py", line 4, in <module>
+    import onnxruntime as ort
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\onnxruntime\__init__.py", line 78, in <module>
+    raise import_capi_exception
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\onnxruntime\__init__.py", line 26, in <module>
+    from onnxruntime.capi._pybind_state import (
+  File "C:\Projects\Legal-Rag-ver_4\.venv\Lib\site-packages\onnxruntime\capi\_pybind_state.py", line 32, in <module>
+    from .onnxruntime_pybind11_state import *  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: import numpy failed
+INFO:     Started server process [21008]
+INFO:     Waiting for application startup.
+2026-12-02 13:36:55,046 INFO db_service: MySQL Database 'legal_rag_db_v4' is ready.
+2026-12-02 13:36:55,083 INFO db_service: MySQL Database tables initialized successfully!
+2026-12-02 13:36:55,083 INFO legal_rag: Pre-warming embeddings and ChromaDB...
+2026-12-02 13:36:55,084 INFO app.rag.chroma_manager: [LOCAL CACHE] Using locally saved HuggingFace model from: C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base
+2026-12-02 13:36:55,105 INFO sentence_transformers.base.model: Loading SentenceTransformer model from C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 34/199 [00:00<00:00, 313.28it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 961.45it/s]
+2026-12-02 13:36:57,820 INFO legal_rag: Pre-warming FlashRank reranker...
+2026-12-02 13:36:58,027 INFO legal_rag: Loading corpus text and building BM25 keyword index...
+2026-12-02 13:37:36,854 INFO app.rag.corpus_store: [CORPUS] Loaded 1203724 chunks from 215006d42b58/chunks.jsonl and 2640 uploaded chunks; 656406 provisions.
+2026-12-02 13:39:02,138 INFO app.rag.bm25_index: [BM25] Indexed 1206364 chunks, 783498 terms.
+2026-12-02 13:39:02,138 INFO legal_rag: Models and vector index pre-warmed.
+INFO:     Application startup complete.
+2026-12-02 13:39:02,234 INFO app.rag.law_mapping_service: LawMappingService initialized: 590 IPC->BNS, 526 CrPC->BNSS, 187 IEA->BSA mappings.
+2026-12-02 13:39:02,521 INFO app.rag.hybrid_retriever: No provision found for named reference(s) ['Article 22']; declining.
+2026-12-02 13:39:02,537 INFO app.rag.hybrid_retriever: Query filters: ["document_types=['constitution']"]
+2026-12-02 13:39:02,537 INFO app.rag.hybrid_retriever: No provision found for named reference(s) ['Article 22']; declining.
+2026-12-02 13:39:02,537 INFO app.rag.hybrid_retriever: Weak or no results under the parsed filters; retrying with jurisdiction/repeal filters only.
+2026-12-02 13:39:02,537 INFO app.rag.hybrid_retriever: No provision found for named reference(s) ['Article 22']; declining.
+2026-12-02 13:44:40,641 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.54it/s][A
+
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.57it/s][A[ABatches: 100%|██████████| 1/1 [00:00<00:00,  2.48it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  2.53it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.55it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.47it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[ABatches: 100%|██████████| 1/1 [00:00<00:00,  6.00it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  5.77it/s]
+
+
+Batches: 100%|██████████| 1/1 [00:00<00:00,  5.44it/s][A[ABatches: 100%|██████████| 1/1 [00:00<00:00,  5.44it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]2026-12-02 13:44:59,489 INFO watchfiles.main: 4 changes detected
+WARNING:  WatchFiles detected changes in 'backend\app\rag\statute_mapping.py'. Reloading...
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|██████████| 1/1 [00:04<00:00,  4.12s/it][ABatches: 100%|██████████| 1/1 [00:04<00:00,  4.12s/it]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.39it/s][A[ABatches: 100%|██████████| 1/1 [00:00<00:00,  2.07it/s]
+2026-12-02 13:45:03,699 INFO sentence_transformers.base.model: No modules.json found for C:\Projects\Legal-Rag-ver_4\data\models\bge-reranker-v2-m3, initializing a new CrossEncoder model.
+Batches: 100%|██████████| 1/1 [00:04<00:00,  4.99s/it]Batches: 100%|██████████| 1/1 [00:04<00:00,  4.99s/it]
+2026-12-02 13:45:05,510 INFO sentence_transformers.base.model: No modules.json found for C:\Projects\Legal-Rag-ver_4\data\models\bge-reranker-v2-m3, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]INFO:     Shutting down
+Loading weights:   2%|▏         | 7/393 [00:00<00:07, 54.42it/s]2026-12-02 13:45:07,289 INFO sentence_transformers.base.model: No modules.json found for C:\Projects\Legal-Rag-ver_4\data\models\bge-reranker-v2-m3, initializing a new CrossEncoder model.
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+Loading weights:   6%|▌         | 24/393 [00:00<00:03, 114.94it/s]Loading weights:  10%|█         | 41/393 [00:00<00:02, 133.79it/s]Loading weights:  14%|█▍        | 55/393 [00:00<00:02, 134.10it/s]Loading weights:  18%|█▊        | 71/393 [00:00<00:02, 137.41it/s]Loading weights:  26%|██▌       | 101/393 [00:00<00:01, 188.06it/s]Loading weights:  31%|███       | 121/393 [00:00<00:01, 186.44it/s]Loading weights:  37%|███▋      | 145/393 [00:00<00:01, 200.33it/s]Loading weights:  42%|████▏     | 166/393 [00:01<00:01, 114.03it/s]Loading weights:  48%|████▊     | 187/393 [00:01<00:01, 130.95it/s]Loading weights:  54%|█████▍    | 213/393 [00:01<00:01, 158.44it/s]Loading weights:  59%|█████▉    | 233/393 [00:01<00:01, 150.26it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 244.03it/s]

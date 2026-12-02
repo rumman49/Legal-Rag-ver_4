@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 51/199 [00:00<00:00, 479.69it/s]Loading weights:  66%|██████▋   | 132/199 [00:00<00:00, 665.64it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 954.73it/s]
+retriever ready in 40s; 40 questions
+[agents 2/40] punishment incorrect  12.9s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|██████████| 1/1 [00:00<00:00,  3.96it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00,  3.78it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  3.96it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  3.78it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   1%|▏         | 5/393 [00:00<00:09, 42.79it/s]Loading weights:   5%|▌         | 20/393 [00:00<00:03, 93.32it/s]Loading weights:   9%|▉         | 37/393 [00:00<00:02, 125.31it/s]Loading weights:  18%|█▊        | 69/393 [00:00<00:01, 184.07it/s]Loading weights:  22%|██▏       | 88/393 [00:00<00:01, 178.60it/s]Loading weights:  28%|██▊       | 109/393 [00:00<00:01, 188.40it/s]Loading weights:  34%|███▎      | 132/393 [00:00<00:01, 188.49it/s]Loading weights:  40%|███▉      | 156/393 [00:00<00:01, 197.27it/s]Loading weights:  46%|████▌     | 181/393 [00:00<00:00, 212.18it/s]Loading weights:  53%|█████▎    | 207/393 [00:01<00:00, 212.65it/s]Loading weights:  58%|█████▊    | 229/393 [00:01<00:00, 182.62it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 304.93it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/393 [00:00<00:04, 79.72it/s]Loading weights:   7%|▋         | 27/393 [00:00<00:02, 131.87it/s]Loading weights:  12%|█▏        | 46/393 [00:00<00:02, 156.30it/s]Loading weights:  16%|█▌        | 62/393 [00:00<00:02, 149.26it/s]Loading weights:  20%|██        | 79/393 [00:00<00:02, 156.08it/s]Loading weights:  26%|██▌       | 102/393 [00:00<00:01, 155.08it/s]Loading weights:  30%|███       | 118/393 [00:00<00:01, 149.39it/s]Loading weights:  35%|███▍      | 136/393 [00:00<00:01, 157.82it/s]Loading weights:  39%|███▉      | 154/393 [00:01<00:01, 163.21it/s]Loading weights:  45%|████▍     | 175/393 [00:01<00:01, 169.60it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 323.21it/s]
+[agents 12/40] judgment   full      135.1s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 51.41it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 21.59it/s]
+[agents 13/40] judgment   full       21.4s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 59.53it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 59.53it/s]
+[agents 19/40] judgment   full       18.4s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 25.50it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 403.57it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 66.99it/s]
+[agents 29/40] lay        incorrect  20.6s calls=3
+
+model=qwen2.5:3b mode=shared assign=- n=40 gpu_peak_mib=7838
+agents    FULL 36/40 = 90.0%  partial 1  incorrect 3  cite 100.0%  false-decline 6.7%  refusal 90.0%  held 2 (content-correct 2; NOT counted; would be 95.0% if approved)  support 88.2  lat 42.0s (p95 107.4)  calls 1.88
+    judgment   full 10/10 partial 0 incorrect 0
+    lay        full 9/10 partial 0 incorrect 1
+    punishment full 8/10 partial 1 incorrect 1
+    refusal    full 9/10 partial 0 incorrect 1
+-> C:\Projects\Legal-Rag-ver_4\benchmark\results\answer_bench_fixed_v3.json

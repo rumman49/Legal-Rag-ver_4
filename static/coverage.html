@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexCrew · Coverage</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .tile { border: 1px solid rgba(59,36,22,.15); border-radius: 10px; padding: 12px 14px; background: rgba(255,255,255,.55); }
+  .tile b { display: block; font-size: 1.6em; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: .85em; opacity: .75; }
+  .bar { height: 10px; border-radius: 5px; background: rgba(59,36,22,.12); overflow: hidden; margin: 6px 0 2px; }
+  .bar i { display: block; height: 100%; background: #b0862f; }
+  table.list { width: 100%; border-collapse: collapse; margin: 6px 0 20px; font-size: .95em; }
+  table.list td { padding: 5px 6px; border-bottom: 1px solid rgba(59,36,22,.1); vertical-align: top; }
+  table.list td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; width: 7em; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 28px; }
+  .ops-title { margin-top: 34px; }
+  .ops { border: 1px solid rgba(59,36,22,.15); border-left: 6px solid #8a8a8a; border-radius: 10px; padding: 4px 16px 6px; margin: 18px 0; background: rgba(255,255,255,.45); }
+  .ops.done { border-left-color: #4f7a4a; }
+  .ops.advice { border-left-color: #b0862f; }
+  .ops.wait { border-left-color: #a8452f; }
+  .ops h2 em { font: 600 11px/1 system-ui, sans-serif; font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #fff;
+               background: #8a8a8a; border-radius: 4px; padding: 4px 7px; margin-right: 10px; vertical-align: middle; }
+  .ops.done h2 em { background: #4f7a4a; }
+  .ops.advice h2 em { background: #b0862f; }
+  .ops.wait h2 em { background: #a8452f; }
+  .ops h3 { font-size: 1em; font-weight: 600; margin: 14px 0 2px; }
+  .ops td .fine { margin: 2px 0 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <path stroke="#3b2416" d="M24 8v31M15 40h18M10 14h28"/>
+      <path stroke="#b0862f" d="M10 14L4 27a6 5 0 0 0 12 0zM38 14l-6 13a6 5 0 0 0 12 0z"/>
+    </g>
+  </symbol>
+</svg>
+<div class="app">
+  <header class="top-bar">
+    <nav class="links left" aria-label="Pages">
+      <a class="link" href="/" target="_blank" rel="noopener">Person's chat</a>
+      <a class="link" href="/lawyer" target="lawyer-desk">Lawyer desk</a>
+      <a class="link" href="/agents" target="agents-3d">Agents in 3D</a>
+      <a class="link" href="/settings">Settings</a>
+      <a class="link" href="/settings">Settings</a>
+      <a class="link on" href="/coverage">Coverage</a>
+    </nav>
+    <a class="mark" href="/coverage"><svg><use href="#logo"/></svg><span>LexCrew</span><small>Coverage</small></a>
+    <div class="links right"><a class="ghost" href="/" target="_blank" rel="noopener">Open chat</a></div>
+  </header>
+  <main class="main"><div class="scroll"><div class="settings">
+    <h1 class="page-title">Law library</h1>
+    <p class="fine">What the search index holds right now: documents, the pieces they were cut into, and the largest sources.</p>
+    <div id="out"><p class="fine">Loading…</p></div>
+  </div></div></main>
+</div>
+<script>
+const fmt = n => (Number(n) || 0).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const tile = (value, label) => `<div class="tile"><b>${value}</b><span>${label}</span></div>`;
+setTimeout(() => { const o = document.getElementById("out"); if (o.textContent.includes("Loading")) o.innerHTML = '<p class="fine">Counting the index. On a large library this can take a few minutes: keep this page open.</p>'; }, 8000);
+fetch("/api/documents/stats").then(r => r.json()).then(d => {
+  const out = document.getElementById("out");
+  if (d.status === "error") { out.innerHTML = `<p class="note">The statistics could not be read: ${esc(d.error)}</p>`; return; }
+  const top = (d.top_documents || []).map(x => {
+    const name = x.name || x.document_name || x.act_name || x.title || (Array.isArray(x) ? x[0] : "");
+    const n = x.chunks ?? x.count ?? x.n ?? (Array.isArray(x) ? x[1] : "");
+    return `<tr><td>${esc(name)}</td><td class="n">${n === "" ? "" : fmt(n)}</td></tr>`;
+  }).join("");
+  out.innerHTML = `
+    <div class="tiles">
+      ${tile(fmt(d.total_documents), "documents in the index")}
+      ${tile(fmt(d.total_chunks), "pieces searched")}
+      ${tile(fmt(d.total_acts), "Acts")}
+      ${tile(esc(d.db_size_mb ?? 0) + " MB", "index size")}
+      ${tile(esc(d.embedding_model || ""), "embedding model")}
+    </div>
+    <p class="fine">Vector store: ${esc(d.vector_store || "")}${d.collection_name ? " · collection " + esc(d.collection_name) : ""}.
+      Acts that are not listed here are not searched, and a question about them is declined rather than answered from memory.</p>
+    ${top ? `<h2>Largest sources</h2><table class="list">${top}</table>` : ""}`;
+}).catch(() => { document.getElementById("out").innerHTML = '<p class="note">The statistics could not be loaded.</p>'; });
+</script>
+</body>
+</html>

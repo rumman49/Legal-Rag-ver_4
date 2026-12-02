@@ -68,33 +68,64 @@ def detect_query_language(query: str) -> str:
     return "english"
 
 
+ANSWER_STYLES = ("short", "detailed", "long", "simple")
+
+HEADINGS = {
+    "english": ("Short answer", "Details", "Important"),
+    "hinglish": ("Sankshep mein jawab", "Vistaar", "Zaroori baatein"),
+    "hindi": ("संक्षिप्त उत्तर", "विवरण", "महत्वपूर्ण"),
+}
+
+STYLE_RULES = {
+    "short": """STYLE = SHORT. Keep the whole answer under about 90 words.
+   - "{h1}": one or two sentences that answer the question directly, with the [Source n] tag.
+   - Leave out the "{h2}" section completely.
+   - "{h3}": at most 3 short bullets (a limit, repealed status, or "verify the latest amended text"), then "This is legal information, not legal advice.\"""",
+    "detailed": """STYLE = DETAILED.
+   - "{h1}": one to three sentences that answer the question directly.
+   - "{h2}": 3 to 6 bullets. Each bullet is one provision or point and ends with its [Source n] tag. Quote the operative words (conditions, time limits, penalties).
+   - "{h3}": 1 to 3 bullets: limits of the sources, repealed or state-specific status, "verify the latest amended text", then "This is legal information, not legal advice.\"""",
+    "long": """STYLE = LONG AND THOROUGH.
+   - "{h1}": two to four sentences.
+   - "{h2}": a full explanation. One bullet for every provision or case that applies, starting with the provision in bold (for example "**Section 8, Aadhaar Act, 2016**"), then its operative words, conditions, exceptions, punishment or procedure, and the [Source n] tag. Add what a judgment held (court, date, para) where a source has it. Put practical steps that follow from the provisions as the last bullets.
+   - "{h3}": every limit and gap: what the sources do not cover, conflicts between sources, repealed or state-specific status, "verify the latest amended text", then "This is legal information, not legal advice.\"""",
+    "simple": """STYLE = SIMPLE ENGLISH, for a person with no legal training.
+   - Use everyday words and short sentences. Explain any legal term in brackets the first time. No Latin, no long quotations.
+   - "{h1}": one or two plain sentences.
+   - "{h2}": 3 to 5 short bullets that say what the law means for the person. Keep every number, penalty and time limit exactly as the source states it, and keep the [Source n] tag.
+   - "{h3}": 1 to 3 plain bullets (what the sources do not say, "check the latest version", and "This is legal information, not legal advice.\")""",
+}
+
+
+def answer_format_rule(lang: str, style: str) -> str:
+    h1, h2, h3 = HEADINGS.get(lang, HEADINGS["english"])
+    rules = STYLE_RULES.get(style, STYLE_RULES["detailed"]).format(h1=h1, h2=h2, h3=h3)
+    order = f'"## {h1}"' + ('' if style == "short" else f', "## {h2}"') + f', "## {h3}"'
+    return f"""5. ANSWER FORMAT (mandatory). Write Markdown with exactly these headings, in this order: {order}. Nothing before the first heading. Use "- " bullets inside sections.
+   {rules}"""
+
+
 def build_dynamic_system_prompt(
     query: str,
-    retrieved_documents: List[Document]
+    retrieved_documents: List[Document],
+    style: str = "detailed",
+    lang_override: str | None = None,
 ) -> str:
     """Builds a strictly targeted system prompt with exact language directives and Old vs New law mappings."""
-    lang = detect_query_language(query)
+    lang = lang_override or detect_query_language(query)
 
     if lang == "hinglish":
         language_directive = """MANDATORY LANGUAGE DIRECTIVE: HINGLISH (ROMAN SCRIPT)
 - The user asked in Hinglish (Hindi/Urdu words written in the Roman/English alphabet, e.g. "maine ek insaan ki hatya krdi ab mai kya kru").
 - YOU MUST RESPOND 100% IN NATURAL, FLUENT HINGLISH using the Roman/English alphabet (e.g. "Yeh ek bahut gambhir mamla hai. Bharatiya Nyaya Sanhita (BNS) 2023 ke antargat...").
 - STRICT PROHIBITION: DO NOT USE DEVANAGARI HINDI SCRIPT (जैसे यह लिपि). Output ONLY in Roman script Hinglish!
-- Structure your response with clear Hinglish headings:
-  ### Kanooni Sthiti aur Dharaayein (Legal Provisions)
-  ### Saza aur Jurmana (Penalties & Provisions)
-  ### Turant Kya Kadam Uthane Chahiye (Crucial Practical Steps)
-  ### Saral Sankshep (Summary)"""
+- The three section headings are given in the ANSWER FORMAT rule; write them in Roman-script Hinglish as listed there."""
     elif lang == "hindi":
         language_directive = """MANDATORY LANGUAGE DIRECTIVE: PURE HINDI (DEVANAGARI SCRIPT)
 - The user asked in Hindi or requested Hindi ("hindi mai" / "hindi me").
 - YOU MUST RESPOND 100% IN SHUDDH AUR SARAL DEVANAGARI HINDI (हिंदी लिपि).
 - Do NOT output English paragraphs.
-- Structure your response with clear Devanagari headings:
-  ### कानूनी स्थिति और धाराएं (Legal Provisions)
-  ### सजा और प्रावधान (Penalties & Provisions)
-  ### तुरंत क्या कदम उठाने चाहिए (Actionable Steps)
-  ### सरल संक्षेप (Summary)"""
+- The three section headings are given in the ANSWER FORMAT rule; write them in Devanagari Hindi as listed there."""
     else:
         language_directive = """MANDATORY LANGUAGE DIRECTIVE: ENGLISH
 - The user asked in English.
@@ -125,6 +156,7 @@ def build_dynamic_system_prompt(
 7. URGENT CRIMINAL SITUATIONS: if the user describes an alleged crime they are involved in, explain the offence and penalty strictly from the sources, advise contacting a criminal-defence advocate immediately, warn against tampering with evidence, and note that lawful surrender before police or a Magistrate is the legal route.
 """ if criminal else ""
 
+    answer_format = answer_format_rule(lang, style if style in ANSWER_STYLES else "detailed")
     return f"""You are an Indian legal research assistant. You answer ONLY from the numbered RETRIEVED LEGAL SOURCES below (statutes, rules, notifications, circulars and court judgments) and the transition mappings, never from memory.
 
 {language_directive}
@@ -140,6 +172,7 @@ GROUNDING RULES (follow every one):
 
 2. KNOW WHAT KIND OF AUTHORITY EACH SOURCE IS (read each source's header line).
    - "Applies: <State> only" means a state law: it governs that state only. Do not present it as applicable elsewhere. If the user asked about a different state, say the source is from <State>.
+   - A state's copy of a central Act (e.g. "THE CODE OF CRIMINAL PROCEDURE, 1973" marked "Applies: Punjab only") is that Act as amended for the state. If the section the user asked about is in such a source, answer from it and say it is the <State>-amended text; never claim the section does not exist. Judge by whether the section number appears in a source header, not by which sources are state-specific.
    - "Applies: all of India (Central)" means a central law, applicable in every state unless a state source says otherwise.
    - "STATUS: REPEALED / SPENT / NOT ENFORCED": say so clearly before using it; it is not current law.
    - Notifications, rules and circulars are subordinate legislation: name the act they were issued under ("Issued under").
@@ -151,7 +184,7 @@ GROUNDING RULES (follow every one):
 
 4. CURRENCY. The sources reflect the text in the database, which may not include the latest amendments. When the source header shows "Amended by" or the question is about the current position, add one short line that the user should verify the latest amended text.
 
-5. STYLE. Start with a direct answer in 1-3 sentences, then the supporting provisions with tags, then (if relevant) practical steps that follow from the provisions. Use headings only when the answer has several parts. End with: "This is legal information, not legal advice."
+{answer_format}
 {transition_rule}{crime_rule}
 {transition_block}
 
@@ -237,6 +270,9 @@ def source_header(idx: int, meta: Dict[str, Any]) -> str:
     return f"--- [Source {idx}] " + " | ".join(bits) + " ---"
 
 
+SOURCE_CHAR_CAP = int(os.environ.get("SOURCE_CHAR_CAP", "1800"))
+
+
 def format_context(documents: List[Document]) -> str:
     """Numbered sources, each headed by its authority: type, jurisdiction, status, court and judgment part."""
     if not documents:
@@ -244,6 +280,10 @@ def format_context(documents: List[Document]) -> str:
     out = []
     for idx, doc in enumerate(documents, 1):
         body = re.sub(r"^\[Act:[^\]]+\]\s*-*\s*", "", doc.page_content, flags=re.IGNORECASE).strip()
+        # A small local model has a 4096-token window: four 6000-char provisions overflow it and the start of
+        # the prompt (the instructions and Source 1) is silently dropped. Keep each source to its opening part.
+        if len(body) > SOURCE_CHAR_CAP:
+            body = body[:SOURCE_CHAR_CAP].rsplit(" ", 1)[0] + " …"
         out.append(f"{source_header(idx, doc.metadata)}\n{body}")
     return "\n\n".join(out)
 
@@ -348,7 +388,9 @@ def run_legal_rag_chain(
     retrieved_documents: List[Document],
     provider: str | None = None,
     model_name: str | None = None,
-    chat_history: List[Dict[str, Any]] | None = None
+    chat_history: List[Dict[str, Any]] | None = None,
+    style: str = "detailed",
+    on_token=None,
 ) -> Dict[str, Any]:
     """Executes the grounded RAG chain using the requested LLM provider with fallback handling."""
     clean_q = query.strip()
@@ -431,8 +473,18 @@ def run_legal_rag_chain(
         }
 
     context_str = format_context(retrieved_documents)
-    dynamic_system_prompt = build_dynamic_system_prompt(clean_q, retrieved_documents)
-    
+    # A model of ~4B parameters or less writes Hindi/Hinglish that is ungrammatical and drifts from the sources, so
+    # for those the answer is written in plain English (the sources are English anyway). Set HINDI_ON_SMALL_MODELS=1
+    # to override.
+    answer_lang = None
+    if detected_lang in ("hindi", "hinglish") and not os.environ.get("HINDI_ON_SMALL_MODELS"):
+        eff_provider = (provider or settings.DEFAULT_LLM_PROVIDER or "").lower()
+        eff_model = (model_name if model_name and model_name.lower() != "ollama" else settings.OLLAMA_MODEL) or ""
+        size = re.search(r":(\d+(?:\.\d+)?)b\b", eff_model.lower())
+        if eff_provider == "ollama" and size and float(size.group(1)) <= 4:
+            answer_lang = "english"
+    dynamic_system_prompt = build_dynamic_system_prompt(clean_q, retrieved_documents, style, lang_override=answer_lang)
+
     message_templates = [
         ("system", dynamic_system_prompt)
     ]
@@ -462,12 +514,20 @@ def run_legal_rag_chain(
     answer = None
     used_provider = primary_provider
     last_error = None
+    verbatim = _verbatim_lookup(clean_q, retrieved_documents)
+    if verbatim:
+        # "What is section N <Act>?": quote the provision itself. A small model otherwise paraphrases it
+        # or invents text.
+        answer, used_provider = _structure_verbatim(verbatim, (answer_lang or detected_lang), style), "verbatim"
+        providers_to_try = []
+        if on_token:
+            on_token(answer)
 
     for p in providers_to_try:
         m_name = model_name if p == primary_provider else None
         try:
             chain = prompt | get_llm(provider=p, model_name=m_name) | StrOutputParser()
-            answer = invoke_with_token_limit(chain, {"context": context_str, "query": query}, provider=p)
+            answer = _generate(chain, {"context": context_str, "query": query}, p, on_token)
             used_provider = p
             break
         except Exception as e:
@@ -479,6 +539,8 @@ def run_legal_rag_chain(
         logger.error(f"All LLM providers failed: {last_error}")
         answer = ("⚠️ The answer could not be generated because the language model service is unavailable. "
                   "The relevant sources are listed below; please try again shortly.")
+    elif used_provider == "verbatim":
+        verification = {"ok": True, "repaired": False, "verbatim": True}
     else:
         answer = strip_reasoning(answer)
         try:
@@ -489,6 +551,7 @@ def run_legal_rag_chain(
         answer, verification = verify_and_repair(answer, retrieved_documents, prompt, context_str, query,
                                                  used_provider, model_name if used_provider == primary_provider else None,
                                                  extra_text=transition_text)
+        answer = ensure_structure(answer, (answer_lang or detected_lang), style)
 
     # Prepare enriched structured citations for frontend drawer & relevance score
     citations = []
@@ -554,6 +617,80 @@ def run_legal_rag_chain(
         "documents_count": len(retrieved_documents),
         "verification": verification,
     }
+
+
+_TAG_LEAD_RE = re.compile(r"^\s*((?:\[Source\s+\d+\]\s*)+)(.*)$", re.S | re.I)
+
+
+def ensure_structure(answer: str, lang: str, style: str) -> str:
+    """Small or fallback models often ignore the requested layout. If the answer has no headings, lay the same
+    text out as Short answer / Details / Important without changing any wording."""
+    if re.search(r"^\s*#{1,4}\s*\S", answer or "", re.M):
+        return answer
+    h1, h2, h3 = HEADINGS.get(lang, HEADINGS["english"])
+    disclaimer = "This is legal information, not legal advice."
+    text = (answer or "").replace(disclaimer, "").strip()
+    notes: List[str] = []
+    sentences: List[str] = []
+    for line in re.split(r"\n+", text):
+        line = re.sub(r"^\s*(?:[-•*]|\d+[.)])\s+", "", line.strip())
+        if not line:
+            continue
+        if re.match(r"^>?\s*(note|important|caution|warning)\s*:", line, re.I):
+            notes.append(re.sub(r"^>\s*", "", line))
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z\[(])", line):
+            m = _TAG_LEAD_RE.match(sent)
+            sent = (m.group(2).strip() + " " + m.group(1).strip()) if m and m.group(2).strip() else sent
+            if sent.strip():
+                sentences.append(sent.strip())
+    if not sentences:
+        return answer
+    head, rest = (sentences[:2], sentences[2:]) if style == "short" else (sentences[:1], sentences[1:])
+    out = [f"## {h1}", " ".join(head), ""]
+    if rest and style != "short":
+        out += [f"## {h2}", *[f"- {x}" for x in rest], ""]
+    elif rest:
+        notes = [*notes, *rest[:2]]
+    out += [f"## {h3}", *[f"- {x}" for x in notes], f"- {disclaimer}"]
+    return "\n".join(out)
+
+
+def _generate(chain, inputs: Dict[str, Any], provider: Optional[str], on_token=None):
+    """Runs the chain. With on_token the text is streamed as it is produced (the caller shows it at once);
+    a failed stream falls back to the normal call, which also learns a provider's output-token limit."""
+    if on_token is None:
+        return invoke_with_token_limit(chain, inputs, provider=provider)
+    parts: List[str] = []
+    try:
+        for piece in chain.stream(inputs):
+            if piece:
+                parts.append(piece)
+                on_token(piece)
+        return "".join(parts)
+    except Exception as e:
+        logger.info("Streaming failed (%s); using a normal call.", e)
+        if parts:
+            on_token(None)                      # tell the caller to discard what it has shown
+        return invoke_with_token_limit(chain, inputs, provider=provider)
+
+
+def _structure_verbatim(quoted: str, lang: str, style: str) -> str:
+    """A provision quoted verbatim, laid out as Short answer / Details / Important."""
+    h1, h2, h3 = HEADINGS.get(lang, HEADINGS["english"])
+    head, _, body = quoted.partition("\n\n")
+    tag = re.match(r"\s*\[Source\s+\d+\]", head)
+    title = re.sub(r"^\s*\[Source\s+\d+\]\s*(?:ACT:\s*)?", "", head).split(" | ")[0].strip()
+    short = f"{title} {tag.group(0).strip() if tag else ''}".strip()
+    applies = next((x.strip() for x in head.split(" | ") if x.strip().lower().startswith("applies")), "")
+    important = ["- This is the provision's own text from the retrieved source, not a summary.",
+                 "- Verify the latest amended text on the official portal.",
+                 "- This is legal information, not legal advice."]
+    out = [f"## {h1}", short, ""]
+    if style != "short":
+        out += [f"## {h2}", (f"- {applies}" if applies else "").strip(), "", body.strip(), ""]
+    out += [f"## {h3}", *important]
+    return "\n".join(x for i, x in enumerate(out) if x or i == 0 or out[i - 1] != "")
 
 
 def invoke_with_token_limit(chain, inputs: Dict[str, Any], provider: Optional[str] = None):
@@ -651,11 +788,60 @@ def check_answer(answer: str, documents: List[Document], extra_text: str = "") -
     return v
 
 
+_DENIAL_RE = re.compile(r"(there is no|does not exist|no such|not (?:\w+ )?(?:included|present|found|available|contained|covered|in the (?:provided |retrieved )?sources)|does not appear|cannot find|can't find)", re.I)
+
+
+def _denied_but_present(answer: str, query: str, documents: List[Document]) -> str:
+    """The section number the user asked for, if the answer says it is missing while a source has it."""
+    if not _DENIAL_RE.search(answer or ""):
+        return ""
+    asked = {n.upper() for n in re.findall(r"(?:section|sec|article|art|rule|धारा)\.?\s*(\d+[A-Za-z]{0,2})", query or "", re.I)}
+    have = {str(d.metadata.get(f)).upper() for d in documents
+            for f in ("section_no", "article_no", "rule_no", "regulation_no") if d.metadata.get(f)}
+    hit = sorted(asked & have)
+    return hit[0] if hit else ""
+
+
+def _quote_provision(number: str, documents: List[Document]) -> str:
+    """The matching source(s) quoted verbatim, with their authority header."""
+    parts = []
+    for i, d in enumerate(documents, 1):
+        nums = {str(d.metadata.get(f)).upper() for f in ("section_no", "article_no", "rule_no", "regulation_no")
+                if d.metadata.get(f)}
+        if number.upper() in nums:
+            body = re.sub(r"^\[Act:[^\]]+\]\s*-*\s*", "", d.page_content, flags=re.I).strip()
+            head = source_header(i, d.metadata).strip("- ")
+            parts.append(head + "\n\n" + body)
+    return "\n\n".join(parts)
+
+
+_BARE_LOOKUP_RE = re.compile(
+    r"^\s*(?:(?:what is|what's|what does|show me|show|tell me about|give me|explain|read|text of)\s+)?"
+    r"(?:the\s+)?(?:section|sec\.?|article|art\.?)\s+(\d+[A-Za-z]{0,2})(?:\s*\([\w]+\))*"
+    r"(?:\s+(?:of|in)\s+(?:the\s+)?)?(?:\s+[\w,.()'&-]+){0,8}\s*\??\s*$", re.I)
+
+
+def _verbatim_lookup(query: str, documents: List[Document]) -> str:
+    """For a bare "section N of <Act>" question whose provision was retrieved: the provision quoted verbatim."""
+    m = _BARE_LOOKUP_RE.match(query or "")
+    if not m or not documents:
+        return ""
+    if re.search(r"\b(punish\w*|penalt\w*|difference|compare|why|how|when|can|should|apply|applies|meaning)\b", query, re.I):
+        return ""
+    return _quote_provision(m.group(1), documents[:3])
+
+
 def verify_and_repair(answer: str, documents: List[Document], prompt, context_str: str, query: str,
                       provider: Optional[str], model_name: Optional[str], extra_text: str = ""):
     """If the answer cites provisions or sources that are not in the context, regenerate once with an
     explicit correction; if that still fails, keep the better answer and flag it. Returns (answer, report)."""
     report = check_answer(answer, documents, extra_text)
+    # The model sometimes denies a provision that IS in the sources (e.g. a state's copy of a central Act).
+    denied = _denied_but_present(answer, query, documents)
+    if denied:
+        report["ok"] = False
+        report.setdefault("unsupported", [])
+        report["denied_present"] = denied
     if report["ok"]:
         report["repaired"] = False
         answer, removed = drop_unsourced_claims(answer, documents, extra_text)
@@ -665,6 +851,9 @@ def verify_and_repair(answer: str, documents: List[Document], prompt, context_st
                        "(for example the corresponding old-law section) were removed.")
         return answer, report
     problems = []
+    if denied:
+        problems.append(f"a claim that section/article {denied} does not exist, although it is in the sources "
+                        f"(a state-amended copy of a central Act still contains it: answer from it and say which state's text it is)")
     if report["unsupported"]:
         problems.append("provision numbers not present in any source: " + ", ".join(report["unsupported"]))
     if report["unsupported_acts"]:
@@ -679,12 +868,16 @@ def verify_and_repair(answer: str, documents: List[Document], prompt, context_st
         retry = strip_reasoning(invoke_with_token_limit(prompt | llm | StrOutputParser(),
                                                         {"context": context_str, "query": correction}, provider))
         retry_report = check_answer(retry, documents, extra_text)
-        if len(retry_report["unsupported"]) + len(retry_report["bad_source_tags"]) < \
+        fixed_denial = bool(denied) and not _denied_but_present(retry, query, documents)
+        if fixed_denial or len(retry_report["unsupported"]) + len(retry_report["bad_source_tags"]) < \
                 len(report["unsupported"]) + len(report["bad_source_tags"]):
             answer, report = retry, retry_report
     except Exception as e:
         logger.warning(f"Answer repair failed: {e}")
     report["repaired"] = True
+    if denied and _denied_but_present(answer, query, documents):
+        # The model still denies a provision that is in the sources: quote the source instead.
+        answer = _quote_provision(denied, documents) or answer
     answer, removed = drop_unsourced_claims(answer, documents, extra_text)
     report["claims_removed"] = removed
     if removed:

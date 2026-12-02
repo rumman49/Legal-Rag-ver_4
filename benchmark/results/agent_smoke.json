@@ -1,0 +1,67 @@
+[
+ {
+  "kind": "prov_nl",
+  "q": "Constitution of Advisory Committee under the The Information Technology Act, 2000",
+  "status": "declined",
+  "refused": true,
+  "llm_calls": 0,
+  "citations": 0,
+  "hit": false,
+  "precision": 0.0,
+  "unsupported_numbers": [],
+  "support": 1.0,
+  "missing_facts": [],
+  "grade": "incorrect",
+  "seconds": 2.9
+ },
+ {
+  "kind": "lay",
+  "q": "someone forged my signature on a document",
+  "status": "declined",
+  "refused": true,
+  "llm_calls": 0,
+  "citations": 0,
+  "hit": false,
+  "precision": 0.0,
+  "unsupported_numbers": [],
+  "support": 1.0,
+  "missing_facts": [],
+  "grade": "incorrect",
+  "seconds": 0.1
+ },
+ {
+  "kind": "case_name",
+  "q": "Summarise Bherulal Bhimaji Oswal(D) by Lrs. v. Madhusudan N. Kumbhare",
+  "status": "declined",
+  "refused": true,
+  "llm_calls": 0,
+  "citations": 0,
+  "hit": false,
+  "precision": 0.0,
+  "unsupported_numbers": [],
+  "support": 1.0,
+  "missing_facts": [],
+  "grade": "incorrect",
+  "seconds": 0.1
+ },
+ {
+  "kind": "prov_exact",
+  "q": "What does section 161 of the The Insolvency and Bankruptcy Code, 2016 say?",
+  "status": "error",
+  "refused": false,
+  "llm_calls": 2,
+  "citations": 0,
+  "hit": false,
+  "precision": 0.0,
+  "unsupported_numbers": [],
+  "support": 1.0,
+  "missing_facts": [
+   [
+    "7",
+    "day"
+   ]
+  ],
+  "grade": "incorrect",
+  "seconds": 491.1
+ }
+]

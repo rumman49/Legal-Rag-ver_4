@@ -1,0 +1,11 @@
+INFO:     Started server process [18220]
+INFO:     Waiting for application startup.
+2026-12-02 08:16:18,294 INFO db_service: MySQL Database 'legal_rag_db_v4' is ready.
+2026-12-02 08:16:18,401 INFO db_service: MySQL Database tables initialized successfully!
+2026-12-02 08:16:18,402 INFO legal_rag: Pre-warming embeddings and ChromaDB...
+2026-12-02 08:16:18,405 INFO app.rag.chroma_manager: [LOCAL CACHE] Using locally saved HuggingFace model from: C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base
+2026-12-02 08:16:18,432 INFO sentence_transformers.base.model: Loading SentenceTransformer model from C:\Projects\Legal-Rag-ver_4\data\models\multilingual-e5-base.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 26/199 [00:00<00:00, 257.41it/s]Loading weights:  42%|████▏     | 83/199 [00:00<00:00, 404.66it/s]Loading weights:  62%|██████▏   | 123/199 [00:00<00:00, 355.98it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 456.43it/s]
+2026-12-02 08:23:18,419 INFO legal_rag: Pre-warming FlashRank reranker...
+2026-12-02 08:23:19,150 INFO legal_rag: Loading corpus text and building BM25 keyword index...
+2026-12-02 08:25:50,852 INFO app.rag.corpus_store: [CORPUS] Loaded 1203724 chunks from 215006d42b58/chunks.jsonl and 2238 uploaded chunks; 656313 provisions.

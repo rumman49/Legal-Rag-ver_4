@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Control Center — Legal RAG</title>
+<style>
+:root{--bg:#f7f2e9;--card:#fffdf9;--raised:#f1eadd;--line:#e7ddcb;--txt:#241a12;--soft:#55473a;--mut:#776757;--walnut:#3b2416;--acc:#85601b;--brass:#c9a24d;--tint:#f9f0da;
+--ok:#1b6b44;--bad:#a82a1f;--warn:#855400;--serif:"Cormorant Garamond","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","Nirmala UI",system-ui,sans-serif;--shadow:0 1px 2px rgba(59,36,22,.06),0 10px 30px rgba(59,36,22,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.top-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:8px 28px;background:rgba(255,253,249,.9);backdrop-filter:saturate(180%) blur(20px);border-bottom:2px solid var(--brass);position:sticky;top:0;z-index:3}
+.links{display:flex;gap:26px;align-items:center}.links.right{justify-content:flex-end}
+.link{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.link:hover{color:var(--txt)}.link.on{color:var(--txt);border-bottom-color:var(--acc)}
+.mark{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--walnut);text-decoration:none;white-space:nowrap}
+.mark svg{width:26px;height:26px;margin-bottom:2px}
+.mark span{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.mark small{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);margin-right:-.34em}
+.page-title{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--walnut);font-size:clamp(24px,3.5vw,34px);text-align:center;margin:22px 0 4px}
+nav{display:flex;gap:6px;padding:14px 28px 6px;flex-wrap:wrap;justify-content:center}
+nav button{background:var(--card);border:1px solid var(--line);color:var(--soft);padding:7px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:13.5px;transition:background .18s,color .18s,box-shadow .18s}
+nav button:hover{background:var(--tint);color:var(--txt)}
+nav button.on{background:var(--walnut);color:#fff;border-color:var(--walnut);box-shadow:0 1px 4px rgba(43,26,14,.25)}
+main{padding:10px 28px 50px;max-width:1150px;margin:0 auto}
+section{display:none}section.on{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:block;color:var(--mut);font-size:12px;letter-spacing:.04em;margin:8px 0 3px}
+input,select,textarea{background:var(--card);color:var(--txt);border:1px solid #d9cab0;border-radius:12px;padding:8px 12px;font:inherit;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--walnut);box-shadow:0 0 0 3px rgba(43,26,14,.10);outline:none}
+input[type=checkbox]{accent-color:var(--acc);width:auto}
+textarea{min-height:120px;font:12.5px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace}.w{width:auto}
+button.b{background:var(--walnut);border:0;color:#fff;border-radius:99px;padding:8px 20px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:500;transition:background .15s,transform .15s}
+button.b:hover{background:#583722}button.b:active{transform:translateY(1px)}
+button.g{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 15px;cursor:pointer;font:inherit;font-size:13px;transition:background .15s}
+button.g:hover{background:var(--raised)}
+button:disabled{opacity:.45;cursor:default}
+.pill{display:inline-block;border-radius:99px;padding:2px 11px;font-size:11.5px;border:1px solid var(--line);color:var(--mut);background:var(--bg)}
+.ok{color:var(--ok);border-color:#b6dcc8;background:#e5f4ec}.bad{color:var(--bad);border-color:#e3b0ac;background:#fcebea}.warn{color:var(--warn);border-color:#e6c176;background:#fdf3dc}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;max-height:340px;overflow:auto;color:var(--soft)}
+.ans{white-space:pre-wrap}.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.grid .card{margin:0}
+details{color:var(--soft)}details summary{cursor:pointer;color:var(--txt)}
+h3{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--walnut);margin:4px 0 8px}
+small{color:var(--mut)}b{color:var(--walnut)}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+@media(max-width:860px){.top-bar{grid-template-columns:auto 1fr;padding:8px 14px}.top-bar>.links.left{display:none}.mark svg{display:none}nav,main{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path stroke="#3b2416" d="M24 8v31M15 40h18M10 14h28"/><path stroke="#b0862f" d="M10 14L4 27a6 5 0 0 0 12 0zM38 14l-6 13a6 5 0 0 0 12 0z"/></g></symbol></svg>
+<header class="top-bar">
+  <div class="links left" aria-label="Pages">
+    <a class="link" href="/">Chat</a><a class="link" href="/lawyer">Lawyer desk</a><a class="link" href="/agents" target="agents-3d">Agents in 3D</a><a class="link on" href="/settings">Settings</a>
+  </div>
+  <a class="mark" href="/"><svg><use href="#logo"/></svg><span>LexCrew</span><small>Agent control center</small></a>
+  <div class="links right"></div>
+</header>
+<h1 class="page-title">Settings &amp; agents</h1>
+<nav id="tabs"></nav>
+<main>
+<section id="t-run"><div class="card"><label>Question</label><textarea id="q" style="min-height:70px;font:14px inherit"></textarea>
+ <div class="row"><label class="w"><input type="checkbox" id="explain" class="w"> simple-language version</label>
+ <select id="lang" class="w"><option value="">auto language</option><option>english</option><option>hindi</option><option>hinglish</option></select>
+ <button class="b" id="ask">Ask the agents</button><span id="askst" class="mut"></span></div></div><div id="out"></div></section>
+
+<section id="t-agents"><div class="mut">Agent registry. Safety agents (🔒) cannot be disabled. Prompt edits are versioned.</div><div id="agents" class="grid"></div></section>
+
+<section id="t-models"><div class="card"><h3>Ollama &amp; model mode</h3><div id="settings"></div>
+ <div class="row" style="margin-top:10px"><button class="b" id="savesettings">Save</button><button class="g" id="validate">Validate configuration</button>
+ <button class="g" id="gpu">GPU / loaded models</button></div><pre id="valout" style="display:none"></pre></div></section>
+
+<section id="t-conn"><div class="mut">External agents are untrusted: responses are schema-validated and shown separately; they never become verified evidence. Secrets: give the <b>name</b> of an environment variable, never the secret.</div>
+ <div id="conns"></div><div class="card"><h3>Add / update connector</h3><textarea id="cform">{
+ "id": "my-agent", "name": "My agent", "type": "rest",
+ "speciality": "", "endpoint": "https://example.com/api",
+ "auth_type": "none", "auth_env": "", "timeout_s": 20, "retries": 1,
+ "input_schema": {}, "output_schema": {}, "enabled": false
+}</textarea><div class="row"><button class="b" id="csave">Save connector</button><span class="mut" id="cmsg"></span></div>
+ <small>types: rest · openai_compatible · ollama · mcp (HTTP) · internal_python</small></div></section>
+
+<section id="t-data"><div class="mut">Free official sources first. Nothing is fetched until a source is enabled and a run is requested. robots.txt, rate limits and allowed hosts are enforced; CAPTCHA/login pages are never bypassed.</div>
+ <div id="colls" class="card"></div><div id="srcs"></div><b>Ingestion history</b><pre id="hist"></pre></section>
+<section id="t-bench"><div class="mut">Answer-level benchmark results (written by benchmark/answer_bench.py).</div><div id="benchout"></div></section>
+<section id="t-logs"><div class="row"><input id="lagent" class="w" placeholder="agent id" style="width:180px"><input id="lrun" class="w" placeholder="run id" style="width:160px"><button class="g" id="lload">Load</button></div><pre id="logs"></pre></section>
+
+<section id="t-rev"><div class="mut">Answers needing a human lawyer. Only a named human can approve; nothing is auto-approved.</div>
+ <div class="row"><input id="reviewer" class="w" placeholder="your name (required to decide)" style="width:260px"><button class="g" id="rload">Refresh</button></div><div id="revs"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path,method='GET',body){const h={'Content-Type':'application/json'}; const r=await fetch(path.startsWith('/api/')?path:'/api/agents'+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail||j));return j}
+const tabs=[['run','Ask'],['agents','Agents'],['models','Models & Ollama'],['conn','Connectors'],['data','Data sources'],['bench','Benchmarks'],['logs','Logs'],['rev','Human review']];
+$('#tabs').innerHTML=tabs.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+$('#tabs').onclick=e=>{const k=e.target.dataset.k;if(!k)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));({agents:loadAgents,models:loadSettings,conn:loadConns,logs:loadLogs,rev:loadRevs,data:loadData,bench:loadBench})[k]?.()};
+$('#tabs button').click();
+
+// ---- ask
+$('#ask').onclick=async()=>{const q=$('#q').value.trim();if(!q)return;$('#askst').textContent='running…';$('#out').innerHTML='';
+ try{const l=$('#lang').value;const r=await api('/ask','POST',{query:q,explain:$('#explain').checked||undefined,languages:l?[l]:undefined});
+ const st={answered:'ok',declined:'warn',pending_human_review:'warn',error:'bad'}[r.status]||'';
+ let h=`<div class="card"><span class="pill ${st}">${esc(r.status)}</span> <span class="pill">${r.llm_calls} LLM calls</span> <span class="pill">${r.elapsed_s}s</span> <span class="pill">mode: ${esc(r.mode)}</span>
+ <div class="ans" style="margin-top:8px">${esc(r.answer)}</div></div>`;
+ for(const [l,t] of Object.entries(r.simple_explanation||{}))h+=`<div class="card"><b>Simple (${esc(l)})</b><div class="ans">${esc(t)}</div></div>`;
+ const c=r.compliance;if(c)h+=`<div class="card"><b>Compliance</b> <span class="pill ${c.risk==='low'?'ok':c.risk==='medium'?'warn':'bad'}">${c.risk} risk</span>${c.requires_human_review?` <span class="pill warn">human review: ${esc(r.review_id)}</span>`:''}<ul>${[...(c.review_reasons||[]),...(c.flags||[])].map(f=>`<li>${esc(f)}</li>`).join('')}</ul><small>${esc(c.disclaimer)}</small></div>`;
+ if((r.rejected_claims||[]).length)h+=`<details class="card"><summary>${r.rejected_claims.length} rejected claim(s)</summary>${r.rejected_claims.map(x=>`<p>${esc(x.text)}<br><small>${esc(x.reasons.join('; '))}</small></p>`).join('')}</details>`;
+ h+=`<details class="card"><summary>Evidence (${(r.evidence||[]).length}) — ${(r.citations||[]).length} cited</summary>${(r.evidence||[]).map(e=>`<p><span class="pill">${e.id}</span> <span class="pill">${e.kind}</span> <b>${esc(e.title)}</b> ${esc(e.provision)} <small>${esc(e.court||e.jurisdiction)} ${esc(e.status)}</small><br><small>${esc(e.snippet)}</small></p>`).join('')}</details>`;
+ if((r.external_findings||[]).length)h+=`<div class="card"><b>External findings (untrusted)</b><pre>${esc(JSON.stringify(r.external_findings,null,1))}</pre></div>`;
+ h+=`<details class="card"><summary>Trace</summary><pre>${esc(r.trace.map(t=>`${t.agent}\t${t.status}\t${t.ms}ms ${t.error||''}`).join('\n'))}</pre></details>`;
+ $('#out').innerHTML=h;$('#askst').textContent=''}catch(e){$('#askst').textContent='';$('#out').innerHTML=`<div class="card bad">${esc(e.message)}</div>`}};
+
+// ---- agents
+async function loadAgents(){const r=await api('');$('#agents').innerHTML=r.agents.map(a=>`<div class="card" data-id="${a.id}">
+ <b>${a.locked?'🔒 ':''}${esc(a.name)}</b> <span class="pill">${a.kind}</span> <span class="pill ${a.enabled?'ok':'bad'}">${a.enabled?'enabled':'disabled'}</span>
+ <div class="mut">${esc(a.role)}</div><small>model now: ${esc(r.models_in_use[a.id]||'— (no LLM)')} · tools: ${esc(a.tools.join(', ')||'none')}</small>
+ <details><summary>Configure</summary>
+ <label>Speciality</label><input class="f-speciality" value="${esc(a.speciality)}">
+ ${a.kind!=='deterministic'?`<label>System prompt</label><textarea class="f-system_prompt">${esc(a.system_prompt)}</textarea>
+ <div class="row"><div><label>Model (individual mode)</label><input class="f-model" value="${esc(a.model||'')}" placeholder="shared"></div>
+ <div><label>Temperature</label><input class="f-temperature" type="number" step="0.05" value="${a.temperature}"></div>
+ <div><label>Max tokens</label><input class="f-max_tokens" type="number" value="${a.max_tokens}"></div></div>`:''}
+ <label>Tool permissions (comma separated)</label><input class="f-tools" value="${esc(a.tools.join(', '))}">
+ <details><summary>Input / output JSON schema</summary><pre>${esc(JSON.stringify({input:a.input_schema,output:a.output_schema},null,1))}</pre></details>
+ <div class="row" style="margin-top:8px"><label class="w"><input type="checkbox" class="f-enabled w" ${a.enabled?'checked':''} ${a.locked?'disabled':''}> enabled</label>
+ <button class="b save">Save</button><button class="g hist">Prompt history</button><button class="g test">Test</button></div>
+ <pre class="res" style="display:none"></pre></details></div>`).join('')}
+$('#agents').onclick=async e=>{const c=e.target.closest('.card');if(!c||!e.target.matches('button'))return;const id=c.dataset.id,res=c.querySelector('.res');res.style.display='block';
+ const f=k=>c.querySelector('.f-'+k);try{
+ if(e.target.classList.contains('save')){const p={speciality:f('speciality').value,tools:f('tools').value.split(',').map(s=>s.trim()).filter(Boolean),enabled:f('enabled').checked};
+  if(f('system_prompt')){p.system_prompt=f('system_prompt').value;p.model=f('model').value.trim()||null;p.temperature=+f('temperature').value;p.max_tokens=+f('max_tokens').value}
+  await api('/registry/'+id,'PUT',p);res.textContent='saved';loadAgents()}
+ if(e.target.classList.contains('hist')){const h=await api('/registry/'+id+'/history');res.innerHTML=h.length?h.map(v=>`v${v.version} · ${new Date(v.ts*1000).toLocaleString()} · ${esc(v.editor)} <button class="g rs" data-v="${v.version}">restore</button><br><small>${esc(v.system_prompt.slice(0,160))}…</small>`).join('<hr>'):'No earlier versions.'}
+ if(e.target.classList.contains('rs')){await api('/registry/'+id+'/restore','POST',{version:+e.target.dataset.v});res.textContent='restored';loadAgents()}
+ if(e.target.classList.contains('test')){const t=prompt('Test input (for research agents: a legal question)');if(!t)return;res.textContent='running…';res.textContent=JSON.stringify(await api('/registry/'+id+'/test','POST',{input:t}),null,1)}
+ }catch(er){res.textContent='Error: '+er.message}};
+
+// ---- settings
+async function loadSettings(){const s=(await api('')).settings;$('#settings').innerHTML=`
+ <label>Mode</label><select id="s-mode"><option value="shared">Shared model (default, least GPU memory)</option><option value="individual">Individual agent models</option></select>
+ <label>Ollama base URL</label><input id="s-url" value="${esc(s.ollama_base_url)}"><label>Shared model</label><input id="s-model" value="${esc(s.shared_model)}">
+ <div class="row"><div><label>Context (num_ctx)</label><input id="s-ctx" type="number" value="${s.num_ctx}"></div><div><label>Timeout s</label><input id="s-to" type="number" value="${s.timeout_s}"></div>
+ <div><label>Retries</label><input id="s-re" type="number" value="${s.retries}"></div><div><label>Parallel research</label><input id="s-par" type="number" value="${s.max_parallel_research}"></div>
+ <div><label>Revision cycles</label><input id="s-rev" type="number" value="${s.max_revision_cycles}"></div></div>`;$('#s-mode').value=s.mode}
+$('#savesettings').onclick=async()=>{try{await api('/settings','PUT',{mode:$('#s-mode').value,ollama_base_url:$('#s-url').value,shared_model:$('#s-model').value,num_ctx:+$('#s-ctx').value,
+ timeout_s:+$('#s-to').value,retries:+$('#s-re').value,max_parallel_research:+$('#s-par').value,max_revision_cycles:+$('#s-rev').value});$('#valout').style.display='block';$('#valout').textContent='saved'}catch(e){$('#valout').style.display='block';$('#valout').textContent='Error: '+e.message}};
+$('#validate').onclick=async()=>{$('#valout').style.display='block';try{$('#valout').textContent=JSON.stringify(await api('/validate'),null,1)}catch(e){$('#valout').textContent='Error: '+e.message}};
+$('#gpu').onclick=async()=>{$('#valout').style.display='block';try{$('#valout').textContent=JSON.stringify(await api('/gpu'),null,1)}catch(e){$('#valout').textContent='Error: '+e.message}};
+
+// ---- connectors
+async function loadConns(){const r=await api('/connectors');$('#conns').innerHTML=(r.connectors.length?r.connectors:[]).map(c=>`<div class="card" data-id="${esc(c.id)}"><b>${esc(c.name)}</b> <span class="pill">${c.type}</span>
+ <span class="pill ${c.health.status==='healthy'?'ok':c.health.status==='unknown'?'':'bad'}">${esc(c.health.status)}</span> <span class="pill ${c.enabled?'ok':''}">${c.enabled?'enabled':'disabled'}</span>
+ <div class="mut">${esc(c.speciality)} · ${esc(c.endpoint)}</div><div class="row"><button class="g hc">Health check</button><button class="g tg">${c.enabled?'Disable':'Enable'}</button><button class="g ed">Edit</button><button class="g dl">Delete</button></div></div>`).join('')||'<div class="card mut">No connectors configured. Internal agents available: '+esc(r.available_internal_agents.join(', '))+'</div>';window._conns=r.connectors}
+$('#conns').onclick=async e=>{const c=e.target.closest('.card');if(!c||!e.target.matches('button'))return;const id=c.dataset.id,cf=window._conns.find(x=>x.id===id);try{
+ if(e.target.classList.contains('hc'))await api('/connectors/'+id+'/health','POST');
+ if(e.target.classList.contains('tg'))await api('/connectors/'+id,'PUT',{...cf,enabled:!cf.enabled});
+ if(e.target.classList.contains('ed')){const{health,...rest}=cf;$('#cform').value=JSON.stringify(rest,null,1);return}
+ if(e.target.classList.contains('dl')&&confirm('Delete connector?'))await api('/connectors/'+id,'DELETE');loadConns()}catch(er){alert(er.message)}};
+$('#csave').onclick=async()=>{try{const o=JSON.parse($('#cform').value);await api('/connectors/'+o.id,'PUT',o);$('#cmsg').textContent='saved';loadConns()}catch(e){$('#cmsg').textContent='Error: '+e.message}};
+
+// ---- logs / reviews
+async function loadLogs(){try{const l=await api(`/logs?limit=200&agent=${encodeURIComponent($('#lagent').value)}&run_id=${encodeURIComponent($('#lrun').value)}`);
+ $('#logs').textContent=l.map(e=>`${new Date(e.ts*1000).toLocaleTimeString()}  ${e.run_id||''}  ${e.agent}  ${e.status}  ${e.ms??''}ms ${e.error||''}`).join('\n')||'No log entries yet.'}catch(e){$('#logs').textContent='Error: '+e.message}}
+$('#lload').onclick=loadLogs;$('#rload').onclick=()=>loadRevs();
+async function loadRevs(){try{const r=await api('/reviews');$('#revs').innerHTML=r.map(t=>`<div class="card" data-id="${t.id}"><span class="pill ${t.status==='pending'?'warn':'ok'}">${t.status}</span> <b>${esc(t.question)}</b>
+ <ul>${t.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ans">${esc(t.draft_answer)}</div>
+ ${t.status==='pending'?`<label>Notes / edited answer</label><textarea class="rn" style="min-height:70px"></textarea><div class="row"><button class="b d" data-d="approve">Approve</button><button class="g d" data-d="edit">Approve with edit</button><button class="g d" data-d="reject">Reject</button></div>`
+ :`<small>${esc(t.reviewer)} · ${esc(t.notes)}</small>${Object.entries(t.simple_explanation||{}).map(([l,x])=>`<p><b>${l}</b>: ${esc(x)}</p>`).join('')}`}</div>`).join('')||'<div class="card mut">No review tasks.</div>'}catch(e){$('#revs').textContent='Error: '+e.message}}
+$('#revs').onclick=async e=>{if(!e.target.classList.contains('d'))return;const c=e.target.closest('.card'),n=c.querySelector('.rn').value,d=e.target.dataset.d;
+ try{await api(`/reviews/${c.dataset.id}/decision`,'POST',{reviewer:$('#reviewer').value,decision:d,notes:d==='edit'?'':n,edited_answer:d==='edit'?n:''});loadRevs()}catch(er){alert(er.message)}};
+
+// ---- data sources / collections
+async function loadData(){try{const c=await api('/api/acquisition/collections');$('#colls').innerHTML='<b>Chroma collections</b> '+Object.entries(c.counts).map(([k,v])=>`<span class="pill ${k.startsWith('legal_')?'ok':''}">${esc(k)}: ${v}</span>`).join(' ')+(c.split_ready?'':' <span class="pill warn">split not active (migration unverified); agents use the original collection</span>');
+ const r=await api('/api/acquisition/sources');window._srcs=r;$('#srcs').innerHTML=r.map(x=>`<div class="card" data-id="${esc(x.id)}"><b>${esc(x.name)}</b> <span class="pill">${x.kind}</span> <span class="pill ${x.access==='free'?'ok':x.access==='restricted'?'bad':'warn'}">${x.access}</span> <span class="pill">${x.method}</span> <span class="pill ${x.enabled?'ok':''}">${x.enabled?'enabled':'disabled'}</span>${x.env_token?` <span class="pill ${x.token_configured?'ok':'warn'}">token ${x.token_configured?'set':'missing'}</span>`:''}
+ <div class="mut">${esc(x.notes)}</div><label>Seed document URLs (one per line)</label><textarea class="seeds" style="min-height:50px">${esc((x.seed_urls||[]).join('\n'))}</textarea>
+ <div class="row"><button class="g tg">${x.enabled?'Disable':'Enable'}</button><button class="g sv">Save URLs</button><button class="b rn">Run now</button></div><pre class="res" style="display:none"></pre></div>`).join('');
+ const h=await api('/api/acquisition/history?limit=30');$('#hist').textContent=h.map(e=>`${e.retrieved_at||''}  ${e.status}  v${e.version||'-'}  ${e.document_type||''}  ${e.title||e.url||''} ${e.error||''}`).join('\n')||'No ingestions yet.'}catch(e){$('#colls').textContent='Error: '+e.message}}
+$('#srcs').onclick=async e=>{const c=e.target.closest('.card');if(!c||!e.target.matches('button'))return;const id=c.dataset.id,x=window._srcs.find(v=>v.id===id),res=c.querySelector('.res'),urls=()=>c.querySelector('.seeds').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ try{if(e.target.classList.contains('tg')){await api('/api/acquisition/sources/'+id,'PUT',{enabled:!x.enabled});loadData()}
+ if(e.target.classList.contains('sv')){await api('/api/acquisition/sources/'+id,'PUT',{seed_urls:urls()});res.style.display='block';res.textContent='saved'}
+ if(e.target.classList.contains('rn')){res.style.display='block';res.textContent='running…';res.textContent=JSON.stringify(await api('/api/acquisition/sources/'+id+'/run','POST',{urls:urls().length?urls():null}),null,1);loadData()}
+ }catch(er){res.style.display='block';res.textContent='Error: '+er.message}};
+async function loadBench(){try{const r=await api('/benchmarks');$('#benchout').innerHTML=r.map(b=>`<div class="card"><b>${esc(b.name)}</b> <small>${esc(b.finished||'')}</small><pre>${esc(b.summary)}</pre></div>`).join('')||'<div class="card mut">No benchmark results yet.</div>'}catch(e){$('#benchout').textContent='Error: '+e.message}}
+</script>
+</body>
+</html>

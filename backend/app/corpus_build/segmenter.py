@@ -314,10 +314,30 @@ def segment_judgment(text: str) -> List[Provision]:
         first, rest = blocks[0][:1500], blocks[0][1500:]
         cut = first.rfind("\n", 0, 1500)
         blocks = [blocks[0][:cut], blocks[0][cut:]] if cut > 200 and rest else blocks
+    if len(blocks[0]) > 2500:                       # still one blob (no newlines at all): keep only the opening as header
+        flat = re.sub(r"\s+", " ", blocks[0])
+        cut = flat.find(". ", 600)
+        cut = cut + 1 if 0 < cut < 1800 else 900
+        blocks = [flat[:cut], flat[cut:]] + blocks[1:]
     out = [Provision(kind="header", heading="Case header", text=blocks[0], extra={"role": "header"})]
     for n, b in enumerate(blocks[1:], 1):
         out.append(Provision(kind="para", number=f"H{n}", text=b, extra={"role": "headnote"}))
     return out + _segment_judgment_body(body, roles_from=0)
+
+
+def _sentence_blocks(text: str, target: int = 1200) -> List[str]:
+    """Splits a long run of text into ~target-char pieces at sentence ends. Used only where the source has no usable paragraph
+    structure (older, unnumbered or multi-opinion judgments), so that one giant block is not indexed as a single 'paragraph'."""
+    flat = re.sub(r"\s+", " ", text).strip()
+    out, start = [], 0
+    while start < len(flat):
+        end = min(start + target, len(flat))
+        if end < len(flat):
+            cut = max(flat.rfind(". ", start + target // 2, start + int(target * 1.5)), flat.rfind("? ", start + target // 2, end))
+            end = cut + 1 if cut > start else min(start + int(target * 1.5), len(flat))
+        out.append(flat[start:end].strip())
+        start = end
+    return [b for b in out if b]
 
 
 def _segment_judgment_body(text: str, roles_from: int = 0) -> List[Provision]:
@@ -333,18 +353,42 @@ def _segment_judgment_body(text: str, roles_from: int = 0) -> List[Provision]:
     out: List[Provision] = []
     if len(starts) >= 3:
         header = "\n".join(lines[:starts[0][0]]).strip()
-        if header:
+        if len(header) > 3500:
+            # Numbering only starts late (or restarts per opinion): most of the text sits before the first numbered
+            # paragraph. Keep the opening as the header and cut the rest into sentence-bounded segments ("S<n>"), which
+            # are machine segments, not the court's paragraph numbers.
+            flat = re.sub(r"\s+", " ", header)
+            cut = flat.find(". ", 600)
+            cut = cut + 1 if 0 < cut < 1800 else 900
+            out.append(Provision(kind="header", heading="Case header", text=flat[:cut], extra={"role": "header"}))
+            for j, piece in enumerate(_sentence_blocks(flat[cut:]), 1):
+                out.append(Provision(kind="para", number=f"S{j}", text=piece))
+        elif header:
             out.append(Provision(kind="header", heading="Case header", text=header, extra={"role": "header"}))
         for k, (li, no) in enumerate(starts):
             end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
             body = "\n".join(lines[li:end]).strip()
-            out.append(Provision(kind="para", number=str(no), text=body))
+            if len(body) > 20000:                     # a "paragraph" this long (modern ones are chunked by the chunker) is several: keep its number on the first piece
+                for j, piece in enumerate(_sentence_blocks(body), 1):
+                    out.append(Provision(kind="para", number=str(no) if j == 1 else f"{no}.S{j}", text=piece))
+            else:
+                out.append(Provision(kind="para", number=str(no), text=body))
     else:
         blocks = [b.strip() for b in re.split(r"\n\s*\n", text) if b.strip()]
+        if blocks and len(blocks[0]) > 2500:
+            # No blank lines: the "first block" is really the whole text. Keep only the opening as the header.
+            flat = re.sub(r"\s+", " ", blocks[0])
+            cut = flat.find(". ", 600)
+            cut = cut + 1 if 0 < cut < 1800 else 900
+            blocks = [flat[:cut]] + [flat[cut:]] + blocks[1:]
         if blocks:
             out.append(Provision(kind="header", heading="Case header", text=blocks[0], extra={"role": "header"}))
-        for n, b in enumerate(blocks[1:], 1):
-            out.append(Provision(kind="para", number=str(n), text=b))
+        n = 0
+        for b in blocks[1:]:
+            for piece in (_sentence_blocks(b) if len(b) > 3500 else [b]):
+                n += 1
+                # "S<n>" marks a machine-made segment of an unnumbered judgment: it is NOT the court's paragraph number.
+                out.append(Provision(kind="para", number=f"S{n}" if len(b) > 3500 or len(blocks) < 4 else str(n), text=piece))
     paras = [p for p in out if p.kind == "para"]
     for idx, p in enumerate(paras):
         p.extra["role"] = classify_role(p.text, idx / max(len(paras) - 1, 1))

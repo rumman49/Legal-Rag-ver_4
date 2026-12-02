@@ -56,6 +56,7 @@ class QueryFilters:
     statute_only: bool = False               # exclude judgments
     strict_types: bool = False               # document_types chosen deliberately (agent tools): no leniency
     explicit: Set[str] = field(default_factory=set)   # which filters the user actually stated
+    collections: tuple = ()                  # preferred split Chroma collections (agent retrieval); () = original
 
     def is_empty(self) -> bool:
         return not (self.jurisdictions or self.document_types or self.year_from or self.year_to
@@ -63,7 +64,7 @@ class QueryFilters:
 
     def as_dict(self) -> Dict:
         d = asdict(self)
-        return {k: (sorted(v) if isinstance(v, set) else v) for k, v in d.items() if v not in (None, set(), False, "")}
+        return {k: (sorted(v) if isinstance(v, set) else v) for k, v in d.items() if v not in (None, set(), False, "", ())}
 
 
 def parse_filters(query: str, current_year: int = 2026) -> QueryFilters:
@@ -117,7 +118,9 @@ def parse_filters(query: str, current_year: int = 2026) -> QueryFilters:
             f.year_from = f.year_to = int(y.group(1))
     if f.year_from or f.year_to:
         f.explicit.add("year")
-    f.include_repealed = bool(REPEAL_RE.search(q))
+    # The IPC, CrPC and Evidence Act are stored as repealed: naming one asks for that law, so do not filter it out.
+    from app.rag.legal_refs import strong_acts
+    f.include_repealed = bool(REPEAL_RE.search(q)) or any(a.code in ("IPC", "CRPC", "IEA") for a in strong_acts(q))
     return f
 
 
@@ -160,7 +163,7 @@ def make_predicate(f: Optional[QueryFilters]) -> Optional[Callable[[Dict], bool]
             y = _year_of(meta)
             if y and ((f.year_from and y < f.year_from) or (f.year_to and y > f.year_to)):
                 return False
-        if not f.include_repealed and meta.get("status") in ("repealed", "spent"):
+        if not f.include_repealed and meta.get("status") in ("repealed", "spent", "superseded"):
             return False
         if needle:
             hay = f"{meta.get('act_name', '')} {meta.get('parent_act', '')} {meta.get('case_title', '')}".lower()

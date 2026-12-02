@@ -1,380 +1,458 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legal RAG — Indian Legal Intelligence Studio</title>
-    <link rel="stylesheet" href="/static/styles.css?v=4.4.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexCrew</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-<!-- Fullscreen Edge-to-Edge Layout Container -->
-<div class="app-layout">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+      <path stroke="#3b2416" d="M24 8v31M15 40h18M10 14h28"/>
+      <path stroke="#b0862f" d="M10 14L4 27a6 5 0 0 0 12 0zM38 14l-6 13a6 5 0 0 0 12 0z"/>
+    </g>
+  </symbol>
+</svg>
 
-    <!-- ====================================================
-         LEFT SIDEBAR
-    ===================================================== -->
-    <aside id="app-sidebar" class="sidebar-island">
-
-        <!-- Brand Header -->
-        <div class="sidebar-brand-row">
-            <div id="brand-toggle" class="brand-identity" title="Legal RAG Studio">
-                <div class="brand-orb-icon">⚖️</div>
-                <div class="brand-identity-text">
-                    <span class="brand-title">Legal RAG</span>
-                    <span class="brand-edition">AI Studio v4.0</span>
-                </div>
-            </div>
-            <button id="sidebar-collapse-btn" class="sidebar-toggle-action" type="button" title="Collapse / Expand Sidebar (Ctrl+[)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="9" y1="3" x2="9" y2="21"></line>
-                </svg>
-            </button>
-        </div>
-
-        <!-- + New Chat Pill Button -->
-        <button id="new-chat-btn" class="btn-new-chat-pill" type="button" title="Start a new chat session (Ctrl+K)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>New Chat</span>
-            <kbd class="kbd-pill">⌘K</kbd>
-        </button>
-
-        <!-- Sidebar Navigation Scroll Area -->
-        <div class="sidebar-scroll-body">
-
-            <!-- Section 1: Features -->
-            <div class="nav-group">
-                <div class="nav-group-title">Features</div>
-                <div class="nav-item active" id="nav-chat-tab">
-                    <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                    <span>Chat Assistant</span>
-                </div>
-                <div class="nav-item" id="nav-archived-tab">
-                    <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
-                    <span>Past Sessions</span>
-                </div>
-                <div class="nav-item" id="nav-library-tab">
-                    <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                    <span>Bare Acts Library</span>
-                </div>
-            </div>
-
-            <!-- Recent Sessions List (Past Conversations) -->
-            <div id="sessions-container" class="nav-group">
-                <div class="nav-group-title" style="display: flex; justify-content: space-between; align-items: center;">
-                    <span>Saved Conversations</span>
-                    <button id="clear-all-sessions-btn" class="session-clear-all-btn" type="button" title="Delete all saved conversations">Clear All</button>
-                </div>
-                <div id="sessions-list" class="sessions-items-list"></div>
-            </div>
-
-            <!-- Section 2: Legal Frameworks & Workspaces -->
-            <div class="nav-group">
-                <div class="nav-group-title">Legal Frameworks</div>
-                <div class="nav-item filter-trigger" data-statute="BNS 2023 ">
-                    <span class="nav-emoji">⚖️</span>
-                    <span>BNS 2023 (Penal Code)</span>
-                </div>
-                <div class="nav-item filter-trigger" data-statute="BNSS 2023 ">
-                    <span class="nav-emoji">🛡️</span>
-                    <span>BNSS 2023 (Procedure)</span>
-                </div>
-                <div class="nav-item filter-trigger" data-statute="BSA 2023 ">
-                    <span class="nav-emoji">📜</span>
-                    <span>BSA 2023 (Evidence)</span>
-                </div>
-                <div class="nav-item filter-trigger" data-statute="Constitution of India Article ">
-                    <span class="nav-emoji">🏛️</span>
-                    <span>Constitution of India</span>
-                </div>
-                <div class="nav-item filter-trigger" data-statute="Hindu Marriage Act ">
-                    <span class="nav-emoji">💍</span>
-                    <span>Family & Civil Law</span>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Sidebar Bottom Premium Card (Knowledge Base) -->
-        <div class="sidebar-bottom-premium-card" id="kb-card">
-            <div class="premium-badge-sparkle">✨</div>
-            <div class="premium-card-title">Knowledge Base</div>
-            <div class="premium-card-sub" id="kb-doc-count">Connecting to Knowledge Base...</div>
-            <button class="btn-upgrade-pill" id="open-library-btn" type="button">Explore Library ↗</button>
-        </div>
-
-    </aside>
-
-    <!-- Mobile Sidebar Backdrop Overlay -->
-    <div id="sidebar-mobile-backdrop" class="sidebar-mobile-backdrop hidden"></div>
-
-    <!-- ====================================================
-         RIGHT WORKSPACE ISLAND
-    ===================================================== -->
-    <main class="workspace-island">
-
-        <!-- Top Header Navigation -->
-        <header class="workspace-top-bar">
-            <!-- Left: Mobile Hamburger + Model Selector Pill -->
-            <div class="top-bar-left">
-                <button id="mobile-sidebar-btn" class="btn-mobile-hamburger" type="button" title="Open Sidebar">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                </button>
-
-                <div class="model-pill-selector">
-                    <span class="model-sparkle-dot"></span>
-                    <select id="model-selector" class="model-select-dropdown" aria-label="Select Legal AI Model">
-                        <option value="groq" selected>Groq — Qwen 3.8 (27B)</option>
-                        <option value="gemini">Google — Gemini Flash</option>
-                        <option value="ollama">Ollama — Local Model</option>
-                    </select>
-                    <svg class="model-dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-            </div>
-
-            <!-- Right: Studio Controls -->
-            <div class="top-bar-actions">
-                <button id="open-settings-btn" class="btn-studio-action" type="button" title="View ChromaDB and System Status">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                    <span>Status</span>
-                </button>
-                <button id="export-chat-btn" class="btn-studio-action" type="button" title="Export conversation transcript">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    <span>Export</span>
-                </button>
-                <button id="clear-current-chat-btn" class="btn-studio-action danger" type="button" title="Clear current messages">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    <span>Clear</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- Chat Viewport & Messages Scroll Area -->
-        <div id="chat-container" class="workspace-content-viewport">
-
-            <!-- Hero Welcome Center (Zyricon Centerpiece) -->
-            <div id="empty-state" class="zyricon-hero-center">
-
-                <!-- Glowing Purple 3D Crystal Orb -->
-                <div class="crystal-purple-orb-wrap">
-                    <div class="crystal-purple-orb">
-                        <div class="orb-inner-shine"></div>
-                    </div>
-                    <div class="orb-reflection-glow"></div>
-                </div>
-
-                <!-- Hero Title & Subtitle -->
-                <h1 class="zyricon-hero-headline">Ready to Explore Indian Law?</h1>
-                <p class="zyricon-hero-sub" id="hero-statute-sub">Strictly grounded in BNS 2023, BSA 2023, the Code of Civil Procedure, the Negotiable Instruments Act, and indexed Bare Acts.</p>
-
-                <!-- Quick Statute Pill Tags -->
-                <div class="hero-quick-statute-tags">
-                    <button class="hero-tag-pill" type="button" data-prompt="Section 63 and Section 64 of BNS (Bharatiya Nyaya Sanhita) kya hai?">
-                        <span>⚖️ BNS 2023</span>
-                    </button>
-                    <button class="hero-tag-pill" type="button" data-prompt="What does Section 103 cover across BNSS and other Indian Acts?">
-                        <span>🛡️ BNSS 2023</span>
-                    </button>
-                    <button class="hero-tag-pill" type="button" data-prompt="What is Article 44 of the Constitution of India regarding Uniform Civil Code?">
-                        <span>🏛️ Constitution</span>
-                    </button>
-                    <button class="hero-tag-pill" type="button" data-prompt="What is Section 138 of Negotiable Instruments Act for cheque bounce?">
-                        <span>💳 NI Act 138</span>
-                    </button>
-                </div>
-
-                <!-- Center Zyricon Input Card -->
-                <div class="zyricon-center-card-wrap">
-                    <!-- Live Keyword Autocomplete Popover -->
-                    <div id="keyword-suggestions-popover" class="autocomplete-popover hidden">
-                        <div class="popover-header">
-                            <span>💡 Legal Sections & Topics Quick Match</span>
-                            <span class="popover-hint">Press <strong>Tab</strong> or <strong>↑/↓</strong> to select</span>
-                        </div>
-                        <div id="keyword-suggestions-list" class="popover-list"></div>
-                    </div>
-
-                    <!-- Attached Files Dock Bar -->
-                    <div id="attached-files-bar" class="attached-dock-bar hidden">
-                        <div class="attached-dock-header">
-                            <span id="attached-files-count">0 PDFs attached</span>
-                            <div class="attached-dock-actions">
-                                <button id="upload-button" class="btn-instant-index" type="button">⚡ Index to Knowledge Base</button>
-                                <button id="clear-attached-btn" class="btn-clear-attached" type="button">✕</button>
-                            </div>
-                        </div>
-                        <div id="attached-files-list" class="attached-dock-chips"></div>
-                        <div id="upload-status" class="dock-upload-status-text"></div>
-                    </div>
-
-                    <!-- Zyricon Prompt Card -->
-                    <form id="ask-form" class="zyricon-prompt-card">
-                        <div class="prompt-upper-row">
-                            <span class="prompt-sparkle-icon">✨</span>
-                            <textarea
-                                id="question"
-                                name="question"
-                                rows="2"
-                                maxlength="3500"
-                                required
-                                autocomplete="off"
-                                placeholder="Ask any legal question in English, Hindi, or Hinglish (e.g. 'Section 64 BNS' or 'Article 44')..."
-                            ></textarea>
-                        </div>
-                        <div class="prompt-lower-toolbar">
-                            <div class="prompt-tools-left">
-                                <label for="pdf-input" class="tool-btn" title="Attach legal Document (PDF, TXT, DOCX, MD) to index">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
-                                    <span>Attach Doc</span>
-                                </label>
-                                <input id="pdf-input" type="file" multiple accept=".pdf,.txt,.docx,.md,text/markdown,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-
-                                <button class="tool-btn" id="btn-quick-statute-filter" type="button" title="Filter by legal statute">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                                    <span>Statutes</span>
-                                </button>
-                            </div>
-                            <div class="prompt-tools-right">
-                                <button id="voice-input-btn" class="btn-voice-mic" type="button" title="Auto-detect Voice Input (English/Hindi/Hinglish)">
-                                    <span id="voice-icon">🎙️</span>
-                                    <span id="voice-pulse-ring" class="voice-ring hidden"></span>
-                                </button>
-                                <button id="ask-button" type="submit" class="btn-zyricon-send" title="Send question (Enter)">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Bottom 3-Card Discovery Grid (Like Zyricon) -->
-                <div class="zyricon-bottom-grid">
-                    <div class="discovery-feature-card" data-prompt="Section 63 and Section 64 of BNS 2023 for rape definition and punishment">
-                        <div class="feature-card-top">
-                            <div class="feature-card-title-group">
-                                <span class="feature-icon">⚖️</span>
-                                <strong>Criminal Codes</strong>
-                            </div>
-                            <span class="feature-badge">BNS §64 & §103</span>
-                        </div>
-                        <p class="feature-card-desc">Definition of rape, consent parameters, murder penalties, & mob lynching clauses under BNS 2023.</p>
-                    </div>
-
-                    <div class="discovery-feature-card" data-prompt="What is Article 44 of Constitution of India regarding Uniform Civil Code?">
-                        <div class="feature-card-top">
-                            <div class="feature-card-title-group">
-                                <span class="feature-icon">🏛️</span>
-                                <strong>Constitutional Law</strong>
-                            </div>
-                            <span class="feature-badge">Article 44 UCC</span>
-                        </div>
-                        <p class="feature-card-desc">Uniform Civil Code Directive Principles, Article 21 Right to Privacy, & State Assembly disqualifications.</p>
-                    </div>
-
-                    <div class="discovery-feature-card" data-prompt="What does Section 103 BNSS cover for search of closed places and Section 138 NI Act?">
-                        <div class="feature-card-top">
-                            <div class="feature-card-title-group">
-                                <span class="feature-icon">📜</span>
-                                <strong>Civil & Procedures</strong>
-                            </div>
-                            <span class="feature-badge">BNSS & NI Act</span>
-                        </div>
-                        <p class="feature-card-desc">Search of closed places, anticipatory bail, e-FIR, Res Judicata doctrine, & Section 138 cheque dishonour.</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Floating Bottom Dock Bar (When messages are active) -->
-        <div id="floating-dock-wrap" class="floating-workspace-dock hidden">
-            <!-- Popover & Attached files are dynamically attached here when chat is running -->
-            <div id="dock-prompt-placeholder"></div>
-        </div>
-
-    </main>
-
-</div>
-
-<!-- ====================================================
-     SLIDE-OUT LEGAL LIBRARY & STATUTES DRAWER
-===================================================== -->
-<div id="kb-modal" class="drawer-backdrop hidden">
-    <div class="drawer-container">
-        <div class="drawer-header">
-            <div class="drawer-title-group">
-                <span class="drawer-icon">📚</span>
-                <div>
-                    <h2 class="drawer-title">Bare Acts Knowledge Base</h2>
-                    <p class="drawer-sub">Inventory of indexed statutes, constitutional articles, and ChromaDB chunks</p>
-                </div>
-            </div>
-            <button id="close-kb-modal-btn" class="drawer-close-btn" type="button" title="Close Drawer (Esc)">✕</button>
-        </div>
-
-        <!-- Metrics Overview -->
-        <div class="drawer-metrics-grid">
-            <div class="drawer-metric-item">
-                <span class="dm-label">Total Chunks</span>
-                <span id="modal-total-chunks" class="dm-value">—</span>
-            </div>
-            <div class="drawer-metric-item">
-                <span class="dm-label">Legal Acts</span>
-                <span id="modal-total-docs" class="dm-value">—</span>
-            </div>
-            <div class="drawer-metric-item">
-                <span class="dm-label">Embedding Model</span>
-                <span class="dm-value small">MPNet Multilingual (768d)</span>
-            </div>
-            <div class="drawer-metric-item">
-                <span class="dm-label">Constitution</span>
-                <span class="dm-value small">2024 (106th Amendment)</span>
-            </div>
-        </div>
-
-        <!-- Real-Time Filter Search -->
-        <div class="drawer-search-row">
-            <input id="kb-search-input" type="text" placeholder="Search indexed Acts (e.g. 'BNS', 'Constitution', 'Marriage', 'Contract')...">
-        </div>
-
-        <!-- Acts Table View -->
-        <div class="drawer-table-wrapper">
-            <table class="drawer-table">
-                <thead>
-                    <tr>
-                        <th>Legal Statute</th>
-                        <th>Category</th>
-                        <th>Pages</th>
-                        <th>Chunks</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="kb-documents-tbody"></tbody>
-            </table>
-        </div>
-
-        <!-- Drawer Footer -->
-        <div class="drawer-footer">
-            <span class="drawer-footer-note">⚡ Real-time Hybrid Keyword & Substantive Section Retrieval</span>
-            <label for="pdf-input" class="btn-drawer-upload">
-                <span>+ Upload Document (PDF, TXT, DOCX, MD)</span>
-            </label>
-        </div>
+<div class="app">
+  <header class="top-bar">
+    <nav class="links left" aria-label="Pages">
+      <a class="link on" href="/">Chat</a>
+      <a class="link" href="/lawyer" target="lawyer-desk">Lawyer desk</a>
+      <a class="link" href="/agents" target="agents-3d">Agents in 3D</a>
+      <a class="link" href="/settings">Settings</a>
+    </nav>
+    <a class="mark" href="/" id="home"><svg><use href="#logo"/></svg><span>LexCrew</span><small>Legal assistant</small></a>
+    <div class="links right">
+      <button class="ghost" id="menu" aria-expanded="false" aria-controls="drawer">History</button>
+      <button class="pill-btn" id="new">New question</button>
     </div>
+  </header>
+
+  <main class="main">
+    <div class="scroll" id="scroll">
+      <div class="welcome" id="welcome">
+        <div class="headline">
+          <h1>Justice, explained</h1>
+          <p class="kicker">Indian law in plain words</p>
+        </div>
+        <section class="hero">
+          <div class="hero-text">
+            <p class="eyebrow">Namaste, welcome to LexCrew</p>
+            <h2>What is your legal question?</h2>
+            <p>Type it below in your own words.</p>
+            <div class="assure">
+              <strong id="mode">Answers come from the law itself</strong>
+              <span id="mode-text">Every answer cites the Act, section or judgment it was found in. Risky answers can be held for a lawyer.</span>
+            </div>
+          </div>
+        </section>
+        <p class="section-title">Common questions</p>
+        <div class="cards">
+          <button class="card" data-q="police meri FIR darj nahi kar rahi hai, main kya karun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>FIR not registered</b><span>Police meri FIR darj nahi kar rahi hai, main kya karun?</span></button>
+          <button class="card" data-q="What is the punishment for theft?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5zM8 9h8M8 13h8M8 17h5"/></svg><b>Punishment for theft</b><span>What is the punishment for theft?</span></button>
+          <button class="card" data-q="is school staff liable for not reporting a sexual offence against a child under POCSO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5zM7 12.5V17c3 2.5 7 2.5 10 0v-4.5"/></svg><b>Child safety at school</b><span>Is school staff liable for not reporting abuse of a child under POCSO?</span></button>
+        </div>
+      </div>
+      <div class="column" id="chat" hidden></div>
+    </div>
+
+    <div class="composer">
+      <form class="input" id="form">
+        <textarea id="box" rows="1" maxlength="2000" placeholder="Ask in English, Hindi or Hinglish…" aria-label="Your question"></textarea>
+        <div class="row">
+          <div class="styles" id="styles" role="group" aria-label="Answer length">
+            <button type="button" data-style="short">Short</button>
+            <button type="button" data-style="detailed">Detailed</button>
+            <button type="button" data-style="long">Long</button>
+            <button type="button" data-style="simple">Simple English</button>
+          </div>
+          <span class="spacer"></span>
+          <select class="chip optional" id="engine" aria-label="AI model"><option value="ollama">Ollama (local)</option><option value="groq">Groq</option><option value="gemini">Gemini</option></select>
+          <button class="send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </form>
+      <div class="foot">Prototype for demonstration. Not legal advice.</div>
+    </div>
+  </main>
 </div>
 
-<script src="/static/app.js?v=4.6.0"></script>
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your questions" hidden>
+  <div class="history-head">
+    <span class="label">Your questions</span>
+    <button class="clear" id="clear" hidden>Delete all</button>
+    <button class="ghost" id="close">Close</button>
+  </div>
+  <div class="history" id="history"></div>
+  <nav class="drawer-links" aria-label="Pages">
+    <a class="link" href="/lawyer" target="lawyer-desk">Lawyer desk</a>
+    <a class="link" href="/agents" target="agents-3d">Agents in 3D</a>
+    <a class="link" href="/settings">Settings</a>
+  </nav>
+</aside>
+
+<script src="/static/common.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE = "nyaya-chats";
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
+
+let chats = [];
+try { chats = JSON.parse(localStorage.getItem(STORE)) || []; } catch { chats = []; }
+let current = null, busy = false;
+
+// only the person's words and ticket numbers are remembered in the browser
+function remember() {
+  try { localStorage.setItem(STORE, JSON.stringify(chats.slice(0, 20))); } catch { /* private window */ }
+}
+
+function avatar() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", "#logo");
+  svg.append(use);
+  return svg;
+}
+
+function botRow() {
+  const row = el("div", "bot"), body = el("div", "body");
+  row.append(avatar(), body);
+  $("chat").append(row);
+  return body;
+}
+
+const toBottom = () => { $("scroll").scrollTop = $("scroll").scrollHeight; };
+
+function noteBox(text) {
+  const note = el("div", "box");
+  note.append(el("h3", "", "Note from the lawyer"), el("p", "", text));
+  return note;
+}
+
+// a reviewed answer looks the same whether it was approved just now or earlier
+function showAnswer(body, data, animate, reviewed) {
+  const answer = personAnswer(data);
+  body.replaceChildren(answer);
+  if (reviewed) body.prepend(el("span", "pill ok", "✓ Reviewed by a lawyer"));
+  if (data.note) body.append(noteBox(data.note));
+  if (data.helplines && data.helplines.length) body.append(helpBox(data.helplines));
+  // when no answer could be given, the sources are what the person gets: show them open
+  const refused = isWritten(data.written) && !data.written.points.length;
+  if (hasSources(data)) body.append(sourcesBox(data.sources, refused));
+  if (animate) typeOut(answer, $("scroll"));
+}
+
+function showTicket(body, ticket, animate) {
+  if (ticket.status === "approved") return showAnswer(body, ticket, animate, true);
+  body.replaceChildren();
+  if (ticket.status === "waiting") {
+    body.append(el("span", "pill wait", "Waiting for lawyer review"),
+                el("p", "", "A lawyer is checking this answer. It will appear here by itself."));
+  } else {
+    body.append(el("span", "pill no", "Not approved"),
+                el("p", "", "A lawyer did not approve an answer to this question."));
+    if (ticket.note) body.append(noteBox(ticket.note));
+  }
+  if (ticket.helplines && ticket.helplines.length) body.append(helpBox(ticket.helplines));
+  if (hasSources(ticket)) body.append(sourcesBox(ticket.sources, true));
+}
+
+// keep asking until the lawyer has decided
+function watch(body, id, chatId) {
+  const timer = setInterval(async () => {
+    if (!body.isConnected || current.id !== chatId) return clearInterval(timer);
+    try {
+      const ticket = await call(`/api/ticket/${id}`);
+      if (ticket.status === "waiting") {
+        if (!body.querySelector(".pill")) showTicket(body, ticket);     // it could not be checked before
+        return;
+      }
+      clearInterval(timer);
+      showTicket(body, ticket, true);
+      body.scrollIntoView({ block: "start" });
+    } catch { /* the server may be restarting, or look-ups are paused for a while (429) */ }
+  }, 3000);
+}
+
+
+// the backend's answer and the sources it was built from (text only, never HTML)
+const STYLES = { short: "Short", detailed: "Detailed", long: "Long", simple: "Simple English" };
+
+function compactReply(data) {
+  return { q: data.q || "", style: data.style || "detailed", text: data.text || "", citations: (data.citations || []).slice(0, 8).map(c => ({
+    name: c.legal_reference || c.doc_name || c.act_name || "Source", no: c.source_no || "",
+    snippet: String(c.snippet || c.text || "").slice(0, 700) })) };
+}
+
+function showReply(body, reply, animate) {
+  const answer = formatAnswer(reply.text);
+  body.replaceChildren(answer);
+  if (reply.citations && reply.citations.length) {
+    const details = el("details", "cites");
+    details.append(el("summary", "", `View citations (${reply.citations.length})`));
+    for (const c of reply.citations) {
+      const entry = el("div", "cite-entry");
+      entry.append(el("p", "cite-name", (c.no ? `[Source ${c.no}] ` : "") + c.name));
+      if (c.snippet) entry.append(el("blockquote", "", c.snippet));
+      details.append(entry);
+    }
+    body.append(details);
+  }
+  if (reply.q) {
+    const row = el("div", "restyle");
+    row.append(el("span", "label", "Ask again as"));
+    for (const [key, name] of Object.entries(STYLES)) {
+      if (key === reply.style) continue;
+      const b = el("button", "", name);
+      b.type = "button";
+      b.onclick = () => { if (!busy) send(reply.q, key); };
+      row.append(b);
+    }
+    body.append(row);
+  }
+  if (animate) typeOut(answer, $("scroll"));
+}
+
+const TRASH = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3";
+// deleting only forgets the chat in this browser, so say what stays behind
+const KEPT = "\n\nThis removes it from this browser only. Tickets and saved answers on the lawyer side are kept.";
+
+function trashIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  for (const [name, value] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+       "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" })) svg.setAttribute(name, value);
+  path.setAttribute("d", TRASH);
+  svg.append(path);
+  return svg;
+}
+
+function drawHistory() {
+  $("history").replaceChildren(...chats.map(chat => {
+    const row = el("div", "chat-row" + (current && chat.id === current.id ? " on" : ""));
+    const button = el("button", "item");
+    button.append(el("span", "", chat.title));
+    button.title = chat.title;
+    button.onclick = () => { if (!busy) { drawer(false); open(chat); } };
+    const remove = el("button", "remove");
+    remove.append(trashIcon());
+    remove.title = "Delete this chat";
+    remove.setAttribute("aria-label", `Delete chat: ${chat.title}`);
+    remove.disabled = busy;
+    remove.onclick = () => removeChat(chat);
+    row.append(button, remove);
+    return row;
+  }));
+  if (!chats.length) $("history").append(el("p", "fine", "Questions you ask will be listed here."));
+  $("menu").textContent = chats.length ? `History (${chats.length})` : "History";
+  $("clear").hidden = !chats.length;
+  $("clear").disabled = busy;
+}
+
+// past questions slide in from the side
+function drawer(show) {
+  $("drawer").hidden = $("shade").hidden = !show;
+  $("menu").setAttribute("aria-expanded", String(show));
+  (show ? $("close") : $("menu")).focus();
+}
+
+function removeChat(chat) {
+  if (busy || !confirm(`Delete this chat?\n“${chat.title}”${KEPT}`)) return;
+  chats = chats.filter(other => other.id !== chat.id);
+  remember();
+  if (current.id === chat.id) fresh(); else drawHistory();
+}
+
+function removeAll() {
+  if (busy || !confirm(`Delete all ${chats.length} chats?${KEPT}`)) return;
+  chats = [];
+  remember();
+  fresh();
+}
+
+async function open(chat) {
+  current = chat;
+  $("welcome").hidden = true;
+  $("chat").hidden = false;
+  $("chat").replaceChildren();
+  drawHistory();
+  for (const message of chat.messages) {
+    if (message.role === "me") { $("chat").append(el("div", "me", message.text)); continue; }
+    const body = botRow();
+    if (message.ticket) {
+      try {
+        const ticket = await call(`/api/ticket/${message.ticket}`);
+        showTicket(body, ticket);
+        if (ticket.status === "waiting") watch(body, ticket.id, chat.id);
+      } catch (error) {
+        if (error.status === 429) {        // too many wrong ticket numbers were tried: keep checking quietly
+          body.append(el("p", "fine", "This answer cannot be checked right now. It will appear here by itself."));
+          watch(body, message.ticket, chat.id);
+        } else body.append(el("p", "fine", `Ticket ${message.ticket} is no longer on this computer.`));
+      }
+    } else if (message.reply) showReply(body, message.reply, false);
+    else if (message.saved) showAnswer(body, message.saved, false, true);
+    else body.append(el("p", "", message.text));
+  }
+  toBottom();
+}
+
+function fresh() {
+  current = { id: newId(), title: "", messages: [] };
+  $("chat").replaceChildren();
+  $("chat").hidden = true;
+  $("welcome").hidden = false;
+  $("scroll").scrollTop = 0;
+  drawHistory();
+  $("box").focus();
+}
+
+async function send(text, style) {
+  text = text.trim();
+  style = style || currentStyle();
+  if (!text || busy) return;
+  busy = true;
+  $("send").disabled = true;
+  const chat = current;
+  if (!chat.messages.length) { chat.title = text.slice(0, 60); chats.unshift(chat); }
+  chat.messages.push({ role: "me", text, style });
+  remember();
+  drawHistory();
+  $("welcome").hidden = true;
+  $("chat").hidden = false;
+  const mine = el("div", "me", text);
+  if (style !== "detailed") mine.append(el("span", "tagline", STYLES[style]));
+  $("chat").append(mine);
+
+  const body = botRow();
+  const working = el("p", "working", "Thinking…");
+  body.append(working);
+  toBottom();
+
+  const finish = event => {
+    if (event.type === "ask") {
+      body.replaceChildren(el("p", "", event.text));
+      chat.messages.push({ role: "bot", text: event.text });
+    } else if (event.type === "held") {
+      showTicket(body, event);
+      chat.messages.push({ role: "bot", ticket: event.id });
+      watch(body, event.id, chat.id);
+    } else if (event.type === "saved") {
+      showAnswer(body, event, true, true);
+      chat.messages.push({ role: "bot", saved: event });
+    } else if (event.type === "answer") {
+      const reply = compactReply({ ...event, q: text, style });
+      showReply(body, reply, false);
+      chat.messages.push({ role: "bot", reply });
+    } else {
+      body.replaceChildren(el("p", "note", event.text));
+    }
+    remember();
+    if (event.type === "saved" || event.type === "answer") body.scrollIntoView({ block: "start" });
+    else toBottom();
+  };
+
+  try {
+    const provider = $("engine").value;
+    const response = await fetch("/api/ask/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: text, session_id: chat.id, provider, model: provider, style }),
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(typeof data.detail === "string" && data.detail ? data.detail : `the server answered ${response.status}`);
+    }
+    // the answer is drawn while it is written; the checked final text then replaces it
+    let raw = "", timer = 0, last = null;
+    const paint = () => {
+      timer = 0;
+      const clean = raw.replace(/<think>[\s\S]*?(<\/think>|$)/gi, "");
+      if (!clean.trim()) return;
+      const near = $("scroll").scrollHeight - $("scroll").scrollTop - $("scroll").clientHeight < 140;
+      body.replaceChildren(formatAnswer(clean));
+      if (near) toBottom();
+    };
+    const reader = response.body.getReader(), decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split("\n\n");
+      buffer = events.pop();
+      for (const chunk of events) {
+        const line = chunk.split("\n").find(l => l.startsWith("data: "));
+        if (!line) continue;
+        const ev = JSON.parse(line.slice(6));
+        if (ev.type === "run") {
+          const link = el("a", "link", "Watch this run live in 3D ↗");
+          link.href = ev.url; link.target = "agents-3d"; link.style.display = "block";
+          working.after(link);
+          try { new BroadcastChannel("lexcrew-runs").postMessage({ run_id: ev.run_id }); } catch {}
+        }
+        else if (ev.type === "status") { if (!raw) working.textContent = ev.text; }
+        else if (ev.type === "token") { raw += ev.text; if (!timer) timer = setTimeout(paint, 60); }
+        else if (ev.type === "reset") { raw = ""; body.replaceChildren(working); }
+        else if (ev.type === "final" || ev.type === "error") last = ev;
+      }
+    }
+    clearTimeout(timer);
+    if (!last) throw new Error("the answer stopped early");
+    if (last.type === "error") throw new Error(last.text);
+    finish({ type: "answer", text: last.answer || "", citations: last.citations || [] });
+  } catch (error) {
+    finish({ type: "error", text: `Could not get an answer: ${error.message}` });
+  }
+  busy = false;
+  $("send").disabled = false;
+  drawHistory();                 // delete buttons work again
+  $("box").focus();
+}
+
+$("form").onsubmit = event => {
+  event.preventDefault();
+  const text = $("box").value;
+  if (busy) return;
+  $("box").value = "";
+  $("box").style.height = "auto";
+  send(text);
+};
+$("box").onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); $("form").requestSubmit(); }
+};
+$("box").oninput = () => { $("box").style.height = "auto"; $("box").style.height = $("box").scrollHeight + "px"; };
+$("new").onclick = () => { if (!busy) fresh(); };
+$("home").onclick = event => { event.preventDefault(); if (!busy) fresh(); };
+$("menu").onclick = () => drawer(true);
+$("close").onclick = $("shade").onclick = () => drawer(false);
+addEventListener("keydown", event => { if (event.key === "Escape" && !$("drawer").hidden) drawer(false); });
+$("clear").onclick = removeAll;
+// another tab changed the list: follow it, so a deleted chat is not written back
+addEventListener("storage", event => {
+  if (event.key !== STORE || busy) return;
+  try { chats = JSON.parse(event.newValue) || []; } catch { chats = []; }
+  const same = chats.find(chat => chat.id === current.id);
+  if (same) current = same;
+  else if (current.messages.length) return fresh();
+  drawHistory();
+});
+for (const card of document.querySelectorAll(".card")) card.onclick = () => send(card.dataset.q);
+
+const currentStyle = () => localStorage.getItem("lexcrew-style") || "detailed";
+function drawStyles() { for (const b of document.querySelectorAll("#styles button")) b.classList.toggle("on", b.dataset.style === currentStyle()); }
+for (const b of document.querySelectorAll("#styles button")) b.onclick = () => { localStorage.setItem("lexcrew-style", b.dataset.style); drawStyles(); };
+drawStyles();
+const savedModel = localStorage.getItem("lexcrew-model-v2");
+if (savedModel) $("engine").value = savedModel;
+$("engine").onchange = () => localStorage.setItem("lexcrew-model-v2", $("engine").value);
+
+fresh();
+</script>
 </body>
 </html>

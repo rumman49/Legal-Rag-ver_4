@@ -1,0 +1,739 @@
+{
+ "total_lines": 1203724,
+ "unique_ids": 1203724,
+ "dup_ids": 0,
+ "sig_dups": 1516,
+ "sig_dup_by_type": {
+  "judgment": 8,
+  "act": 337,
+  "rule": 157,
+  "notification": 119,
+  "regulation": 527,
+  "amendment_act": 8,
+  "schedule": 302,
+  "circular": 27,
+  "order": 28,
+  "ordinance": 3
+ },
+ "sig_dup_sample": [
+  [
+   "c398a8056acb2eda",
+   "c58bf420737f7974",
+   "PAWAN KUMAR GUPTA v. STATE OF NCT OF DELHI (Supreme Court of India, 2020) \u203a Case header (2)",
+   "judgment"
+  ],
+  [
+   "2ff428f08a20eb84",
+   "43adaafb5793e5b0",
+   "IN RE: PRASHANT BHUSHAN AND ANR. v. IN RE: (Supreme Court of India, 2020) \u203a Case header (2)",
+   "judgment"
+  ],
+  [
+   "c06d65c8487309cd",
+   "89b19734be211bb7",
+   "ASHISH SETH v. SUMIT MITTAL AND OTHERS (Supreme Court of India, 2020) \u203a Case header (2)",
+   "judgment"
+  ],
+  [
+   "eaa14ac1d4e3f8c5",
+   "23662b2b6185531d",
+   "FORUM FOR PEOPLE\u2019S COLLECTIVE EFFORTS (FPCE) & ANR. v. THE STATE OF WEST BENGAL & ANR. (Supreme Court of India, 2021) \u203a Facts \u203a \u00b612",
+   "judgment"
+  ],
+  [
+   "65280873a86b19b1",
+   "23662b2b6185531d",
+   "FORUM FOR PEOPLE\u2019S COLLECTIVE EFFORTS (FPCE) & ANR. v. THE STATE OF WEST BENGAL & ANR. (Supreme Court of India, 2021) \u203a Facts \u203a \u00b612",
+   "judgment"
+  ],
+  [
+   "b755b54c2a70950a",
+   "2765cf7d4298ab99",
+   "UTTAR HARYANA BIJLI VITRAN NIGAM LIMITED AND ANOTHER v. ADANI POWER (MUNDRA) LIMITED AND ANOTHER (Supreme Court of India, 2023) \u203a Case header (2)",
+   "judgment"
+  ],
+  [
+   "ff4622f2fc0b28aa",
+   "94b32c3ebe311ad6",
+   "RASHIDUL JAFAR @ CHOTA v. STATE OF UTTAR PRADESH & ANR (Supreme Court of India, 2022) \u203a Conclusion \u203a \u00b620",
+   "judgment"
+  ],
+  [
+   "ddcea96a9bbd1d76",
+   "94b32c3ebe311ad6",
+   "RASHIDUL JAFAR @ CHOTA v. STATE OF UTTAR PRADESH & ANR (Supreme Court of India, 2022) \u203a Conclusion \u203a \u00b620",
+   "judgment"
+  ],
+  [
+   "323ac64ca03c709b",
+   "b64f7b9254ef1be7",
+   "The Companies Act, 2013 \u203a Schedule III",
+   "act"
+  ],
+  [
+   "ec47f8f1708b171f",
+   "e888ac4ecb86095a",
+   "The Indian Stamp Act, 1899 \u203a Schedule I \u2014 A",
+   "act"
+  ],
+  [
+   "9cbf0b28be91f3f6",
+   "29235cd48ea9c61d",
+   "The Bengal, Agra and Assam Civil Courts Act, 1887 \u203a Section 21 \u2014 Appeals from Subordinate Judges and Munsifs",
+   "act"
+  ],
+  [
+   "6512ab46b410d5e2",
+   "e5037c2d51d5c448",
+   "THE UTTAR PRADESH VALUE ADDED TAX Act , 2008 (Uttar Pradesh) \u203a Section 13 \u2014 Input tax credit",
+   "act"
+  ],
+  [
+   "f6392c5fc97fd40b",
+   "fa544d03855f8372",
+   "THE UTTAR PRADESH VALUE ADDED TAX Act , 2008 (Uttar Pradesh) \u203a Section 13 \u2014 Input tax credit",
+   "act"
+  ],
+  [
+   "7a849d3062dd1b6e",
+   "baebf2c22a98cd2e",
+   "THE UTTAR PRADESH VALUE ADDED TAX Act , 2008 (Uttar Pradesh) \u203a Section 13 \u2014 Input tax credit",
+   "act"
+  ],
+  [
+   "408edf0125ffd246",
+   "e5037c2d51d5c448",
+   "THE UTTAR PRADESH VALUE ADDED TAX Act , 2008 (Uttar Pradesh) \u203a Section 13 \u2014 Input tax credit",
+   "act"
+  ]
+ ],
+ "plan_counts": {
+  "legal_judgments": 349271,
+  "legal_legislation": 459226,
+  "legal_regulations": 393265,
+  "legal_other": 446
+ },
+ "part_index_gt_count": 0,
+ "mid_cut": {
+  "judgment": 2335,
+  "act": 8073,
+  "notification": 3684,
+  "regulation": 3903,
+  "rule": 7019,
+  "circular": 871,
+  "order": 457,
+  "amendment_act": 135,
+  "appendix": 14,
+  "ordinance": 616,
+  "constitution": 6,
+  "repeal_act": 1436,
+  "schedule": 199,
+  "statute": 485,
+  "form": 4
+ },
+ "body_chunks": {
+  "judgment": 342364,
+  "act": 367715,
+  "regulation": 66327,
+  "ordinance": 23080,
+  "notification": 97358,
+  "order": 8966,
+  "rule": 174635,
+  "circular": 15696,
+  "amendment_act": 12872,
+  "appendix": 375,
+  "constitution": 1564,
+  "form": 158,
+  "repeal_act": 30475,
+  "schedule": 8038,
+  "statute": 13146,
+  "document": 45
+ },
+ "provisos": {
+  "judgment": 4977,
+  "act": 62175,
+  "regulation": 10261,
+  "notification": 9236,
+  "rule": 20201,
+  "circular": 84,
+  "order": 703,
+  "amendment_act": 2374,
+  "appendix": 8,
+  "ordinance": 3480,
+  "constitution": 323,
+  "repeal_act": 4375,
+  "schedule": 923,
+  "statute": 2870,
+  "form": 6
+ },
+ "judg_sections": [
+  [
+   "Analysis",
+   106152
+  ],
+  [
+   "Facts",
+   87751
+  ],
+  [
+   "Headnote",
+   45113
+  ],
+  [
+   "Submissions",
+   43827
+  ],
+  [
+   "Conclusion",
+   30771
+  ],
+  [
+   "Case",
+   26495
+  ],
+  [
+   "Overview",
+   6915
+  ],
+  [
+   "Issues",
+   2255
+  ]
+ ],
+ "para_marker": {
+  "no_para": 33410,
+  "with_para": 315869
+ },
+ "by_type": {
+  "judgment": {
+   "chunks": 349279,
+   "docs": 6915,
+   "kinds": {
+    "card": 6915,
+    "judgment_para": 342364
+   },
+   "empty": 0,
+   "tiny_lt200": 11824,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 1006,
+    "p5": 264,
+    "p50": 1078,
+    "p95": 1490,
+    "p99": 1621,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 1.0,
+    "case_title": 0.9911,
+    "citation": 1.0,
+    "court": 1.0,
+    "decision_date": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "judges": 1.0,
+    "jurisdiction": 1.0,
+    "outcome": 0.9894,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "petitioner": 1.0,
+    "provision_path": 1.0,
+    "respondent": 0.9962,
+    "section_heading": 0.0759,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "act": {
+   "chunks": 376114,
+   "docs": 8399,
+   "kinds": {
+    "card": 8399,
+    "provision": 367715
+   },
+   "empty": 0,
+   "tiny_lt200": 24359,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 894,
+    "p5": 166,
+    "p50": 935,
+    "p95": 1487,
+    "p99": 1621,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.9989,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.704,
+    "section_no": 0.7927,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "regulation": {
+   "chunks": 67690,
+   "docs": 1363,
+   "kinds": {
+    "card": 1363,
+    "provision": 66327
+   },
+   "empty": 0,
+   "tiny_lt200": 4509,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 968,
+    "p5": 154,
+    "p50": 1092,
+    "p95": 1487,
+    "p99": 1562,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.0079,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.5141,
+    "section_no": 0.0012,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "ordinance": {
+   "chunks": 24101,
+   "docs": 1021,
+   "kinds": {
+    "card": 1021,
+    "provision": 23080
+   },
+   "empty": 0,
+   "tiny_lt200": 1400,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 950,
+    "p5": 182,
+    "p50": 1046,
+    "p95": 1485,
+    "p99": 1576,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 0.9979,
+    "doc_id": 1.0,
+    "enacted_date": 0.0002,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.4377,
+    "section_no": 0.7259,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "notification": {
+   "chunks": 109214,
+   "docs": 11856,
+   "kinds": {
+    "card": 11856,
+    "provision": 97358
+   },
+   "empty": 0,
+   "tiny_lt200": 16280,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 869,
+    "p5": 66,
+    "p50": 960,
+    "p95": 1488,
+    "p99": 1577,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.2983,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "order": {
+   "chunks": 9743,
+   "docs": 777,
+   "kinds": {
+    "card": 777,
+    "provision": 8966
+   },
+   "empty": 0,
+   "tiny_lt200": 1058,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 936,
+    "p5": 92,
+    "p50": 1031,
+    "p95": 1492,
+    "p99": 1546,
+    "max": 1723
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.4325,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "rule": {
+   "chunks": 179131,
+   "docs": 4496,
+   "kinds": {
+    "card": 4496,
+    "provision": 174635
+   },
+   "empty": 0,
+   "tiny_lt200": 11079,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 949,
+    "p5": 174,
+    "p50": 1055,
+    "p95": 1487,
+    "p99": 1566,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.009,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.6684,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "circular": {
+   "chunks": 17738,
+   "docs": 2042,
+   "kinds": {
+    "card": 2042,
+    "provision": 15696
+   },
+   "empty": 0,
+   "tiny_lt200": 2496,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 858,
+    "p5": 87,
+    "p50": 940,
+    "p95": 1482,
+    "p99": 1596,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.1239,
+    "section_no": 0.6272,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "amendment_act": {
+   "chunks": 13479,
+   "docs": 607,
+   "kinds": {
+    "card": 607,
+    "provision": 12872
+   },
+   "empty": 0,
+   "tiny_lt200": 1153,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 856,
+    "p5": 148,
+    "p50": 874,
+    "p95": 1479,
+    "p99": 1587,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.8532,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.578,
+    "section_no": 0.7966,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "appendix": {
+   "chunks": 395,
+   "docs": 20,
+   "kinds": {
+    "card": 20,
+    "provision": 375
+   },
+   "empty": 0,
+   "tiny_lt200": 35,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 935,
+    "p5": 137,
+    "p50": 1003,
+    "p95": 1481,
+    "p99": 1630,
+    "max": 1693
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.1722,
+    "section_no": 0.719,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "constitution": {
+   "chunks": 1566,
+   "docs": 2,
+   "kinds": {
+    "card": 2,
+    "provision": 1564
+   },
+   "empty": 0,
+   "tiny_lt200": 102,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 901,
+    "p5": 191,
+    "p50": 959,
+    "p95": 1477,
+    "p99": 1577,
+    "max": 1718
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.5045,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.9974,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "form": {
+   "chunks": 212,
+   "docs": 54,
+   "kinds": {
+    "card": 54,
+    "provision": 158
+   },
+   "empty": 0,
+   "tiny_lt200": 30,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 799,
+    "p5": 45,
+    "p50": 859,
+    "p95": 1473,
+    "p99": 1546,
+    "max": 1656
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.0943,
+    "section_no": 0.2736,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "repeal_act": {
+   "chunks": 32854,
+   "docs": 2379,
+   "kinds": {
+    "card": 2379,
+    "provision": 30475
+   },
+   "empty": 0,
+   "tiny_lt200": 1724,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 919,
+    "p5": 193,
+    "p50": 964,
+    "p95": 1484,
+    "p99": 1585,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.2235,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.4951,
+    "section_no": 0.5923,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "schedule": {
+   "chunks": 8787,
+   "docs": 749,
+   "kinds": {
+    "card": 749,
+    "provision": 8038
+   },
+   "empty": 0,
+   "tiny_lt200": 2109,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 777,
+    "p5": 30,
+    "p50": 784,
+    "p95": 1494,
+    "p99": 1636,
+    "max": 1724
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.2809,
+    "section_no": 0.4075,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "statute": {
+   "chunks": 13370,
+   "docs": 224,
+   "kinds": {
+    "card": 224,
+    "provision": 13146
+   },
+   "empty": 0,
+   "tiny_lt200": 598,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 1049,
+    "p5": 213,
+    "p50": 1211,
+    "p95": 1489,
+    "p99": 1565,
+    "max": 1722
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "doc_id": 1.0,
+    "enacted_date": 0.0332,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.5421,
+    "section_no": 0.5768,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  },
+  "document": {
+   "chunks": 51,
+   "docs": 6,
+   "kinds": {
+    "card": 6,
+    "provision": 45
+   },
+   "empty": 0,
+   "tiny_lt200": 24,
+   "huge_gt4000": 0,
+   "len_chars": {
+    "mean": 418,
+    "p5": 17,
+    "p50": 314,
+    "p95": 1490,
+    "p99": 1624,
+    "max": 1624
+   },
+   "field_coverage": {
+    "act_title": 1.0,
+    "act_year": 1.0,
+    "doc_id": 1.0,
+    "heading_context": 1.0,
+    "jurisdiction": 1.0,
+    "part_count": 1.0,
+    "part_index": 1.0,
+    "provision_path": 1.0,
+    "section_heading": 0.2941,
+    "section_no": 0.6275,
+    "source_url": 1.0,
+    "status": 1.0
+   }
+  }
+ }
+}

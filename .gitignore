@@ -53,3 +53,6 @@ _bmad-output
 .env.bak*
 *.env.bak*
 *.7z
+
+# Frontend build tooling (the built bundle in static/agents3d is committed)
+frontend/**/node_modules/

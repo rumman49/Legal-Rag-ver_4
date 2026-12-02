@@ -1,0 +1,42 @@
+{
+ "exceptions_BNS101_+3": {
+  "system_chars_without_context": 6879,
+  "context_chars": 4695,
+  "full_prompt_chars": 11574,
+  "prompt_tokens_true": 2950,
+  "prompt_tokens_at_num_ctx_4096": 2950,
+  "num_predict_cap": 450,
+  "num_ctx": 4096,
+  "tokens_left_for_answer_if_true_size": 1146
+ },
+ "RTI8_+3": {
+  "system_chars_without_context": 4720,
+  "context_chars": 6849,
+  "full_prompt_chars": 11569,
+  "prompt_tokens_true": 2605,
+  "prompt_tokens_at_num_ctx_4096": 2605,
+  "num_predict_cap": 450,
+  "num_ctx": 4096,
+  "tokens_left_for_answer_if_true_size": 1491
+ },
+ "NI138_alone": {
+  "system_chars_without_context": 4720,
+  "context_chars": 2228,
+  "full_prompt_chars": 6948,
+  "prompt_tokens_true": 1738,
+  "prompt_tokens_at_num_ctx_4096": 1738,
+  "num_predict_cap": 450,
+  "num_ctx": 4096,
+  "tokens_left_for_answer_if_true_size": 2358
+ },
+ "BNSS35_+3": {
+  "system_chars_without_context": 7420,
+  "context_chars": 5007,
+  "full_prompt_chars": 12427,
+  "prompt_tokens_true": 3148,
+  "prompt_tokens_at_num_ctx_4096": 3148,
+  "num_predict_cap": 450,
+  "num_ctx": 4096,
+  "tokens_left_for_answer_if_true_size": 948
+ }
+}

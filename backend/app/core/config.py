@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "qwen2.5:7b"
+    OLLAMA_KEEP_ALIVE: str = "30m"   # keep the model loaded between requests
+    OLLAMA_NUM_PREDICT: int = 450    # cap on generated tokens per answer
     DEFAULT_LLM_PROVIDER: str = "groq"
     # Comma-separated providers to try if the selected one fails, e.g. "gemini,ollama".
     # Empty (default) means no fallback: only the selected provider is used.

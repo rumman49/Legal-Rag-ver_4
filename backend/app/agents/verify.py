@@ -1,0 +1,247 @@
+"""Deterministic verification: quote matching, claim-to-evidence mapping, status and conflict checks.
+
+No LLM is involved here on purpose: a claim is accepted only if Python can find its support in the retrieved text.
+"""
+import re
+from difflib import SequenceMatcher
+from typing import Dict, List, Optional, Tuple
+
+from app.agents.schemas import Claim, ClaimVerdict, EvidenceItem
+from app.rag.rag_pipeline import ACT_NAME_RE
+
+MIN_QUOTE_WORDS = 5
+FUZZY_QUOTE = 0.9
+
+_WORDNUM = {"two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+            "ten": "10", "twelve": "12", "fourteen": "14", "fifteen": "15", "twenty": "20", "thirty": "30"}
+_STOP = set("this that with from which shall will have been under such other than their there where when also "
+            "into upon may any the and for are not but its has who can must only each one section act".split())
+_HOLD = re.compile(r"\b(held|holds|holding|ruled|decided|observed|laid down|concluded|found that)\b", re.I)
+_SUBMIT = re.compile(r"\b(submitted|argued|contended|counsel|petitioner|respondent|appellant)\b", re.I)
+_SECREF = re.compile(r"\b(?:sections?|sec\.?|s\.|articles?|art\.|rules?|regulations?)\s+(\d+[A-Za-z]{0,2})\b", re.I)
+
+
+def norm(s: str) -> List[str]:
+    """Lowercase word tokens; number words become digits so 'three years' matches '3 years'."""
+    toks = re.findall(r"[\w]+", (s or "").lower())
+    return [_WORDNUM.get(t, t) for t in toks]
+
+
+def numbers(s: str) -> set:
+    return {t for t in norm(s) if t.isdigit()}
+
+
+def match_quote(quote: str, text: str) -> Tuple[bool, float]:
+    """(found, score). Exact token-sequence match, else a >=0.9 fuzzy match of a same-length window."""
+    q, t = norm(quote), norm(text)
+    if len(q) < MIN_QUOTE_WORDS or not t:
+        return False, 0.0
+    n = len(q)
+    qset = set(q)
+    best = 0.0
+    for i in range(0, max(1, len(t) - n + 1)):
+        if t[i] not in qset:
+            continue
+        w = t[i:i + n]
+        if w == q:
+            return True, 1.0
+        r = SequenceMatcher(None, q, w, autojunk=False).ratio()
+        best = max(best, r)
+    return best >= FUZZY_QUOTE, round(best, 3)
+
+
+def _content_words(s: str) -> set:
+    return {w[:5] for w in norm(s) if len(w) >= 4 and not w.isdigit() and w not in _STOP}
+
+
+_NEG = {"not", "no", "never", "neither", "nor", "cannot", "without", "except", "unless"}
+PARAPHRASE_MIN = 0.6      # share of the claim's content words found in the cited evidence
+POOLED_MIN = 0.7          # stricter share when support must be pooled from evidence the claim did not cite
+NEEDS_CHECK_MIN = 0.4     # below PARAPHRASE_MIN but above this: neither accepted nor silently dropped
+
+
+def _coverage(claim_text: str, evidence_text: str) -> float:
+    cw = _content_words(claim_text)
+    return len(cw & _content_words(evidence_text)) / len(cw) if cw else 1.0
+
+
+_DUR = re.compile(r"\b(\d+|" + "|".join(_WORDNUM) + r"|one)[\s-]+(years?|months?|days?)\b", re.I)
+
+
+def durations(s: str) -> set:
+    """Imprisonment-style durations ('3 years') so a bare number elsewhere in the text cannot support them."""
+    return {f"{_WORDNUM.get(n.lower(), '1' if n.lower() == 'one' else n)} {u.lower().rstrip('s')}" for n, u in _DUR.findall(s or "")}
+
+
+def _attribution_problems(claim: Claim, evidence: List[EvidenceItem]) -> List[str]:
+    """A provision named WITH its act ("section 406 BNS", "Article 19 of the Constitution") must exist in that act in the
+    evidence: either as an evidence provision of that act, or quoted inside that act's evidence text (cross-reference).
+    An IPC section can therefore never pass as a BNS section, nor the reverse."""
+    from app.rag.legal_refs import extract_references
+    out: List[str] = []
+    for r in extract_references(claim.text):
+        needle = (r.get("act_needle") or "").lower()
+        num = str(r.get("section_no") or r.get("article_no") or "")
+        if not needle or not num:
+            continue
+        kind = "section_no" if r.get("section_no") else "article_no"
+        same_act = [e for e in evidence if needle in e.title.lower()]
+        ok = any(str(e.meta.get(kind) or "").lower() == num.lower() for e in same_act) or any(
+            re.search(rf"\b(?:sections?|articles?|s\.)\s*{re.escape(num)}\b", e.text, re.I) for e in same_act)
+        if not ok:
+            have = ", ".join(sorted({f"{e.title} {e.provision}".strip() for e in evidence}))[:160]
+            out.append(f"{kind[:-3]} {num} is attributed to '{r.get('act_needle')}' but the cited evidence is: {have}")
+    return sorted(set(out))
+
+
+def _identifier_problems(claim: Claim, full: str) -> List[str]:
+    """Hard checks, independent of wording: numbers, provision numbers and act names must exist in the evidence."""
+    out: List[str] = []
+    missing_nums = numbers(claim.text) - numbers(full)
+    if missing_nums:
+        out.append(f"numbers not in cited evidence: {sorted(missing_nums)}")
+    missing_dur = durations(claim.text) - durations(full)
+    if missing_dur and not missing_nums:
+        out.append(f"duration not stated in cited evidence: {sorted(missing_dur)}")
+    for ref in {m.group(1).lower() for m in _SECREF.finditer(claim.text)}:
+        if not re.search(rf"\b{re.escape(ref)}\b", full.lower()):
+            out.append(f"provision {ref} is not in cited evidence")
+    plain = " ".join(norm(full))
+    for m in ACT_NAME_RE.findall(claim.text):
+        name = " ".join(norm(re.sub(r"^The\s+", "", m.strip())))
+        if name not in plain:
+            out.append(f"act '{m.strip()}' is not in cited evidence")
+    return out
+
+
+def _provkey(e: EvidenceItem):
+    return tuple(str(e.meta.get(k) or "") for k in ("section_no", "article_no", "rule_no"))
+
+
+def check_claim(claim: Claim, ev: Dict[str, EvidenceItem], pool: Optional[List[EvidenceItem]] = None) -> ClaimVerdict:
+    """Auditable verdict. Hard failures (identifiers, judgment-part misuse) reject. Support is then established by,
+    in order: a verbatim/fuzzy quote; paraphrase coverage of the cited evidence; pooled coverage across the cited
+    evidence plus the other verified evidence. Weak support is `needs_check`, never silently approved."""
+    reasons: List[str] = []
+
+    def verdict(status, basis=(), cov=0.0, ids=None):
+        return ClaimVerdict(claim=claim, supported=status == "verified", reasons=reasons, status=status,
+                            basis=list(basis), coverage=round(cov, 2), evidence_ids=list(ids or []))
+
+    if len(claim.text.split()) < 3:
+        reasons.append("claim is empty")
+    cited = [ev[i] for i in claim.evidence_ids if i in ev]
+    if not claim.evidence_ids:
+        reasons.append("no evidence cited")
+    elif len(cited) != len(set(claim.evidence_ids)):
+        reasons.append("cites evidence ids that do not exist")
+    if cited and not any(e.verified for e in cited):
+        reasons.append("only unverified (external) sources cited")
+    cited = [e for e in cited if e.verified]
+    if not cited:
+        return verdict("rejected") if reasons else (reasons.append("no verified evidence") or verdict("rejected"))
+
+    full = " ".join(" ".join((e.text, e.title, e.provision, e.court, e.date, e.citation)) for e in cited)
+    # other chunks of the same document (parent/child, adjoining sub-sections) may carry a number or reference the
+    # claim relies on; identifiers are checked against the cited evidence plus those siblings, nothing else
+    sibs = [e for e in (pool or []) if e.verified and e.id not in {c.id for c in cited}
+            and e.kind == cited[0].kind and e.title == cited[0].title
+            and (e.kind == "judgment" or _provkey(e) == _provkey(cited[0]))]
+    ident_text = full + " " + " ".join(e.text for e in sibs)
+    reasons += _identifier_problems(claim, ident_text)
+    reasons += _attribution_problems(claim, cited + sibs)
+
+    # judgments: a holding must rest on the court's own words, not on counsel's submissions or the facts
+    for e in cited:
+        if e.kind == "judgment" and e.judgment_part in ("submissions", "facts", "header"):
+            if _HOLD.search(claim.text) and not any(x.kind == "judgment" and x.judgment_part in
+                                                    ("analysis", "conclusion", "headnote") for x in cited):
+                reasons.append(f"holding attributed to the court but cited text is {e.judgment_part}")
+            if e.judgment_part == "submissions" and not _SUBMIT.search(claim.text) and len(cited) == 1:
+                reasons.append("counsel's submission presented as a finding")
+    if reasons:
+        return verdict("rejected", cov=_coverage(claim.text, full))
+
+    # support
+    quote_ok = any(match_quote(claim.quote, e.text)[0] for e in cited)
+    cov = _coverage(claim.text, full)
+    neg_claim = {w for w in norm(claim.text) if w in _NEG}
+    neg_ev = {w for w in norm(full) if w in _NEG}
+    if neg_claim - neg_ev:
+        reasons.append(f"claim is negated ({sorted(neg_claim - neg_ev)}) but the cited evidence is not")
+        return verdict("needs_check", ["negation"], cov)
+    if not quote_ok and len(norm(claim.quote)) >= MIN_QUOTE_WORDS:
+        reasons.append("supplied quote not found in the cited evidence; claim supported by paraphrase coverage only")
+    if quote_ok:
+        return verdict("verified", ["quote"] + (["wording"] if cov >= PARAPHRASE_MIN else []), cov,
+                       [e.id for e in cited])
+    if cov >= PARAPHRASE_MIN:
+        return verdict("verified", ["paraphrase"], cov, [e.id for e in cited])
+    # pooled support: the claim may rest on an adjoining chunk it did not cite (parent/child, same provision)
+    others = sibs
+    if others:
+        pooled = full + " " + " ".join(e.text for e in others)
+        if _coverage(claim.text, pooled) >= POOLED_MIN and not _identifier_problems(claim, pooled):
+            helpers = [e.id for e in others if _coverage(claim.text, e.text) > 0]
+            return verdict("verified", ["multi-source"], _coverage(claim.text, pooled),
+                           [e.id for e in cited] + helpers)
+    if cov >= NEEDS_CHECK_MIN:
+        reasons.append(f"paraphrase only partly covered by the cited evidence ({cov:.0%})")
+        return verdict("needs_check", ["partial-paraphrase"], cov)
+    reasons.append("claim wording is not supported by the cited evidence")
+    return verdict("rejected", cov=cov)
+
+
+def verify_claims(claims: List[Claim], evidence: List[EvidenceItem]) -> Tuple[List[ClaimVerdict], List[ClaimVerdict]]:
+    """-> (verified, not_verified). `not_verified` holds rejected AND needs_check verdicts; read `.status`."""
+    ev = {e.id: e for e in evidence}
+    ok, bad = [], []
+    for c in claims:
+        v = check_claim(c, ev, evidence)
+        (ok if v.supported else bad).append(v)
+    return ok, bad
+
+
+# ---- status, jurisdiction and conflict checks -----------------------------------------------------------
+
+_REPEALED_ACTS = re.compile(r"\b(indian penal code|code of criminal procedure|indian evidence act)\b", re.I)
+
+
+def status_issues(used: List[EvidenceItem]) -> List[str]:
+    """Law the corpus records as repealed/spent, plus the three colonial codes the BNS/BNSS/BSA replaced on 1 July 2024:
+    historical, must not be presented as current. (The corpus records no status for them, so the title is checked.)"""
+    out = [f"{e.id} ({e.label()}) is recorded as {e.status}: historical, not current law"
+           for e in used if e.kind != "judgment" and e.status and e.status not in ("in_force", "decided")]
+    out += [f"{e.id} ({e.label()}) is the {_REPEALED_ACTS.search(e.title).group(1).title()}, replaced from 1 July 2024 by the "
+            "BNS/BNSS/BSA: it applies only to older offences, not as current law"
+            for e in used if e.kind != "judgment" and _REPEALED_ACTS.search(e.title)
+            and not any(e.id in x for x in out)]
+    return out
+
+
+def amendment_note(used: List[EvidenceItem]) -> List[str]:
+    """One advisory line when cited law has recorded amendments (the corpus holds the consolidated text)."""
+    ids = [e.id for e in used if e.kind != "judgment" and e.meta.get("amended_by")]
+    return [f"{', '.join(ids)} has recorded amendments; the text shown is the corpus version, so confirm it is "
+            "current on the official portal."] if ids else []
+
+
+def detect_conflicts(evidence: List[EvidenceItem], query_states: set) -> List[str]:
+    out = []
+    law = [e for e in evidence if e.kind in ("legislation", "rule")]
+    juris = {e.jurisdiction for e in law if e.jurisdiction}
+    if len(juris) > 1 and not query_states:
+        out.append("Evidence mixes Central and State law (" + ", ".join(sorted(juris)) + ") and the question names no "
+                   "state: the applicable law depends on the state.")
+    titles = " ".join(e.title.lower() for e in law)
+    if "indian penal code" in titles and "bharatiya nyaya sanhita" in titles:
+        out.append("Evidence contains both the repealed Indian Penal Code and the Bharatiya Nyaya Sanhita: "
+                   "old and new law must not be mixed.")
+    seen: Dict[str, str] = {}
+    for e in law:
+        k = f"{e.title.lower()}|{e.provision}"
+        sig = " ".join(norm(e.text))[:300]
+        if k in seen and seen[k] != sig:
+            out.append(f"Two different texts were retrieved for {e.label()}: check which version applies.")
+        seen.setdefault(k, sig)
+    return out

@@ -1,0 +1,159 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  10%|█         | 20/199 [00:00<00:00, 190.36it/s]Loading weights:  67%|██████▋   | 134/199 [00:00<00:00, 735.22it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 963.12it/s]
+retriever ready in 44s; 40 questions
+[agents 1/40] punishment full       17.3s calls=2
+[agents 2/40] punishment incorrect  12.5s calls=3
+[agents 3/40] punishment full        4.8s calls=1
+[agents 4/40] punishment full        4.1s calls=1
+[agents 5/40] punishment full       13.8s calls=1
+[agents 6/40] punishment full       12.5s calls=1
+[agents 7/40] punishment partial    25.4s calls=1
+[agents 8/40] punishment full       40.4s calls=1
+[agents 9/40] punishment full       10.5s calls=1
+[agents 10/40] punishment full       16.4s calls=1
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A
+Batches: 100%|██████████| 1/1 [00:02<00:00,  2.57s/it][ABatches: 100%|██████████| 1/1 [00:02<00:00,  2.57s/it]
+Batches: 100%|██████████| 1/1 [00:02<00:00,  2.58s/it]
+
+Batches: 100%|██████████| 1/1 [00:02<00:00,  2.57s/it][A[ABatches: 100%|██████████| 1/1 [00:02<00:00,  2.58s/it]
+Batches: 100%|██████████| 1/1 [00:02<00:00,  2.57s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  9.20it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  9.11it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  9.56it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  9.42it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/393 [00:00<00:04, 88.32it/s]Loading weights:   8%|▊         | 31/393 [00:00<00:02, 154.20it/s]Loading weights:  13%|█▎        | 51/393 [00:00<00:02, 165.44it/s]Loading weights:  18%|█▊        | 72/393 [00:00<00:01, 179.79it/s]Loading weights:  24%|██▍       | 95/393 [00:00<00:01, 188.28it/s]Loading weights:  29%|██▉       | 114/393 [00:00<00:01, 167.45it/s]Loading weights:  34%|███▎      | 132/393 [00:01<00:02, 102.38it/s]Loading weights:  39%|███▉      | 154/393 [00:01<00:01, 125.44it/s]Loading weights:  46%|████▌     | 180/393 [00:01<00:01, 146.60it/s]Loading weights:  50%|█████     | 198/393 [00:01<00:01, 146.74it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 278.04it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   1%|          | 4/393 [00:00<00:12, 32.15it/s]Loading weights:   5%|▍         | 19/393 [00:00<00:04, 91.05it/s]Loading weights:   7%|▋         | 29/393 [00:00<00:03, 91.74it/s]Loading weights:  10%|▉         | 39/393 [00:00<00:06, 54.93it/s]Loading weights:  14%|█▍        | 56/393 [00:00<00:04, 78.87it/s]Loading weights:  17%|█▋        | 66/393 [00:00<00:04, 81.23it/s]Loading weights:  20%|█▉        | 78/393 [00:00<00:03, 90.91it/s]Loading weights:  23%|██▎       | 89/393 [00:01<00:03, 94.52it/s]Loading weights:  25%|██▌       | 100/393 [00:06<00:42,  6.92it/s]Loading weights:  27%|██▋       | 108/393 [00:06<00:35,  8.07it/s]Loading weights:  31%|███       | 122/393 [00:06<00:21, 12.37it/s]Loading weights:  39%|███▊      | 152/393 [00:06<00:10, 23.02it/s]Loading weights: 100%|██████████| 393/393 [00:07<00:00, 55.79it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   1%|          | 3/393 [00:00<00:23, 16.36it/s]Loading weights:   4%|▍         | 17/393 [00:00<00:05, 68.63it/s]Loading weights:   7%|▋         | 29/393 [00:00<00:04, 86.47it/s]Loading weights:  10%|▉         | 39/393 [00:00<00:04, 83.90it/s]Loading weights:  14%|█▎        | 54/393 [00:00<00:03, 103.10it/s]Loading weights:  18%|█▊        | 69/393 [00:00<00:02, 115.46it/s]Loading weights:  21%|██        | 82/393 [00:00<00:02, 110.57it/s]Loading weights:  25%|██▍       | 97/393 [00:00<00:02, 120.11it/s]Loading weights:  31%|███       | 120/393 [00:01<00:01, 145.58it/s]Loading weights:  35%|███▍      | 137/393 [00:01<00:01, 152.41it/s]Loading weights: 100%|██████████| 393/393 [00:01<00:00, 310.04it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:11<00:00, 11.25s/it]Batches: 100%|██████████| 1/1 [00:11<00:00, 11.25s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:21<00:00, 21.72s/it][ABatches: 100%|██████████| 1/1 [00:21<00:00, 21.72s/it]
+Batches: 100%|██████████| 1/1 [00:11<00:00, 11.47s/it]Batches: 100%|██████████| 1/1 [00:11<00:00, 11.47s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[ABatches: 100%|██████████| 1/1 [00:00<00:00,  6.24it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.24it/s]
+
+Batches: 100%|██████████| 1/1 [00:00<00:00,  4.55it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00,  4.52it/s]
+
+
+Batches: 100%|██████████| 1/1 [00:00<00:00,  4.37it/s][A[ABatches: 100%|██████████| 1/1 [00:00<00:00,  4.37it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|██████████| 1/1 [00:00<00:00,  7.47it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00,  7.47it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  7.05it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.05it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:13<00:00, 13.77s/it]Batches: 100%|██████████| 1/1 [00:13<00:00, 13.77s/it]
+[agents 11/40] judgment   full      331.3s calls=4
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 17.82it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 17.82it/s]
+[agents 12/40] judgment   incorrect  69.5s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 33.18it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 25.42it/s]
+[agents 13/40] judgment   incorrect  70.2s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 21.03it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 20.28it/s]
+[agents 14/40] judgment   full       61.7s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 18.35it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 15.38it/s]
+[agents 15/40] judgment   full       66.6s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 31.80it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 31.80it/s]
+[agents 16/40] judgment   full       65.2s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 39.92it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 23.24it/s]
+[agents 17/40] judgment   full       70.0s calls=4
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 72.70it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 50.61it/s]
+[agents 18/40] judgment   full       56.2s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 60.52it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 41.44it/s]
+[agents 19/40] judgment   incorrect  64.6s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 52.84it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 57.43it/s]
+[agents 20/40] judgment   full       74.4s calls=5
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 67.75it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 166.49it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 166.50it/s]
+[agents 21/40] lay        full       42.5s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 17.71it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 103.97it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 113.23it/s]
+[agents 22/40] lay        full       37.0s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 55.37it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.85it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 132.83it/s]
+[agents 23/40] lay        full       35.4s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 48.97it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 102.53it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 105.14it/s]
+[agents 24/40] lay        full       36.2s calls=2
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 73.07it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 95.02it/s]
+[agents 25/40] lay        full       47.0s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 63.45it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.11it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.86it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.37it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 113.30it/s]
+[agents 26/40] lay        full       81.1s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 87.80it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.00it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 102.52it/s]
+[agents 27/40] lay        full       45.6s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 65.26it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.14it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.20it/s]
+[agents 28/40] lay        full       45.7s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 63.82it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<?, ?it/s]
+[agents 29/40] lay        incorrect  37.7s calls=3
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 71.34it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 88.44it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.79it/s]
+[agents 30/40] lay        full       45.6s calls=3
+[agents 31/40] refusal    full        1.1s calls=0
+[agents 32/40] refusal    full        0.0s calls=0
+[agents 33/40] refusal    full        0.0s calls=0
+[agents 34/40] refusal    full        0.0s calls=0
+[agents 35/40] refusal    full        0.0s calls=0
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 45.16it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 31.85it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.21it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.83it/s]
+[agents 36/40] refusal    full      107.4s calls=0
+[agents 37/40] refusal    full        0.0s calls=0
+[agents 38/40] refusal    full        0.0s calls=0
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 64.59it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 43.50it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 60.97it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 60.97it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00,  5.02it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  5.02it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 28.06it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.08it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.58it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 95.07it/s]
+[agents 39/40] refusal    incorrect  77.8s calls=5
+[agents 40/40] refusal    full        0.0s calls=0
+
+model=qwen2.5:3b mode=shared assign=- n=40 gpu_peak_mib=7825
+agents    FULL 33/40 = 82.5%  partial 1  incorrect 6  cite 100.0%  false-decline 16.7%  refusal 90.0%  held 5 (content-correct 5; NOT counted; would be 95.0% if approved)  support 90.2  lat 43.2s (p95 81.1)  calls 1.95
+    judgment   full 7/10 partial 0 incorrect 3
+    lay        full 9/10 partial 0 incorrect 1
+    punishment full 8/10 partial 1 incorrect 1
+    refusal    full 9/10 partial 0 incorrect 1
+-> C:\Projects\Legal-Rag-ver_4\benchmark\results\answer_bench_fixed_v2.json

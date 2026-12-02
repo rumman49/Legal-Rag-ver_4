@@ -1,0 +1,15 @@
+E1 agents 24.56 answered 
+E1 baseline 25.67 ollama 
+E2 agents 51.93 answered 
+E2 baseline 26.27 ollama 
+E3 agents 175.29 answered 
+E3 baseline 33.19 ollama 
+E4 agents 48.88 pending_human_review 
+E4 baseline 50.77 ollama 
+E5 agents 52.03 answered 
+E5 baseline 27.39 ollama 
+E6 agents 8.45 declined 
+E6 baseline 20.78 ollama 
+E7 agents 0.07 declined 
+E7 baseline 0.04 ollama 
+CHAIN_DONE

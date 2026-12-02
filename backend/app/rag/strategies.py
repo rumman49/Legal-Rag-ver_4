@@ -96,6 +96,17 @@ def expand_legal_terms(query: str) -> str:
     return f"{query} {' '.join(extra)}" if extra else query
 
 
+def topic_queries(query: str, limit: int = 3) -> List[str]:
+    """One short statutory query per lay topic, only when the question mixes two or more ("unpaid salary" AND
+    "fire me"). Appending every phrasing to one string lets one topic drown out the others in the embedding,
+    so each topic is also searched alone and the candidate lists are fused."""
+    seen: List[str] = []
+    for rx, v in _SYN:
+        if rx.search(query) and v not in seen:
+            seen.append(v)
+    return seen[:limit] if len(seen) >= 2 else []
+
+
 def _doc_key(d: Document) -> str:
     m = d.metadata
     return m.get("chunk_id") or f"{m.get('act_name')}|{m.get('section_no')}|{d.page_content[:60]}"

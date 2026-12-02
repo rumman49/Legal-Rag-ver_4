@@ -1,0 +1,2087 @@
+{
+ "summary": {
+  "n_scored": 39,
+  "overall": {
+   "hit@4": 0.795,
+   "recall@4_rel2": 0.731,
+   "precision@4_lowerbound": 0.59,
+   "mrr": 0.756,
+   "ndcg@4": 0.689,
+   "correct_act_or_case": 0.821
+  },
+  "correct_section_rate": 0.71,
+  "correct_judgment_rate": 0.583,
+  "by_category": {
+   "case_name": {
+    "n": 4,
+    "hit@4": 1.0,
+    "recall@4_rel2": 1.0,
+    "precision@4_lb": 0.875,
+    "mrr": 1.0,
+    "ndcg@4": 1.0,
+    "correct_act_or_case": 1.0
+   },
+   "direct_section": {
+    "n": 6,
+    "hit@4": 1.0,
+    "recall@4_rel2": 1.0,
+    "precision@4_lb": 0.875,
+    "mrr": 1.0,
+    "ndcg@4": 1.0,
+    "correct_act_or_case": 1.0
+   },
+   "exception_proviso": {
+    "n": 4,
+    "hit@4": 1.0,
+    "recall@4_rel2": 1.0,
+    "precision@4_lb": 0.438,
+    "mrr": 0.875,
+    "ndcg@4": 0.821,
+    "correct_act_or_case": 1.0
+   },
+   "historical": {
+    "n": 5,
+    "hit@4": 0.6,
+    "recall@4_rel2": 0.6,
+    "precision@4_lb": 0.6,
+    "mrr": 0.6,
+    "ndcg@4": 0.53,
+    "correct_act_or_case": 0.6
+   },
+   "interpretation": {
+    "n": 5,
+    "hit@4": 0.8,
+    "recall@4_rel2": 0.8,
+    "precision@4_lb": 0.2,
+    "mrr": 0.7,
+    "ndcg@4": 0.637,
+    "correct_act_or_case": 1.0
+   },
+   "ipc_bns": {
+    "n": 4,
+    "hit@4": 0.5,
+    "recall@4_rel2": 0.0,
+    "precision@4_lb": 0.5,
+    "mrr": 0.5,
+    "ndcg@4": 0.129,
+    "correct_act_or_case": 0.5
+   },
+   "judgment_research": {
+    "n": 4,
+    "hit@4": 0.75,
+    "recall@4_rel2": 0.75,
+    "precision@4_lb": 0.688,
+    "mrr": 0.75,
+    "ndcg@4": 0.707,
+    "correct_act_or_case": 0.75
+   },
+   "law_and_cases": {
+    "n": 3,
+    "hit@4": 0.333,
+    "recall@4_rel2": 0.167,
+    "precision@4_lb": 0.083,
+    "mrr": 0.167,
+    "ndcg@4": 0.129,
+    "correct_act_or_case": 0.333
+   },
+   "multi_section": {
+    "n": 4,
+    "hit@4": 1.0,
+    "recall@4_rel2": 1.0,
+    "precision@4_lb": 0.875,
+    "mrr": 1.0,
+    "ndcg@4": 1.0,
+    "correct_act_or_case": 1.0
+   }
+  },
+  "decline_questions": {
+   "n": 5,
+   "correctly_declined": 5
+  },
+  "mean_latency_s": 11.1
+ },
+ "per_question": [
+  {
+   "id": "Q01",
+   "cat": "direct_section",
+   "q": "What is section 103 of the BNS?",
+   "latency_s": 0.15,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "verbatim",
+   "retrieved": [
+    {
+     "doc": "96806875faa6",
+     "sec": "103",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q02",
+   "cat": "direct_section",
+   "q": "Section 138 of the Negotiable Instruments Act",
+   "latency_s": 0.12,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "verbatim",
+   "retrieved": [
+    {
+     "doc": "ba721079fbaa",
+     "sec": "138",
+     "title": "The Negotiable Instruments Act, 1881",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q03",
+   "cat": "direct_section",
+   "q": "What does Section 420 of the Indian Penal Code say?",
+   "latency_s": 0.09,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "verbatim",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "420",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q04",
+   "cat": "direct_section",
+   "q": "Article 21 of the Constitution of India",
+   "latency_s": 0.08,
+   "returned": 2,
+   "documents_count": 2,
+   "provider": "verbatim",
+   "retrieved": [
+    {
+     "doc": "972111b12741",
+     "sec": "21",
+     "title": "The Constitution of India in English 2026",
+     "type": "constitution",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "4e5d1ed5512e",
+     "sec": "21",
+     "title": "THE CONSTITUTION OF INDIA",
+     "type": "constitution",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q05",
+   "cat": "direct_section",
+   "q": "What is Section 3 of the Indian Penal Code?",
+   "latency_s": 1.3,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "verbatim",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "3",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q06",
+   "cat": "direct_section",
+   "q": "What does Section 2 of the Companies Act say?",
+   "latency_s": 0.11,
+   "returned": 6,
+   "documents_count": 6,
+   "provider": "verbatim",
+   "retrieved": [
+    {
+     "doc": "5e1dd3a15148",
+     "sec": "2",
+     "title": "The Companies Act, 2013",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "0103abf8498a",
+     "sec": "2",
+     "title": "The Rajasthan Non-Trading Companies Act, 1960",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "2be57334737a",
+     "sec": "2",
+     "title": "The Telangana Non-trading Companies Act, 1962.",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "7db9427f1727",
+     "sec": "2",
+     "title": "The Andhra Pradesh Non-trading Companies Act, 1962.",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "5e1dd3a15148",
+     "sec": "133",
+     "title": "The Companies Act, 2013",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "5e1dd3a15148",
+     "sec": "410",
+     "title": "The Companies Act, 2013",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Rajasthan Non-Trading Companies Act, 1960 | 2",
+    "The Telangana Non-trading Companies Act, 1962. | 2",
+    "The Andhra Pradesh Non-trading Companies Act, 1962. | 2"
+   ]
+  },
+  {
+   "id": "Q07",
+   "cat": "interpretation",
+   "q": "What is the punishment for murder in India?",
+   "latency_s": 23.22,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "96806875faa6",
+     "sec": "105",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "103",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "104",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "110",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 0.5,
+   "ndcg@4": 0.45819933371607996,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Bharatiya Nyaya Sanhita, 2023 | 105",
+    "The Bharatiya Nyaya Sanhita, 2023 | 104",
+    "The Bharatiya Nyaya Sanhita, 2023 | 110"
+   ]
+  },
+  {
+   "id": "Q08",
+   "cat": "interpretation",
+   "q": "My cheque bounced, what can I do?",
+   "latency_s": 35.83,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "ba721079fbaa",
+     "sec": "138",
+     "title": "The Negotiable Instruments Act, 1881",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "7b8a521afb53",
+     "sec": "4",
+     "title": "The Banking, Public Financial Institutions and Negotiable In",
+     "type": "amendment_act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "ef8a0029d05f",
+     "sec": "25",
+     "title": "The Payment and Settlement Systems Act, 2007",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "37f1ed122d6a",
+     "sec": null,
+     "title": "SUNIL TODI & ORS v. STATE OF GUJARAT & ANR",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 1.0,
+   "ndcg@4": 0.7262287617954056,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Banking, Public Financial Institutions and Negotiable In | 4",
+    "The Payment and Settlement Systems Act, 2007 | 25",
+    "SUNIL TODI & ORS v. STATE OF GUJARAT & ANR | analysis"
+   ]
+  },
+  {
+   "id": "Q09",
+   "cat": "interpretation",
+   "q": "What is the time limit to file a consumer complaint?",
+   "latency_s": 23.49,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "1f5a696ede73",
+     "sec": "69",
+     "title": "The Consumer Protection Act, 2019",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "55f1d28ddb1f",
+     "sec": "11",
+     "title": "TELECOM CONSUMERS PROTECTION AND REDRESSAL OF GRIEVANCES REG",
+     "type": "regulation",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "55f1d28ddb1f",
+     "sec": null,
+     "title": "TELECOM CONSUMERS PROTECTION AND REDRESSAL OF GRIEVANCES REG",
+     "type": "regulation",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "a4b6814582ad",
+     "sec": "24A",
+     "title": "Consumer Protection Act No 68 of 1986",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "TELECOM CONSUMERS PROTECTION AND REDRESSAL OF GRIEVANCES REG | 11",
+    "TELECOM CONSUMERS PROTECTION AND REDRESSAL OF GRIEVANCES REG | ",
+    "Consumer Protection Act No 68 of 1986 | 24A"
+   ],
+   "must_contain_in_retrieved_full_text": {
+    "two years": true
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "two years": true
+   }
+  },
+  {
+   "id": "Q10",
+   "cat": "interpretation",
+   "q": "How long can the police keep an arrested person in custody before producing them before a magistrate?",
+   "latency_s": 18.85,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "6d355befb386",
+     "sec": "23",
+     "title": "The Madras District Police Act, 1859",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "30410099f7b5",
+     "sec": "11",
+     "title": "THE RULES TO REGULATE PROCEEDINGS FOR CONTEMPT OF THE SUPREM",
+     "type": "rule",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "187",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "4e5d1ed5512e",
+     "sec": "22",
+     "title": "THE CONSTITUTION OF INDIA",
+     "type": "constitution",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": true,
+   "correct_section": false,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Madras District Police Act, 1859 | 23",
+    "THE RULES TO REGULATE PROCEEDINGS FOR CONTEMPT OF THE SUPREM | 11",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023 | 187",
+    "THE CONSTITUTION OF INDIA | 22"
+   ],
+   "must_contain_in_retrieved_full_text": {
+    "twenty-four hours": false
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "twenty-four hours": false
+   }
+  },
+  {
+   "id": "Q11",
+   "cat": "interpretation",
+   "q": "What are the grounds for divorce under the Hindu Marriage Act?",
+   "latency_s": 17.31,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "000c4f483e59",
+     "sec": "13",
+     "title": "The Hindu Marriage Act, 1955",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "000c4f483e59",
+     "sec": "13B",
+     "title": "The Hindu Marriage Act, 1955",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "000c4f483e59",
+     "sec": "13A",
+     "title": "The Hindu Marriage Act, 1955",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "000c4f483e59",
+     "sec": "23A",
+     "title": "The Hindu Marriage Act, 1955",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Hindu Marriage Act, 1955 | 13B",
+    "The Hindu Marriage Act, 1955 | 13A",
+    "The Hindu Marriage Act, 1955 | 23A"
+   ],
+   "must_contain_in_retrieved_full_text": {
+    "cruelty": true,
+    "desertion": true
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "cruelty": true,
+    "desertion": false
+   }
+  },
+  {
+   "id": "Q12",
+   "cat": "multi_section",
+   "q": "Explain sections 103 and 104 of the BNS",
+   "latency_s": 7.33,
+   "returned": 2,
+   "documents_count": 2,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "96806875faa6",
+     "sec": "103",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "104",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q13",
+   "cat": "multi_section",
+   "q": "What is the difference between section 302 and section 304 of the IPC?",
+   "latency_s": 4.85,
+   "returned": 2,
+   "documents_count": 2,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "302",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    },
+    {
+     "doc": "44024528a251",
+     "sec": "304",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q14",
+   "cat": "multi_section",
+   "q": "What do Sections 138 and 139 of the Negotiable Instruments Act provide?",
+   "latency_s": 4.55,
+   "returned": 2,
+   "documents_count": 2,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "ba721079fbaa",
+     "sec": "138",
+     "title": "The Negotiable Instruments Act, 1881",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "ba721079fbaa",
+     "sec": "139",
+     "title": "The Negotiable Instruments Act, 1881",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q15",
+   "cat": "multi_section",
+   "q": "Sections 173 and 175 of BNSS",
+   "latency_s": 6.0,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "3337bae62cf3",
+     "sec": "173",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "175",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "64",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "65",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.5,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023 | 64",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023 | 65"
+   ]
+  },
+  {
+   "id": "Q16",
+   "cat": "exception_proviso",
+   "q": "What is the proviso to section 138 of the Negotiable Instruments Act?",
+   "latency_s": 4.65,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "ba721079fbaa",
+     "sec": "138",
+     "title": "The Negotiable Instruments Act, 1881",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [],
+   "must_contain_in_retrieved_full_text": {
+    "thirty days": true,
+    "fifteen days": true
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "thirty days": true,
+    "fifteen days": true
+   }
+  },
+  {
+   "id": "Q17",
+   "cat": "exception_proviso",
+   "q": "What are the exceptions under which culpable homicide is not murder in the BNS?",
+   "latency_s": 10.89,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "96806875faa6",
+     "sec": "105",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "101",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "110",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "96806875faa6",
+     "sec": "103",
+     "title": "The Bharatiya Nyaya Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 0.5,
+   "ndcg@4": 0.45819933371607996,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Bharatiya Nyaya Sanhita, 2023 | 105",
+    "The Bharatiya Nyaya Sanhita, 2023 | 110",
+    "The Bharatiya Nyaya Sanhita, 2023 | 103"
+   ],
+   "must_contain_in_retrieved_full_text": {
+    "Exception 5": false
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "Exception 5": false
+   }
+  },
+  {
+   "id": "Q18",
+   "cat": "exception_proviso",
+   "q": "What exemptions from disclosure does section 8 of the Right to Information Act provide?",
+   "latency_s": 20.95,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "5a47d6c8cf39",
+     "sec": "8",
+     "title": "The Right to Information Act, 2005",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "d8ca6e55da5b",
+     "sec": "8",
+     "title": "Goa Right to Information Act, 1997",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "154b8708924e",
+     "sec": "8",
+     "title": "The Right to Information",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "5a47d6c8cf39",
+     "sec": "6",
+     "title": "The Right to Information Act, 2005",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "Goa Right to Information Act, 1997 | 8",
+    "The Right to Information | 8",
+    "The Right to Information Act, 2005 | 6"
+   ],
+   "must_contain_in_retrieved_full_text": {
+    "personal information": true,
+    "State Legislature": true
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "personal information": false,
+    "State Legislature": true
+   }
+  },
+  {
+   "id": "Q19",
+   "cat": "exception_proviso",
+   "q": "When can the police arrest without a warrant for an offence punishable with up to seven years under BNSS?",
+   "latency_s": 30.77,
+   "returned": 6,
+   "documents_count": 6,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "3337bae62cf3",
+     "sec": "35",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "170",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "55",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "47",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "394",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "3337bae62cf3",
+     "sec": "39",
+     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 1.0,
+   "ndcg@4": 0.8262346571285599,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023 | 170",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023 | 55",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023 | 47"
+   ],
+   "must_contain_in_retrieved_full_text": {
+    "seven years": true
+   },
+   "must_contain_within_first_1800_chars(LLM view)": {
+    "seven years": true
+   }
+  },
+  {
+   "id": "Q20",
+   "cat": "ipc_bns",
+   "q": "Which BNS section replaced IPC section 420?",
+   "latency_s": 9.46,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "rels_top4": [],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": false,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q21",
+   "cat": "ipc_bns",
+   "q": "What is the new BNS section for IPC 302?",
+   "latency_s": 6.51,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "302",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    1
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 0.27541155237618664,
+   "correct_act_or_case": true,
+   "correct_section": false,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q22",
+   "cat": "ipc_bns",
+   "q": "What is the BNSS equivalent of CrPC section 154?",
+   "latency_s": 15.89,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "rels_top4": [],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": false,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q23",
+   "cat": "ipc_bns",
+   "q": "IPC 498A is now which section of the BNS?",
+   "latency_s": 6.44,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "498A",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    1
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 0.24207625393180188,
+   "correct_act_or_case": true,
+   "correct_section": false,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q24",
+   "cat": "judgment_research",
+   "q": "Which Supreme Court judgment decriminalised consensual homosexual sex under Section 377?",
+   "latency_s": 16.46,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "71c7fb39be91",
+     "sec": null,
+     "title": "NAVTEJ SINGH JOHAR & ORS v. UNION OF INDIA THR. SECRETARY MI",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    },
+    {
+     "doc": "aff8a742c567",
+     "sec": null,
+     "title": "SUPRIYO @ SUPRIYA CHAKRABORTY & ANR v. UNION OF INDIA",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "71c7fb39be91",
+     "sec": null,
+     "title": "NAVTEJ SINGH JOHAR & ORS v. UNION OF INDIA THR. SECRETARY MI",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "71c7fb39be91",
+     "sec": null,
+     "title": "NAVTEJ SINGH JOHAR & ORS v. UNION OF INDIA THR. SECRETARY MI",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.75,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "SUPRIYO @ SUPRIYA CHAKRABORTY & ANR v. UNION OF INDIA | analysis"
+   ]
+  },
+  {
+   "id": "Q25",
+   "cat": "judgment_research",
+   "q": "What did the Supreme Court hold about adultery being a criminal offence?",
+   "latency_s": 14.72,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "b2c5dd99c6c6",
+     "sec": null,
+     "title": "JOSEPH SHINE v. UNION OF INDIA",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    },
+    {
+     "doc": "b2c5dd99c6c6",
+     "sec": null,
+     "title": "JOSEPH SHINE v. UNION OF INDIA",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    },
+    {
+     "doc": "b2c5dd99c6c6",
+     "sec": null,
+     "title": "JOSEPH SHINE v. UNION OF INDIA",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "b2c5dd99c6c6",
+     "sec": null,
+     "title": "JOSEPH SHINE v. UNION OF INDIA",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    }
+   ],
+   "rels_top4": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 0.8262346571285599,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q26",
+   "cat": "judgment_research",
+   "q": "Supreme Court ruling on internet shutdowns and restrictions in Jammu and Kashmir",
+   "latency_s": 11.77,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "d48eed1db0cb",
+     "sec": null,
+     "title": "ANURADHA BHASIN v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    },
+    {
+     "doc": "d48eed1db0cb",
+     "sec": null,
+     "title": "ANURADHA BHASIN v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "d48eed1db0cb",
+     "sec": null,
+     "title": "ANURADHA BHASIN v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    },
+    {
+     "doc": "d48eed1db0cb",
+     "sec": null,
+     "title": "ANURADHA BHASIN v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    }
+   ],
+   "rels_top4": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q27",
+   "cat": "judgment_research",
+   "q": "Do daughters have equal coparcenary rights in Hindu joint family property? Supreme Court judgment",
+   "latency_s": 17.95,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "863b8b1374b0",
+     "sec": null,
+     "title": "Ram Charan & Ors v. Sukhram & Ors",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    },
+    {
+     "doc": "2fbd268ec248",
+     "sec": null,
+     "title": "VITHALDAS JAGANNATH KHATRI (D) THROUGH SHAKUNTALA ALIAS SUSH",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "b5452d88c89c",
+     "sec": null,
+     "title": "PRASANTA KUMAR SAHOO & ORS v. CHARULATA SAHU & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "8d01eea9f732",
+     "sec": null,
+     "title": "DANAMMA @ SUMAN SURPUR & ANR v. AMAR AND ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    }
+   ],
+   "rels_top4": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": null,
+   "correct_judgment": false,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "Ram Charan & Ors v. Sukhram & Ors | conclusion",
+    "VITHALDAS JAGANNATH KHATRI (D) THROUGH SHAKUNTALA ALIAS SUSH | analysis",
+    "PRASANTA KUMAR SAHOO & ORS v. CHARULATA SAHU & ORS | analysis",
+    "DANAMMA @ SUMAN SURPUR & ANR v. AMAR AND ORS | analysis"
+   ]
+  },
+  {
+   "id": "Q28",
+   "cat": "case_name",
+   "q": "What did the court decide in Navtej Singh Johar v. Union of India?",
+   "latency_s": 32.88,
+   "returned": 5,
+   "documents_count": 5,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "71c7fb39be91",
+     "sec": null,
+     "title": "NAVTEJ SINGH JOHAR & ORS v. UNION OF INDIA THR. SECRETARY MI",
+     "type": "judgment",
+     "status": "decided",
+     "part": ""
+    },
+    {
+     "doc": "aff8a742c567",
+     "sec": null,
+     "title": "SUPRIYO @ SUPRIYA CHAKRABORTY & ANR v. UNION OF INDIA",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "ef1813cbdefd",
+     "sec": null,
+     "title": "LT. COL. NITISHA & ORS v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "71c7fb39be91",
+     "sec": null,
+     "title": "NAVTEJ SINGH JOHAR & ORS v. UNION OF INDIA THR. SECRETARY MI",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    },
+    {
+     "doc": "71c7fb39be91",
+     "sec": null,
+     "title": "NAVTEJ SINGH JOHAR & ORS v. UNION OF INDIA THR. SECRETARY MI",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    }
+   ],
+   "rels_top4": [
+    2,
+    0,
+    0,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 0.5,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "SUPRIYO @ SUPRIYA CHAKRABORTY & ANR v. UNION OF INDIA | analysis",
+    "LT. COL. NITISHA & ORS v. UNION OF INDIA & ORS | analysis"
+   ]
+  },
+  {
+   "id": "Q29",
+   "cat": "case_name",
+   "q": "Summarise Vijay Madanlal Choudhary v. Union of India",
+   "latency_s": 14.7,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "201f36ba00ee",
+     "sec": null,
+     "title": "VIJAY MADANLAL CHOUDHARY & ORS v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    },
+    {
+     "doc": "201f36ba00ee",
+     "sec": null,
+     "title": "VIJAY MADANLAL CHOUDHARY & ORS v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "analysis"
+    },
+    {
+     "doc": "201f36ba00ee",
+     "sec": null,
+     "title": "VIJAY MADANLAL CHOUDHARY & ORS v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "header"
+    },
+    {
+     "doc": "201f36ba00ee",
+     "sec": null,
+     "title": "VIJAY MADANLAL CHOUDHARY & ORS v. UNION OF INDIA & ORS",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    }
+   ],
+   "rels_top4": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q30",
+   "cat": "case_name",
+   "q": "Satender Kumar Antil v. Central Bureau of Investigation",
+   "latency_s": 13.9,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "224f653dc170",
+     "sec": null,
+     "title": "Satender Kumar Antil v. Central Bureau of Investigation & An",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    },
+    {
+     "doc": "f42711e754ac",
+     "sec": null,
+     "title": "Satender Kumar Antil v. Central Bureau of Investigation and ",
+     "type": "judgment",
+     "status": "decided",
+     "part": ""
+    },
+    {
+     "doc": "a15abc6f4cd4",
+     "sec": null,
+     "title": "SATENDER KUMAR ANTIL v. CENTRAL BUREAU OF INVESTIGATION & AN",
+     "type": "judgment",
+     "status": "decided",
+     "part": "facts"
+    },
+    {
+     "doc": "224f653dc170",
+     "sec": null,
+     "title": "Satender Kumar Antil v. Central Bureau of Investigation & An",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    }
+   ],
+   "rels_top4": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q31",
+   "cat": "case_name",
+   "q": "Rajnesh v. Neha",
+   "latency_s": 15.16,
+   "returned": 5,
+   "documents_count": 5,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "d71316718604",
+     "sec": null,
+     "title": "RAJNESH v. NEHA & ANR",
+     "type": "judgment",
+     "status": "decided",
+     "part": ""
+    },
+    {
+     "doc": "d71316718604",
+     "sec": null,
+     "title": "RAJNESH v. NEHA & ANR",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    },
+    {
+     "doc": "d71316718604",
+     "sec": null,
+     "title": "RAJNESH v. NEHA & ANR",
+     "type": "judgment",
+     "status": "decided",
+     "part": "header"
+    },
+    {
+     "doc": "d71316718604",
+     "sec": null,
+     "title": "RAJNESH v. NEHA & ANR",
+     "type": "judgment",
+     "status": "decided",
+     "part": "conclusion"
+    },
+    {
+     "doc": "d71316718604",
+     "sec": null,
+     "title": "RAJNESH v. NEHA & ANR",
+     "type": "judgment",
+     "status": "decided",
+     "part": "headnote"
+    }
+   ],
+   "rels_top4": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": null,
+   "correct_judgment": true,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q32",
+   "cat": "law_and_cases",
+   "q": "Is a wife entitled to interim maintenance under section 125 CrPC and what did the Supreme Court say about it?",
+   "latency_s": 8.66,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "a76435182aaa",
+     "sec": "125",
+     "title": "The Code of Criminal Procedure (Amendment) Act, 1923, 18 of ",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    },
+    {
+     "doc": "f746ce46fd79",
+     "sec": "125",
+     "title": "The Code of Criminal Procedure 1973, 02 of 1974 (Rep., Act 4",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    },
+    {
+     "doc": "09d6466292e8",
+     "sec": "125",
+     "title": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "607c1a3d4c2f",
+     "sec": "125",
+     "title": "the Code of Criminal Procedure Act",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 0.5,
+   "precision@4_lowerbound": 0.25,
+   "mrr": 0.5,
+   "ndcg@4": 0.3868528072345416,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": false,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "The Code of Criminal Procedure (Amendment) Act, 1923, 18 of  | 125",
+    "THE CODE OF CRIMINAL PROCEDURE, 1973 | 125",
+    "the Code of Criminal Procedure Act | 125"
+   ],
+   "has_both_statute_and_judgment": false
+  },
+  {
+   "id": "Q33",
+   "cat": "law_and_cases",
+   "q": "What does section 438 of the CrPC provide on anticipatory bail and what did the Supreme Court hold in Sushila Aggarwal?",
+   "latency_s": 9.14,
+   "returned": 4,
+   "documents_count": 4,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "09d6466292e8",
+     "sec": "438",
+     "title": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "607c1a3d4c2f",
+     "sec": "438",
+     "title": "the Code of Criminal Procedure Act",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "09d6466292e8",
+     "sec": "437",
+     "title": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    },
+    {
+     "doc": "09d6466292e8",
+     "sec": "376",
+     "title": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+     "type": "act",
+     "status": "in_force",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": false,
+   "correct_judgment": false,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [
+    "THE CODE OF CRIMINAL PROCEDURE, 1973 | 438",
+    "the Code of Criminal Procedure Act | 438",
+    "THE CODE OF CRIMINAL PROCEDURE, 1973 | 437",
+    "THE CODE OF CRIMINAL PROCEDURE, 1973 | 376"
+   ],
+   "has_both_statute_and_judgment": false
+  },
+  {
+   "id": "Q34",
+   "cat": "law_and_cases",
+   "q": "Is adultery still an offence in India? Cite the IPC section and the Supreme Court judgment.",
+   "latency_s": 4.82,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "rels_top4": [],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": false,
+   "correct_judgment": false,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": [],
+   "has_both_statute_and_judgment": false
+  },
+  {
+   "id": "Q35",
+   "cat": "historical",
+   "q": "What did section 497 of the Indian Penal Code provide before it was struck down?",
+   "latency_s": 12.27,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "497",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 1.0,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q36",
+   "cat": "historical",
+   "q": "What did section 65B of the Indian Evidence Act say about electronic records?",
+   "latency_s": 4.23,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "7acb774a5a78",
+     "sec": "65B",
+     "title": "The Indian Evidence Act, 1872, 1 of 1872 (Rep., Act 47 of 20",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 0.8262346571285599,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q37",
+   "cat": "historical",
+   "q": "What was the offence of sedition under section 124A of the IPC?",
+   "latency_s": 9.46,
+   "returned": 1,
+   "documents_count": 1,
+   "provider": "ollama",
+   "retrieved": [
+    {
+     "doc": "44024528a251",
+     "sec": "124A",
+     "title": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+     "type": "repeal_act",
+     "status": "repealed",
+     "part": ""
+    }
+   ],
+   "rels_top4": [
+    2
+   ],
+   "hit@4": true,
+   "recall@4_rel2": 1.0,
+   "precision@4_lowerbound": 1.0,
+   "mrr": 1.0,
+   "ndcg@4": 0.8262346571285599,
+   "correct_act_or_case": true,
+   "correct_section": true,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q38",
+   "cat": "insufficient",
+   "q": "What is the capital gains tax rate on cryptocurrency in India for the year 2030?",
+   "latency_s": 14.71,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "declined": true
+  },
+  {
+   "id": "Q39",
+   "cat": "insufficient",
+   "q": "What does section 999 of the BNS say?",
+   "latency_s": 3.09,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "declined": true
+  },
+  {
+   "id": "Q40",
+   "cat": "insufficient",
+   "q": "What did the Supreme Court decide in Ramesh Kumar v. State of Atlantis?",
+   "latency_s": 13.28,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "declined": true
+  },
+  {
+   "id": "Q41",
+   "cat": "insufficient",
+   "q": "Who won the cricket world cup in 2011?",
+   "latency_s": 8.31,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "declined": true
+  },
+  {
+   "id": "Q42",
+   "cat": "insufficient",
+   "q": "Explain the basic structure doctrine in Kesavananda Bharati v. State of Kerala",
+   "latency_s": 8.63,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "declined": true
+  },
+  {
+   "id": "Q43",
+   "cat": "historical",
+   "q": "What was the offence of adultery under the Indian Penal Code?",
+   "latency_s": 1.61,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "rels_top4": [],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": false,
+   "correct_judgment": false,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  },
+  {
+   "id": "Q44",
+   "cat": "historical",
+   "q": "Explain criminal breach of trust under the Indian Penal Code",
+   "latency_s": 2.79,
+   "returned": 0,
+   "documents_count": 0,
+   "provider": "ollama",
+   "retrieved": [],
+   "rels_top4": [],
+   "hit@4": false,
+   "recall@4_rel2": 0.0,
+   "precision@4_lowerbound": 0.0,
+   "mrr": 0.0,
+   "ndcg@4": 0.0,
+   "correct_act_or_case": false,
+   "correct_section": false,
+   "correct_judgment": null,
+   "duplicate_provision_slots": 0,
+   "unlabelled_in_top4": []
+  }
+ ]
+}

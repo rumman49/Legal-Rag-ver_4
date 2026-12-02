@@ -188,8 +188,16 @@ def extract_references(text: str) -> List[Dict]:
     def overlaps(span: Tuple[int, int]) -> bool:
         return any(span[0] < e and s < span[1] for s, e in taken)
 
+    _ACT_BEFORE = re.compile(rf"({ACT_ALT})\s*,?\s*$", re.IGNORECASE)
+
     def add(kind: str, m: re.Match, nums: str, act: Optional[Act], subs: str = "", order: Optional[str] = None):
         span = m.span()
+        if act is None and kind in ("section", "article"):
+            # "IPC section 420": the act named directly before the keyword belongs to this reference, even when
+            # the query names other acts too ("Which BNS section replaced IPC section 420?").
+            before = _ACT_BEFORE.search(text[:span[0]])
+            if before:
+                act = _act_from_alias(before.group(1))
         if overlaps(span):
             return
         taken.append(span)

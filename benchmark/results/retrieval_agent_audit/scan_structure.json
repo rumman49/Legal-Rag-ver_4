@@ -1,0 +1,61 @@
+{
+ "act_chunks_without_section_no": {
+  "preamble/objects": 11258,
+  "schedule": 5965,
+  "other": 49067,
+  "chapter/part heading": 3278
+ },
+ "examples": {
+  "preamble/objects": "The Reciprocity Act, 1943 › Preamble",
+  "schedule": "The Geneva Conventions Act, 1960 › First Schedule",
+  "other": "The International Development Association (Status, Immunities and Privileges) Act, 1960 › Schedule",
+  "chapter/part heading": ", 1908 (Andaman and Nicobar Islands) › Part IV — PORTS UNDER THE CONTROL OF GOVERNMENT OF ANDHRA PRADESH—CONTD"
+ },
+ "chunks_with_table_pipes": {
+  "judgment": 2,
+  "act": 150,
+  "notification": 1213,
+  "regulation": 56,
+  "rule": 541,
+  "amendment_act": 4,
+  "circular": 159,
+  "ordinance": 24,
+  "order": 99,
+  "schedule": 7,
+  "statute": 7
+ },
+ "chunks_with_amendment_notes": {
+  "judgment": 28,
+  "act": 20205,
+  "regulation": 86,
+  "rule": 463,
+  "constitution": 74,
+  "notification": 43,
+  "repeal_act": 35,
+  "schedule": 15,
+  "statute": 1,
+  "order": 2
+ },
+ "totals": {
+  "judgment": 349279,
+  "act": 376114,
+  "regulation": 67690,
+  "ordinance": 24101,
+  "notification": 109214,
+  "order": 9743,
+  "rule": 179131,
+  "circular": 17738,
+  "amendment_act": 13479,
+  "appendix": 395,
+  "constitution": 1566,
+  "form": 212,
+  "repeal_act": 32854,
+  "schedule": 8787,
+  "statute": 13370,
+  "document": 51
+ },
+ "table_examples": [
+  "4 rear\nSRT WAIT H SAINT sig, WT—6(%) fe 03.10.2007 (gxs—237) ¥ yarftraafeREATRAT T.7(22)afafe/3 /a7—aré aie 01.10.2007 3 ant sry 1 4 ae 7a oe @ ai at\nATTTSI\ni\nANISATAST 7 |PHersrs\n8 |arse\n9 | faxrst\n10 | @erarent\nqeaa 4 | $erea\n12 |Rar\nRR 13 |RTARTA\n14 | feeerayRr\n15 |SPIRTAURT\n16 | BRSTINT\nalg 17 «| alg\n18 |Saxraren\n19 | URERTaTe SH SASHA\n20 |dm UnaRararet\nCARTARI 21 | STaRTAGRT\n22 | afareqer\n23.",
+  "104 | (daira\n| 105 |HeaTaTerT\n| es\n| 107 |Wefear\n| 108 | ARTST\n| a 109 | are\n: 110 TH aT —_ L |\n| | 141 : araRGeget |\n! 112 |SATA aT\n13 (WEG | —\n114 |qe\n115 | Waheger\nhITIS 116 |Hiedhs\n117 | WAST GT are\n7 118 |UR\nUae 119 | Uae\n120 |qvsrarorangy\npe _ el |ee\nguifraranry 402 | eiParary\n123 |GN Hl are\n124 |hay GT aa\n125 | Hrufsararg\n126 |Gaxarary\n78\na\n_~! e. . es 4\nOAR ei 27\n| 128 | SAGRT\n129 | seelfe"
+ ]
+}
