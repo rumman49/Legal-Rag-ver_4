@@ -87,7 +87,7 @@ def _result(ctx: RunContext, t0: float, **kw) -> Dict[str, Any]:
     ev = store.items if store else []
     return {"run_id": ctx.run_id, "architecture": "multi-agent", "llm_calls": ctx.llm_calls,
             "llm_seconds": round(ctx.llm_ms / 1000, 2), "elapsed_s": round(time.time() - t0, 2),
-            "models": dict(ctx.models_used), "mode": registry.global_settings().mode, "trace": ctx.trace,
+            "models": dict(ctx.models_used), "tokens": {k: dict(v) for k, v in ctx.tokens.items()}, "mode": registry.global_settings().mode, "trace": ctx.trace,
             "evidence": [_ev_dict(e) for e in ev], "citations": [_citation(e) for e in ev if e.id in used_ids],
             **kw}
 

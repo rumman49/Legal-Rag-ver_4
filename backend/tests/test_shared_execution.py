@@ -74,6 +74,24 @@ class StyleTests(unittest.TestCase):
         self.assertFalse(ok(BODY + "It is punishable with 7 years.\n"))                # invented number
         self.assertFalse(ok(BODY.replace("103", "104")))                               # changed section number
         self.assertFalse(ok(BODY + "## Important\n- trust me\n"))                      # model must not write the notes
+        ok_s = lambda t, st: answer_style.scribe_ok(t, v, [], st)[0]
+        self.assertTrue(ok_s(BODY, "short"))
+        self.assertFalse(ok_s("## Short answer\n## Details\n" + CLAIM + ". [E1]\n", "short"))      # wrong layout, empty heading
+        self.assertFalse(ok_s(BODY + "\n## Details\n" + CLAIM + ". [E1]\n", "detailed"))           # repeats the same sentence
+        self.assertFalse(ok_s("Intro text\n" + BODY, "detailed"))                                  # text before the first heading
+        self.assertFalse(ok_s(BODY, "structured"))                                                 # not the structured headings
+
+    def test_history_listing_does_not_reparse_runs(self):
+        for i in range(70):                                  # more run files than the in-memory cache keeps
+            events.emit(f"hist{i:02d}", "supervisor", "run_started", "working", "q", question=f"history question {i}")
+            events.emit(f"hist{i:02d}", "supervisor", "run_completed", "completed", "done", run_status="completed")
+        events._runs.clear()
+        events.list_runs(30)
+        t0 = time.time()
+        rows = events.list_runs(30)
+        self.assertLess(time.time() - t0, 0.5)
+        self.assertEqual(len(rows), 30)
+        self.assertTrue(all(r["status"] == "completed" for r in rows if r["run_id"].startswith("hist")))
 
 
 class ScribeFlowTests(unittest.TestCase):
@@ -264,7 +282,7 @@ class ChatApiTests(unittest.TestCase):
         from app.api import routes, agents_routes
         cls.routes = routes
         app = FastAPI()
-        app.include_router(routes.router, prefix="/api")
+        app.include_router(routes.router)
         app.include_router(agents_routes.router)
         cls.client = TestClient(app)
         routes._persist = lambda db, sid, q, payload, provider: sid or "sess-test"
@@ -348,7 +366,7 @@ class ChatApiTests(unittest.TestCase):
         part, _ = read(full[10])
         self.assertTrue(ended)
         self.assertEqual(full, list(range(1, len(full) + 1)))
-        self.assertEqual(part, full[10:])
+        self.assertEqual(part, full[11:])
         self.assertEqual(self.client.get(f"/api/agents/runs/{run_id}/events", headers={"Last-Event-ID": str(full[-3])}).text.count("event: agent"), 2)
 
     def test_cancel_endpoint(self):

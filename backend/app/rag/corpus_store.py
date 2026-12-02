@@ -113,6 +113,9 @@ class CorpusStore:
                 if text:
                     self._add(Document(page_content=text, metadata=_normalize(rec)), rec.get("chunk_id"))
         n_jsonl = len(self.docs)
+        self.n_jsonl = n_jsonl                       # chunks.jsonl documents come first, uploads after
+        st = path.stat()
+        self.source_sig = (str(path.resolve()), st.st_size, st.st_mtime_ns)    # identity of the text the index covers
 
         # Uploaded documents carry chunk_type metadata and their text in Chroma.
         uploaded = 0

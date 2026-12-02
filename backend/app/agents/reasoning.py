@@ -95,7 +95,7 @@ def run_scribe(ctx: RunContext, question: str, verified: List[ClaimVerdict], not
     text = stream_text(ctx, "scribe", registry.get_agent("scribe").system_prompt, scribe_user_prompt(question, verified, style))
     if text is None:
         return None, "the writing model produced no usable output"
-    ok, why = scribe_ok(text, verified, notes)
+    ok, why = scribe_ok(text, verified, notes, style)
     return (text, "") if ok else (None, why)
 
 

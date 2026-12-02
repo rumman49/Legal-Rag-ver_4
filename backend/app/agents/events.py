@@ -189,6 +189,44 @@ def events_after(run_id: str, after: int = 0) -> List[Dict[str, Any]]:
         return run.events[after:]
 
 
+_file_cache: Dict[str, Any] = {}          # path -> (mtime, size, summary): listing never re-parses an unchanged run file
+
+
+def _file_summary(f) -> Optional[Dict[str, Any]]:
+    """Cheap summary of a stored run: its first event (question, kind, start) and last few events (status). Listing a long
+    history must not parse every event of every run."""
+    try:
+        st = f.stat()
+        hit = _file_cache.get(str(f))
+        if hit and hit[0] == st.st_mtime and hit[1] == st.st_size:
+            return hit[2]
+        raw = f.read_bytes()
+        lines = [ln for ln in raw.splitlines() if ln.strip()]
+        if not lines:
+            return None
+        first = json.loads(lines[0])
+        run = RunLog(f.stem, first.get("data", {}).get("question", ""))
+        run.started = first["timestamp"]
+        run.kind = first.get("data", {}).get("run_kind") or "production"
+        for ln in lines[-12:]:
+            ev = json.loads(ln)
+            _apply_run_status(run, ev)
+        if first["event_type"] == "run_queued":
+            run.status = run.status if run.status != "running" else "queued"
+        if not run.finished and run.status != "awaiting_review":
+            run.status = "failed" if run_is_stale(f, st.st_mtime) else run.status
+        summary = {**run.summary(), "events": len(lines)}
+        _file_cache[str(f)] = (st.st_mtime, st.st_size, summary)
+        return summary
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def run_is_stale(f, mtime: float) -> bool:
+    """A stored run that is not finished and has not been written for 30 minutes belongs to a process that is gone."""
+    return time.time() - mtime > 1800
+
+
 def list_runs(limit: int = 30, kind: Optional[str] = "production", owner: Optional[str] = None) -> List[Dict[str, Any]]:
     """Run history, newest first. `kind=None` lists every kind; benchmark and test runs never appear in the default view."""
     seen: Dict[str, Dict[str, Any]] = {}
@@ -197,12 +235,15 @@ def list_runs(limit: int = 30, kind: Optional[str] = "production", owner: Option
             seen[r.run_id] = r.summary()
     d = state_dir() / "runs"
     if d.exists():
-        files = sorted(d.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:limit * 4]
+        files = sorted(d.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
+        want = limit * 3
         for f in files:
+            if len(seen) >= want:
+                break
             if f.stem not in seen:
-                r = get_run(f.stem)
-                if r:
-                    seen[r.run_id] = r.summary()
+                sm = _file_summary(f)
+                if sm:
+                    seen[f.stem] = sm
     rows = [s for s in seen.values() if kind is None or s.get("kind", "production") == kind]
     if owner:
         owners = {r.run_id: r.owner for r in _runs.values()}

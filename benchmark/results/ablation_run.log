@@ -100,3 +100,215 @@
 [no_redundant_research 20/40] punishment full       14.5s calls=3
 [no_redundant_research 21/40] judgment   full       58.8s calls=2
 [no_redundant_research 22/40] judgment   full       73.7s calls=3
+[no_redundant_research 23/40] judgment   full       59.6s calls=3
+[no_redundant_research 24/40] judgment   full       62.7s calls=3
+[no_redundant_research 25/40] judgment   full       59.1s calls=3
+[no_redundant_research 26/40] judgment   full       72.5s calls=2
+[no_redundant_research 27/40] judgment   full       91.5s calls=3
+[no_redundant_research 28/40] judgment   full      380.8s calls=2
+[no_redundant_research 29/40] judgment   full       96.1s calls=2
+[no_redundant_research 30/40] judgment   full       97.9s calls=3
+[no_redundant_research 31/40] lay        incorrect  41.7s calls=0
+[no_redundant_research 32/40] lay        incorrect   0.4s calls=0
+[no_redundant_research 33/40] lay        incorrect   0.3s calls=0
+[no_redundant_research 34/40] lay        incorrect   0.3s calls=0
+[no_redundant_research 35/40] lay        incorrect   0.3s calls=0
+[no_redundant_research 36/40] lay        incorrect   0.6s calls=0
+[no_redundant_research 37/40] lay        incorrect   0.1s calls=0
+[no_redundant_research 38/40] lay        incorrect   0.1s calls=0
+[no_redundant_research 39/40] lay        incorrect   0.0s calls=0
+[no_redundant_research 40/40] lay        incorrect   0.1s calls=0
+[no_revision 1/40] punishment full        6.0s calls=1
+[no_revision 2/40] punishment partial    10.6s calls=2
+[no_revision 3/40] punishment full       13.3s calls=2
+[no_revision 4/40] punishment full        6.2s calls=1
+[no_revision 5/40] punishment full        5.9s calls=1
+[no_revision 6/40] punishment full        5.4s calls=1
+[no_revision 7/40] punishment full        7.4s calls=1
+[no_revision 8/40] punishment full        5.5s calls=1
+[no_revision 9/40] punishment full        7.9s calls=1
+[no_revision 10/40] punishment full       17.8s calls=2
+[no_revision 11/40] punishment full       24.3s calls=2
+[no_revision 12/40] punishment full       23.0s calls=2
+[no_revision 13/40] punishment full       15.4s calls=2
+[no_revision 14/40] punishment full       15.3s calls=2
+[no_revision 15/40] punishment full       21.9s calls=2
+[no_revision 16/40] punishment full       16.2s calls=2
+[no_revision 17/40] punishment full       15.9s calls=2
+[no_revision 18/40] punishment full       12.6s calls=2
+[no_revision 19/40] punishment full       11.1s calls=2
+[no_revision 20/40] punishment full       11.8s calls=2
+[no_revision 21/40] judgment   incorrect  21.2s calls=1
+[no_revision 22/40] judgment   incorrect   1.1s calls=0
+[no_revision 23/40] judgment   incorrect   1.2s calls=0
+[no_revision 24/40] judgment   incorrect   4.8s calls=1
+[no_revision 25/40] judgment   incorrect   4.7s calls=1
+[no_revision 26/40] judgment   incorrect   0.4s calls=0
+[no_revision 27/40] judgment   incorrect   3.1s calls=1
+[no_revision 28/40] judgment   incorrect   0.3s calls=0
+[no_revision 29/40] judgment   incorrect   0.3s calls=0
+[no_revision 30/40] judgment   incorrect   3.2s calls=1
+[no_revision 31/40] lay        incorrect   6.5s calls=2
+[no_revision 32/40] lay        incorrect   0.1s calls=0
+[no_revision 33/40] lay        incorrect   9.6s calls=2
+[no_revision 34/40] lay        incorrect   9.0s calls=2
+[no_revision 35/40] lay        incorrect   5.9s calls=1
+[no_revision 36/40] lay        incorrect   8.7s calls=2
+[no_revision 37/40] lay        incorrect   4.2s calls=1
+[no_revision 38/40] lay        incorrect   0.1s calls=0
+[no_revision 39/40] lay        incorrect   0.1s calls=0
+[no_revision 40/40] lay        incorrect   0.1s calls=0
+[lean 1/40] punishment full        5.4s calls=1
+[lean 2/40] punishment partial     7.0s calls=1
+[lean 3/40] punishment full        6.5s calls=1
+[lean 4/40] punishment full        4.8s calls=1
+[lean 5/40] punishment full        4.8s calls=1
+[lean 6/40] punishment full        4.8s calls=1
+[lean 7/40] punishment full        5.2s calls=1
+[lean 8/40] punishment full        4.9s calls=1
+[lean 9/40] punishment full        6.0s calls=1
+[lean 10/40] punishment full        5.3s calls=1
+[lean 11/40] punishment full        7.0s calls=1
+[lean 12/40] punishment full        5.4s calls=1
+[lean 13/40] punishment full        6.4s calls=1
+[lean 14/40] punishment full        5.7s calls=1
+[lean 15/40] punishment full        8.6s calls=1
+[lean 16/40] punishment full        5.4s calls=1
+[lean 17/40] punishment full        4.5s calls=1
+[lean 18/40] punishment full        4.8s calls=1
+[lean 19/40] punishment full        4.6s calls=1
+[lean 20/40] punishment full        4.3s calls=1
+[lean 21/40] judgment   incorrect   6.5s calls=0
+[lean 22/40] judgment   incorrect   0.2s calls=0
+[lean 23/40] judgment   incorrect   0.2s calls=0
+[lean 24/40] judgment   incorrect   0.2s calls=0
+[lean 25/40] judgment   incorrect   0.2s calls=0
+[lean 26/40] judgment   incorrect   0.2s calls=0
+[lean 27/40] judgment   incorrect   0.2s calls=0
+[lean 28/40] judgment   incorrect   0.2s calls=0
+[lean 29/40] judgment   incorrect   0.2s calls=0
+[lean 30/40] judgment   incorrect   0.2s calls=0
+[lean 31/40] lay        incorrect   0.0s calls=0
+[lean 32/40] lay        incorrect   0.0s calls=0
+[lean 33/40] lay        incorrect   0.0s calls=0
+[lean 34/40] lay        incorrect   0.0s calls=0
+[lean 35/40] lay        incorrect   0.0s calls=0
+[lean 36/40] lay        incorrect   0.0s calls=0
+[lean 37/40] lay        incorrect   0.0s calls=0
+[lean 38/40] lay        incorrect   0.0s calls=0
+[lean 39/40] lay        incorrect   0.0s calls=0
+[lean 40/40] lay        incorrect   0.0s calls=0
+{
+ "baseline": {
+  "n": 40,
+  "fully_correct": 37,
+  "fully_correct_pct": 92.5,
+  "by_category": {
+   "judgment": "9/10",
+   "lay": "8/10",
+   "punishment": "20/20"
+  },
+  "citation_support_pct": 97.4,
+  "human_review_pct": 0.0,
+  "declined_pct": 2.5,
+  "avg_latency_s": 9.2,
+  "median_latency_s": 9.1,
+  "avg_llm_calls": 0.97
+ },
+ "full": {
+  "n": 40,
+  "fully_correct": 36,
+  "fully_correct_pct": 90.0,
+  "by_category": {
+   "judgment": "10/10",
+   "lay": "7/10",
+   "punishment": "19/20"
+  },
+  "citation_support_pct": 97.4,
+  "human_review_pct": 5.0,
+  "declined_pct": 5.0,
+  "avg_latency_s": 41.9,
+  "median_latency_s": 24.0,
+  "avg_llm_calls": 2.95,
+  "evidence_recall_pct": 97.5,
+  "evidence_items_avg": 3.3,
+  "gpu_peak_mib": 7916
+ },
+ "no_counterpoint": {
+  "n": 40,
+  "fully_correct": 37,
+  "fully_correct_pct": 92.5,
+  "by_category": {
+   "judgment": "10/10",
+   "lay": "8/10",
+   "punishment": "19/20"
+  },
+  "citation_support_pct": 97.4,
+  "human_review_pct": 2.5,
+  "declined_pct": 2.5,
+  "avg_latency_s": 24.2,
+  "median_latency_s": 15.0,
+  "avg_llm_calls": 1.35,
+  "evidence_recall_pct": 97.5,
+  "evidence_items_avg": 3.4,
+  "gpu_peak_mib": 7608
+ },
+ "no_redundant_research": {
+  "n": 40,
+  "fully_correct": 29,
+  "fully_correct_pct": 72.5,
+  "by_category": {
+   "judgment": "10/10",
+   "lay": "0/10",
+   "punishment": "19/20"
+  },
+  "citation_support_pct": 100.0,
+  "human_review_pct": 0.0,
+  "declined_pct": 25.0,
+  "avg_latency_s": 33.5,
+  "median_latency_s": 14.6,
+  "avg_llm_calls": 1.8,
+  "evidence_recall_pct": 75.0,
+  "evidence_items_avg": 2.1,
+  "gpu_peak_mib": 7886
+ },
+ "no_revision": {
+  "n": 40,
+  "fully_correct": 19,
+  "fully_correct_pct": 47.5,
+  "by_category": {
+   "judgment": "0/10",
+   "lay": "0/10",
+   "punishment": "19/20"
+  },
+  "citation_support_pct": 100.0,
+  "human_review_pct": 0.0,
+  "declined_pct": 50.0,
+  "avg_latency_s": 8.5,
+  "median_latency_s": 6.3,
+  "avg_llm_calls": 1.2,
+  "evidence_recall_pct": 50.0,
+  "evidence_items_avg": 0.8,
+  "gpu_peak_mib": 7770
+ },
+ "lean": {
+  "n": 40,
+  "fully_correct": 19,
+  "fully_correct_pct": 47.5,
+  "by_category": {
+   "judgment": "0/10",
+   "lay": "0/10",
+   "punishment": "19/20"
+  },
+  "citation_support_pct": 100.0,
+  "human_review_pct": 0.0,
+  "declined_pct": 50.0,
+  "avg_latency_s": 3.0,
+  "median_latency_s": 4.4,
+  "avg_llm_calls": 0.5,
+  "evidence_recall_pct": 50.0,
+  "evidence_items_avg": 0.8,
+  "gpu_peak_mib": 7718
+ }
+}
+-> C:\Projects\Legal-Rag-ver_4\benchmark\results\ablation_ablation.json

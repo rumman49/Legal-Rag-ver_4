@@ -104,6 +104,21 @@ def score(item, res):
     return out
 
 
+def gold_retrieved(item, res):
+    """Retrieval recall: was the gold provision / judgment / Act among the evidence the agents retrieved (before any claim
+    checking)? None for refusal questions (no gold)."""
+    g, cat = item["gold"], item["category"]
+    ev = res.get("evidence") or []
+    if cat == "refusal":
+        return None
+    blob = lambda e: " ".join(str(e.get(k) or "") for k in ("title", "provision", "snippet", "doc_id"))
+    if cat == "punishment":
+        return any(norm(g["act"].replace("The ", "")) in norm(blob(e)) and re.search(rf"\b{g['section']}\b", blob(e)) for e in ev)
+    if cat == "judgment":
+        return any(g["doc_id"] == e.get("doc_id") or norm(g["title"])[:40] in norm(blob(e)) for e in ev)
+    return any(a in blob(e).lower() for e in ev for a in g["acts"])
+
+
 class GPUSampler(threading.Thread):
     def __init__(self):
         super().__init__(daemon=True)
@@ -142,7 +157,16 @@ def summarize(rows):
             "refusal_quality_pct": round(100 * cats.get("refusal", {}).get("full", 0) / max(cats.get("refusal", {}).get("n", 1), 1), 1),
             "evidence_support_pct": round(100 * cv / max(cv + cr, 1), 1) if cv + cr else None,
             "avg_latency_s": round(statistics.mean(lat), 1), "p95_latency_s": lat[int(0.95 * (len(lat) - 1))],
-            "avg_llm_calls": round(statistics.mean(r["llm_calls"] for r in rows), 2)}
+            "avg_llm_calls": round(statistics.mean(r["llm_calls"] for r in rows), 2),
+            "avg_tokens": (round(statistics.mean(r["tokens"] for r in rows if r.get("tokens") is not None), 0)
+                           if any(r.get("tokens") is not None for r in rows) else None),
+            "runs_with_agent_errors": sum(bool(r.get("agent_errors")) for r in rows),
+            "invalid_json_total": sum(r.get("invalid_json") or 0 for r in rows),
+            "execution_errors": sum(r["status"] == "error" for r in rows),
+            "retrieval_recall_pct": (lambda v: round(100 * sum(v) / len(v), 1) if v else None)(
+                [bool(r["retrieved_gold"]) for r in rows if r.get("retrieved_gold") is not None]),
+            "scribe_model_text_pct": (lambda v: round(100 * sum(v) / len(v), 1) if v else None)(
+                [bool(r["scribe_model_text"]) for r in rows if r.get("scribe_model_text") is not None])}
 
 
 
@@ -198,18 +222,31 @@ def main():
                     docs = retriever.retrieve(item["q"], top_k=4)
                     res = run_legal_rag_chain(item["q"], docs, provider="ollama", model_name=a.model)
                     res["llm_calls"] = 0 if not docs else 1
+                elif system == "agents":                      # the existing system: legacy bullet answer, no Scribe
+                    res = run_multi_agent(item["q"], kind="benchmark")
+                elif system == "agents_styled":               # + answer styles, deterministic layout (isolates the style change)
+                    res = run_multi_agent(item["q"], style="detailed", kind="benchmark")
+                elif system == "agents_fixed":                # + styles + Scribe agent writing/streaming the answer
+                    res = run_multi_agent(item["q"], style="detailed", scribe=True, kind="benchmark")
                 else:
-                    res = run_multi_agent(item["q"])
+                    raise SystemExit(f"unknown system {system}")
             except Exception as e:
                 res = {"answer": "", "status": "error", "error": f"{type(e).__name__}: {e}", "llm_calls": 0}
             dt = time.time() - t
             sc = score(item, res)
             claims_ok, claims_bad = len(res.get("claims") or []), len(res.get("rejected_claims") or [])
+            tr = res.get("trace") or []
+            tok = res.get("tokens")
+            extra_cols = {"tokens": (sum(v.get("prompt", 0) + v.get("completion", 0) for v in tok.values()) if tok else None),
+                          "agent_errors": sum(t.get("status") == "error" for t in tr),
+                          "invalid_json": sum(t.get("status") == "error" and str(t.get("error", "")).startswith("invalid output") for t in tr),
+                          "retrieved_gold": gold_retrieved(item, res) if system != "baseline" else None,
+                          "scribe_model_text": (res.get("scribe") or {}).get("used_model_text")}
             rows.append({"id": item["id"], "category": item["category"], "q": item["q"], "status": res.get("status"),
                          "verdict": sc["verdict"], "held_content": sc["held_content"], "cite_ok": sc["cite_ok"], "declined": sc["declined"], "notes": sc["notes"],
                          "latency_s": round(dt, 1), "llm_calls": res.get("llm_calls", 0), "claims_verified": claims_ok,
                          "claims_rejected": claims_bad, "answer": (res.get("answer") or "")[:700],
-                         "citations": [cit_text(c)[:120] for c in (res.get("citations") or [])][:4], "error": res.get("error")})
+                         "citations": [cit_text(c)[:120] for c in (res.get("citations") or [])][:4], "error": res.get("error"), **extra_cols})
             print(f"[{system} {i + 1}/{len(qs)}] {item['category']:10s} {sc['verdict']:9s} {dt:5.1f}s calls={rows[-1]['llm_calls']}", flush=True)
             saved[system] = rows
             ckpt.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
@@ -222,7 +259,9 @@ def main():
         lines.append(f"{s:9s} FULL {sm['full']}/{sm['n']} = {sm['fully_correct_pct']}%  partial {sm['partial']}  incorrect {sm['incorrect']}  "
                      f"cite {sm['citation_accuracy_pct']}%  false-decline {sm['false_decline_pct']}%  refusal {sm['refusal_quality_pct']}%  "
                      f"held {sm['held_for_review']} (content-correct {sm['held_content_full']}; NOT counted; would be {sm['full_if_held_drafts_approved_pct']}% if approved)  "
-                     f"support {sm['evidence_support_pct']}  lat {sm['avg_latency_s']}s (p95 {sm['p95_latency_s']})  calls {sm['avg_llm_calls']}")
+                     f"support {sm['evidence_support_pct']}  lat {sm['avg_latency_s']}s (p95 {sm['p95_latency_s']})  calls {sm['avg_llm_calls']}  "
+                     f"tokens {sm['avg_tokens']}  recall {sm['retrieval_recall_pct']}  agent-error runs {sm['runs_with_agent_errors']}  "
+                     f"invalid-json {sm['invalid_json_total']}  scribe-text {sm['scribe_model_text_pct']}")
         for c, v in sm["by_category"].items():
             lines.append(f"    {c:10s} full {v['full']}/{v['n']} partial {v['partial']} incorrect {v['incorrect']}")
     text = "\n".join(lines)

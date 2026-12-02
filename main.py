@@ -28,19 +28,26 @@ logger = logging.getLogger("legal_rag")
 async def lifespan(_app: FastAPI):
     """Initializes the database and pre-warms AI models once at startup."""
     init_db()
-    try:
-        from app.rag.chroma_manager import get_vectorstore
-        from app.rag.reranker import get_shared_reranker
-        logger.info("Pre-warming embeddings and ChromaDB...")
-        get_vectorstore()
-        logger.info("Pre-warming FlashRank reranker...")
-        get_shared_reranker()
-        logger.info("Loading corpus text and building BM25 keyword index...")
-        from app.rag.bm25_index import get_bm25_index
-        get_bm25_index()
-        logger.info("Models and vector index pre-warmed.")
-    except Exception:
-        logger.exception("Model pre-warming failed; the first query will load them instead")
+
+    def _prewarm():
+        try:
+            from app.rag.chroma_manager import get_vectorstore
+            from app.rag.reranker import get_shared_reranker
+            logger.info("Pre-warming embeddings and ChromaDB...")
+            get_vectorstore()
+            logger.info("Pre-warming FlashRank reranker...")
+            get_shared_reranker()
+            logger.info("Loading corpus text and building BM25 keyword index...")
+            from app.rag.bm25_index import get_bm25_index
+            get_bm25_index()
+            logger.info("Models and vector index pre-warmed.")
+        except Exception:
+            logger.exception("Model pre-warming failed; the first query will load them instead")
+
+    # Warm up in the background so the server (and the UI) answers immediately instead of after several
+    # minutes. The corpus and BM25 loaders are lock-guarded, so a query that arrives early just waits for them.
+    import threading
+    threading.Thread(target=_prewarm, name="prewarm", daemon=True).start()
     if os.environ.get("ACQ_SCHEDULER") == "1":      # scheduled ingestion is opt-in
         from app.acquisition.pipeline import start_scheduler
         start_scheduler()

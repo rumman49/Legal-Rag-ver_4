@@ -78,12 +78,12 @@ def scribe_user_prompt(question: str, verified: List[ClaimVerdict], style: str) 
     stm = "\n".join(f"{i}. {v.claim.text.rstrip('.')}. [{_tags(v)}]" for i, v in enumerate(verified, 1))
     return (f"Question: {question}\n\nVERIFIED STATEMENTS (the only facts you may use):\n{stm}\n\n"
             f"Style: {style}. {STYLE_BRIEF.get(style, STYLE_BRIEF['detailed'])}\n"
-            "Write ONLY the answer body in Markdown starting with the heading '## Short answer' (and '## Details' where the "
-            "style needs it). Copy each statement's [E#] tag next to the words that rely on it. Do not add facts, numbers, "
+            "Write ONLY the answer body in Markdown starting with the heading '## Short answer'; add '## Details' only when "
+            "the style needs it AND there is more than one statement (never repeat a sentence). Copy each statement's [E#] tag next to the words that rely on it. Do not add facts, numbers, "
             "sections, cases or advice. Do not write an 'Important' section or a disclaimer: the system adds them.")
 
 
-def scribe_ok(text: str, verified: List[ClaimVerdict], notes: List[str]) -> Tuple[bool, str]:
+def scribe_ok(text: str, verified: List[ClaimVerdict], notes: List[str], style: Optional[str] = None) -> Tuple[bool, str]:
     """Deterministic gate for a model-written draft. Returns (accepted, reason)."""
     t = (text or "").strip()
     if not t:
@@ -103,6 +103,20 @@ def scribe_ok(text: str, verified: List[ClaimVerdict], notes: List[str]) -> Tupl
         return False, f"numbers not in the verified statements: {sorted(n_out - n_src)[:5]}"
     if n_src - n_out:
         return False, f"verified numbers missing from the draft: {sorted(n_src - n_out)[:5]}"
+    heads = [h.strip().lower() for h in re.findall(r"(?m)^\s*##\s*(.+?)\s*$", t)]
+    want = {"short": ["short answer"], "detailed": ["short answer", "details"], "long": ["short answer", "details"],
+            "structured": ["issue", "rule and application", "conclusion"]}.get(style or "")
+    if want:
+        if not heads or heads[0] != want[0] or any(h not in want for h in heads) or len(set(heads)) != len(heads):
+            return False, f"headings {heads} do not match the {style} layout"
+        if not t.lstrip().startswith("##"):
+            return False, "text before the first heading"
+        for blk in re.split(r"(?m)^\s*##.*$", t)[1:]:
+            if not blk.strip():
+                return False, "a heading with no content"
+    sents = [" ".join(x.lower().split()) for x in re.split(r"(?<=[.!?])\s+|\n+", TAG.sub("", t)) if len(x.split()) > 6]
+    if len(sents) != len(set(sents)):
+        return False, "repeats the same sentence"
     if re.search(r"(?im)^\s*#+\s*(important|disclaimer)", t):
         return False, "wrote its own Important section"
     if len(t) > 3 * len(src) + 400:

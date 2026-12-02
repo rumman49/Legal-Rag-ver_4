@@ -78,3 +78,21 @@ INFO:     Waiting for application startup.
 2026-12-02 14:41:14,335 INFO legal_rag: Pre-warming FlashRank reranker...
 2026-12-02 14:41:14,852 INFO legal_rag: Loading corpus text and building BM25 keyword index...
 2026-12-02 14:42:05,834 INFO watchfiles.main: 4 changes detected
+2026-12-02 14:42:26,555 INFO app.rag.corpus_store: [CORPUS] Loaded 1203724 chunks from 215006d42b58/chunks.jsonl and 2640 uploaded chunks; 656406 provisions.
+2026-12-02 14:46:04,947 INFO app.rag.bm25_index: [BM25] Indexed 1206364 chunks, 783498 terms.
+2026-12-02 14:46:04,947 INFO legal_rag: Models and vector index pre-warmed.
+INFO:     Application startup complete.
+2026-12-02 14:46:25,285 INFO app.rag.law_mapping_service: LawMappingService initialized: 590 IPC->BNS, 526 CrPC->BNSS, 187 IEA->BSA mappings.
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:01<00:00,  1.10s/it]Batches: 100%|██████████| 1/1 [00:01<00:00,  1.10s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 43.34it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 28.67it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 50.36it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.65it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.65it/s]
+2026-12-02 14:46:47,839 INFO sentence_transformers.base.model: No modules.json found for C:\Projects\Legal-Rag-ver_4\data\models\bge-reranker-v2-m3, initializing a new CrossEncoder model.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/393 [00:00<00:02, 165.85it/s]Loading weights:   9%|▊         | 34/393 [00:00<00:02, 155.52it/s]Loading weights:  13%|█▎        | 53/393 [00:00<00:02, 162.37it/s]Loading weights:  19%|█▉        | 74/393 [00:00<00:01, 171.60it/s]Loading weights:  24%|██▍       | 94/393 [00:00<00:01, 173.07it/s]Loading weights:  28%|██▊       | 112/393 [00:00<00:01, 167.77it/s]Loading weights:  35%|███▌      | 138/393 [00:00<00:01, 189.55it/s]Loading weights:  40%|███▉      | 157/393 [00:00<00:01, 156.89it/s]Loading weights:  44%|████▍     | 174/393 [00:01<00:01, 120.91it/s]Loading weights:  50%|████▉     | 195/393 [00:01<00:01, 134.47it/s]Loading weights:  53%|█████▎    | 210/393 [00:01<00:01, 124.67it/s]Loading weights:  57%|█████▋    | 224/393 [00:01<00:01, 126.53it/s]Loading weights:  61%|██████    | 238/393 [00:01<00:01, 123.72it/s]Loading weights:  64%|██████▍   | 251/393 [00:01<00:01, 120.53it/s]Loading weights:  67%|██████▋   | 264/393 [00:01<00:01, 122.10it/s]Loading weights:  70%|███████   | 277/393 [00:02<00:00, 117.40it/s]Loading weights: 100%|██████████| 393/393 [00:02<00:00, 193.57it/s]
+2026-12-02 14:49:03,881 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
+2026-12-02 14:50:51,467 INFO watchfiles.main: 7 changes detected
+WARNING:  WatchFiles detected changes in 'backend\app\rag\bm25_index.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+2026-12-02 14:50:58,845 INFO httpx: HTTP Request: POST http://localhost:11434/api/chat "HTTP/1.1 200 OK"
