@@ -1,0 +1,12 @@
+prov_exact  n= 60 hit@4= 98.3% MRR=0.79
+prov_nl     n= 60 hit@4= 98.3% MRR=0.95
+case_name   n= 50 hit@4=100.0% MRR=0.96
+case_para   n= 30 hit@4= 93.3% MRR=0.89
+none        n= 10 hit@4= 80.0% MRR=0.80
+OVERALL hit@4 = 97.1%   avg 13.4s/query
+FAIL ('prov_exact', 'What does section 27 of the the Code of Criminal Procedure Act say?', ['The Code of Criminal Procedure (|27', 'The Code of Criminal Procedure (|27', 'The Code of Criminal Procedure 1|27'], [None, None])
+FAIL ('prov_nl', 'Execution of sentence of imprisonment under the THE CODE OF CRIMINAL PROCEDURE, 1973', ['THE CODE OF CRIMINAL PROCEDURE, |424', 'THE CODE OF CRIMINAL PROCEDURE, |None', 'THE CODE OF CRIMINAL PROCEDURE, |None'], [0.8798, 0.7792])
+FAIL ('case_para', 'Which Supreme Court judgment held: Yes – Section 125 of the CrPC applies to all married women includ', ['The Code of Criminal Procedure (|125', 'The Code of Criminal Procedure 1|125', 'THE CODE OF CRIMINAL PROCEDURE, |125'], [None, None])
+FAIL ('case_para', 'Which Supreme Court judgment held: This power to legislate with retrospective effect, which vests in', ['MADRAS BAR ASSOCIATION v. UNION |conclusion', 'MANISH KUMAR v. UNION OF INDIA A|conclusion', 'B K PAVITRA AND ORS. v. THE UNIO|analysis'], [0.7881, 0.7843])
+FAIL ('none', 'Best restaurants in Mumbai', ['Sanction under Section 31(1) to |None', 'Sanction under Section 31(1) to |None'], [0.6015, 0.5665])
+FAIL ('none', 'weather in Delhi tomorrow', ['Delhi Shops and Establishments A|49', 'Delhi Shops and Establishments A|2', 'Delhi Shops and Establishments A|12'], [0.5501, None])

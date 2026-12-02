@@ -95,7 +95,8 @@ def _terms(text: str) -> set:
     return {w for w in re.findall(r"[a-z]{4,}", (text or "").lower()) if w not in _STOP}
 
 
-def legal_rerank(query: str, docs: List[Document], top_k: int = 4) -> List[Document]:
+def legal_rerank(query: str, docs: List[Document], top_k: int = 4, statute_bonus: float = 0.0,
+                 central_bonus: float = 0.0) -> List[Document]:
     """Re-scores the first-stage candidates with the multilingual BGE cross-encoder, then adds legal priors:
     overlap between the query and the provision's heading / act title, and a prior by judgment part.
     Sets metadata["legal_score"] in 0..1 (probability-like). Returns docs sorted by it."""
@@ -115,4 +116,8 @@ def legal_rerank(query: str, docs: List[Document], top_k: int = 4) -> List[Docum
         prior = ROLE_PRIOR.get(d.metadata.get("judgment_role") or "", 0.0)
         d.metadata["ce_score"] = round(p, 4)
         d.metadata["legal_score"] = round(min(1.0, max(0.0, p + 0.15 * overlap + prior)), 4)
-    return sorted(docs, key=lambda d: d.metadata["legal_score"], reverse=True)[:top_k]
+        # Ranking (not gating) prefers statutes for plain-language questions.
+        is_case = d.metadata.get("document_type") == "judgment"
+        d.metadata["rank_score"] = (d.metadata["legal_score"] + (0.0 if is_case else statute_bonus)
+                                    + (central_bonus if d.metadata.get("jurisdiction") == "Central" else 0.0))
+    return sorted(docs, key=lambda d: d.metadata["rank_score"], reverse=True)[:top_k]

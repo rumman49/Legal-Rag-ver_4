@@ -62,6 +62,18 @@ LEGAL_SYNONYMS: Dict[str, str] = {
     r"\bprivacy\b": "right to privacy personal liberty",
     r"\bdirectors?\b.*\b(?:cheque|check)\b|\b(?:cheque|check)\b.*\bdirectors?\b": "offences by companies person in charge of and responsible to the company for the conduct of its business",
     r"\barrest(?:ed)?\s+without\s+warrant\b": "arrest without warrant cognizable offence",
+    r"\bsale\s+deed\b|\bregister(?:ing)?\s+(?:a\s+|my\s+)?(?:property|deed|sale)": "Registration Act compulsory registration of documents instruments of sale",
+    r"\bhack(?:ed|ing)?\b|\bOTP\b|\bonline\s+(?:fraud|scam)\b|\bbank\s+account\b.*\b(?:online|fraud)\b": "Information Technology Act computer related offences dishonestly fraudulently identity theft cheating by personation",
+    r"\btime\s+limit\b|\blimitation\s+period\b|\bhow\s+long\s+do\s+i\s+have\s+to\s+file\b": "Limitation Act period of limitation prescribed for suit appeal application",
+    r"\bpollut(?:ing|ion|es|ed)\b": "Environment Protection Act Water Prevention and Control of Pollution Act discharge of pollutants",
+    r"\bbuilder\b|\bpossession\s+of\s+(?:my\s+)?(?:flat|apartment|house)\b": "Real Estate Regulation and Development Act promoter failure to give possession interest compensation allottee",
+    r"\bnot\s+looking\s+after\s+me\b|\bold\s+age\b.*\bchildren\b|\bsenior\s+citizen\b": "Maintenance and Welfare of Parents and Senior Citizens Act maintenance by children and relatives",
+    r"\bdefault(?:ed|ing)?\s+(?:on\s+)?(?:my\s+|a\s+)?loan\b|\bloan\s+default\b|\bbank\b.*\brecover\b.*\bloan\b": "Securitisation and Reconstruction of Financial Assets Enforcement of Security Interest Recovery of Debts due to Banks",
+    r"\b(?:husband|in-?laws?)\b.*\b(?:beat|hit|abus|harass|torture)|\bbeats?\s+me\b": "Protection of Women from Domestic Violence Act cruelty by husband or relatives of husband",
+    r"\bpolice\b.*\b(?:refus|not\s+(?:register|accept|file))|\brefus\w*\s+to\s+(?:register|file)\b": "Code of Criminal Procedure Nagarik Suraksha Sanhita first information report cognizable offence officer in charge of police station",
+    r"\bkeep\s+me\s+in\s+custody\b|\bproduced?\s+before\s+(?:a\s+)?magistrate\b": "person arrested not detained more than twenty-four hours without order of magistrate Code of Criminal Procedure",
+    r"\b(?:neighbou?r|someone)\b.*\b(?:occup|encroach|grab)\w*\b.*\b(?:land|plot|property)\b": "trespass recovery of possession of immovable property Specific Relief Act",
+    r"\bbail\b.*\b(?:theft|steal|stole)\b": "Code of Criminal Procedure bail in bailable and non-bailable offences when bail may be taken",
 }
 _SYN = [(re.compile(k, re.I), v) for k, v in LEGAL_SYNONYMS.items()]
 

@@ -1,0 +1,358 @@
+{
+ "lay": [
+  {
+   "q": "my cheque bounced what can I do",
+   "acts": [
+    "negotiable instruments"
+   ]
+  },
+  {
+   "q": "the bank returned my cheque unpaid for insufficient funds",
+   "acts": [
+    "negotiable instruments"
+   ]
+  },
+  {
+   "q": "director of the company is liable when its cheque bounces",
+   "acts": [
+    "negotiable instruments"
+   ]
+  },
+  {
+   "q": "how much time do I have to send notice after cheque dishonour",
+   "acts": [
+    "negotiable instruments"
+   ]
+  },
+  {
+   "q": "my landlord wants to evict me without notice",
+   "acts": [
+    "rent",
+    "tenancy"
+   ]
+  },
+  {
+   "q": "my tenant is not paying rent",
+   "acts": [
+    "rent",
+    "tenancy",
+    "transfer of property"
+   ]
+  },
+  {
+   "q": "my employer has not paid my salary for three months",
+   "acts": [
+    "payment of wages",
+    "wages"
+   ]
+  },
+  {
+   "q": "I was fired from my job without notice",
+   "acts": [
+    "industrial disputes",
+    "employment",
+    "standing orders"
+   ]
+  },
+  {
+   "q": "what is the minimum wage I must be paid",
+   "acts": [
+    "minimum wages"
+   ]
+  },
+  {
+   "q": "how many weeks of maternity leave am I entitled to",
+   "acts": [
+    "maternity benefit"
+   ]
+  },
+  {
+   "q": "someone hit my car and ran away",
+   "acts": [
+    "motor vehicle",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "what is the penalty for driving without a licence",
+   "acts": [
+    "motor vehicle"
+   ]
+  },
+  {
+   "q": "my husband beats me at home",
+   "acts": [
+    "domestic violence",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "my in-laws harass me for dowry",
+   "acts": [
+    "dowry",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "how do I get a divorce by mutual consent",
+   "acts": [
+    "hindu marriage",
+    "special marriage",
+    "divorce"
+   ]
+  },
+  {
+   "q": "can my wife claim maintenance from me",
+   "acts": [
+    "criminal procedure",
+    "nagarik",
+    "maintenance",
+    "nyaya"
+   ]
+  },
+  {
+   "q": "who gets custody of the child after divorce",
+   "acts": [
+    "guardians and wards",
+    "hindu minority",
+    "guardianship",
+    "divorce act",
+    "hindu marriage"
+   ]
+  },
+  {
+   "q": "my father died without a will who gets the property",
+   "acts": [
+    "hindu succession",
+    "indian succession"
+   ]
+  },
+  {
+   "q": "how do I register a sale deed",
+   "acts": [
+    "registration act"
+   ]
+  },
+  {
+   "q": "I bought a defective phone and the shop refuses a refund",
+   "acts": [
+    "consumer protection"
+   ]
+  },
+  {
+   "q": "how to file a consumer complaint",
+   "acts": [
+    "consumer protection"
+   ]
+  },
+  {
+   "q": "someone hacked my bank account online",
+   "acts": [
+    "information technology",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "I lost money in an online OTP fraud",
+   "acts": [
+    "information technology",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "police refused to register my FIR",
+   "acts": [
+    "criminal procedure",
+    "nagarik"
+   ]
+  },
+  {
+   "q": "can I get bail if arrested for theft",
+   "acts": [
+    "criminal procedure",
+    "nagarik"
+   ]
+  },
+  {
+   "q": "how long can police keep me in custody before producing me before a magistrate",
+   "acts": [
+    "criminal procedure",
+    "nagarik",
+    "constitution"
+   ]
+  },
+  {
+   "q": "what is the punishment for cheating",
+   "acts": [
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "what is the punishment for murder",
+   "acts": [
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "my neighbour is occupying part of my land",
+   "acts": [
+    "specific relief",
+    "limitation",
+    "transfer of property",
+    "civil procedure",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "what is the time limit for filing a civil suit",
+   "acts": [
+    "limitation act"
+   ]
+  },
+  {
+   "q": "how do I apply for information under RTI",
+   "acts": [
+    "right to information"
+   ]
+  },
+  {
+   "q": "what are the duties of a company director",
+   "acts": [
+    "companies act"
+   ]
+  },
+  {
+   "q": "how do I register a private limited company",
+   "acts": [
+    "companies act"
+   ]
+  },
+  {
+   "q": "bank wants to recover my defaulted loan by selling my property",
+   "acts": [
+    "securitisation",
+    "recovery of debts"
+   ]
+  },
+  {
+   "q": "what happens when a company becomes insolvent",
+   "acts": [
+    "insolvency and bankruptcy"
+   ]
+  },
+  {
+   "q": "my contract has an arbitration clause and the other party refuses",
+   "acts": [
+    "arbitration"
+   ]
+  },
+  {
+   "q": "someone forged my signature on a document",
+   "acts": [
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "someone keeps sending me obscene messages online",
+   "acts": [
+    "information technology",
+    "nyaya",
+    "penal"
+   ]
+  },
+  {
+   "q": "what is the law on child sexual abuse",
+   "acts": [
+    "protection of children from sexual"
+   ]
+  },
+  {
+   "q": "I was caught with a small quantity of drugs",
+   "acts": [
+    "narcotic drugs"
+   ]
+  },
+  {
+   "q": "someone is using my trademark without permission",
+   "acts": [
+    "trade marks"
+   ]
+  },
+  {
+   "q": "do I need to register for GST for my small shop",
+   "acts": [
+    "goods and services tax"
+   ]
+  },
+  {
+   "q": "my husband gave me triple talaq",
+   "acts": [
+    "muslim women"
+   ]
+  },
+  {
+   "q": "can I adopt a child",
+   "acts": [
+    "adoption",
+    "juvenile justice"
+   ]
+  },
+  {
+   "q": "my children are not looking after me in old age",
+   "acts": [
+    "senior citizens",
+    "parents"
+   ]
+  },
+  {
+   "q": "builder has not given possession of my flat on time",
+   "acts": [
+    "real estate"
+   ]
+  },
+  {
+   "q": "a factory is polluting the river near my village",
+   "acts": [
+    "environment",
+    "water"
+   ]
+  },
+  {
+   "q": "someone defamed me on social media",
+   "acts": [
+    "nyaya",
+    "penal",
+    "information technology"
+   ]
+  },
+  {
+   "q": "the other party broke our contract how do I claim compensation",
+   "acts": [
+    "indian contract"
+   ]
+  },
+  {
+   "q": "someone threatened to kill me",
+   "acts": [
+    "nyaya",
+    "penal"
+   ]
+  }
+ ],
+ "none": [
+  "what is the best pizza topping",
+  "how do I lose weight fast",
+  "who is the prime minister of Japan",
+  "recommend a good movie for tonight",
+  "how to fix a leaking tap"
+ ]
+}

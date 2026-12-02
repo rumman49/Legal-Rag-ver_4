@@ -18,6 +18,9 @@ print(f"loaded in {time.time()-t0:.0f}s", flush=True)
 norm = lambda s: "".join(c for c in (s or "").lower() if c.isalnum())
 def hit(kind, it, d):
     m = d.metadata
+    if kind == "lay":
+        name = (m.get("act_name") or "").lower()
+        return m.get("document_type") != "judgment" and any(a in name for a in it["acts"])
     if kind.startswith("prov"):
         return norm(m.get("act_name")) == norm(it["act"]) and str(m.get("section_no")) == it["sec"]
     return m.get("doc_id") == it["doc_id"] or norm(m.get("act_name")) == norm(it["title"]) or norm(m.get("document_name")) == norm(it["title"])
@@ -52,7 +55,10 @@ def run(job):
     return "\n".join(lines)
 while True:
     for jf in sorted(JOBS.glob("*.json")):
-        job = json.loads(jf.read_text(encoding="utf-8")); jf.unlink()
+        try:
+            job = json.loads(jf.read_text(encoding="utf-8")); jf.unlink()
+        except FileNotFoundError:
+            continue
         try:
             res = run(job)
         except Exception:
