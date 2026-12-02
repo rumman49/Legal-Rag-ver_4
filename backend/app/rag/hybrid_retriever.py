@@ -13,6 +13,7 @@ Chunk text and metadata come from the corpus store (rag/corpus_store.py); Chroma
 search. ChromaDB writes stay in vectorstore.add_texts().
 """
 import logging
+import os
 import re
 from typing import Dict, List, Optional
 
@@ -24,7 +25,7 @@ from app.rag.corpus_store import get_corpus_store, reset_corpus_store
 from app.rag.legal_refs import extract_references, strong_acts
 from app.rag.query_filters import QueryFilters, describe, make_predicate, parse_filters
 from app.rag.strategies import cross_references, expand_legal_terms
-from app.rag.reranker import get_shared_reranker
+from app.rag.reranker import get_shared_reranker, legal_rerank
 
 logger = logging.getLogger(__name__)
 
@@ -63,6 +64,8 @@ def _case_name_matches(query: str, docs: List[Document]) -> bool:
     return all(any(t in titles for t in toks) for toks in sides)
 
 
+LEGAL_POOL = 10          # first-stage survivors scored by the cross-encoder
+LEGAL_MIN_SCORE = float(os.environ.get('LEGAL_MIN_SCORE', '0.65'))  # calibrated on the full benchmark
 JUDGMENT_MIN_SCORE = 0.3  # minimum rerank score for a judgment to be shown
 WEAK_FILTERED_SCORE = 0.5  # below this top rerank score, filtered results are retried without type filters
 
@@ -220,6 +223,13 @@ class LegalHybridRetriever:
     def _retrieve_inner(self, query: str, top_k: int, filters: QueryFilters) -> List[Document]:
         predicate = make_predicate(filters)
         refs = extract_references(query)
+        if refs and any(not r.get("act_needle") for r in refs):
+            # The alias table only knows the headline acts; any act title in the corpus can be named.
+            needle = get_corpus_store().act_named_in(query)
+            if needle:
+                for r in refs:
+                    if not r.get("act_needle"):
+                        r["act_needle"] = needle
         pinned, pool = self._exact_candidates(query, refs)
 
         named_refs = [r for r in refs if r.get("act_needle")]
@@ -388,7 +398,9 @@ class LegalHybridRetriever:
             ranked = pool_docs[:top_k]
         else:
             # The cross-encoder scores statutory wording; lay questions get their legal phrasing appended.
-            ranked = self.reranker.rerank(expand_legal_terms(query), pool_docs, top_k=top_k)
+            ranked = self.reranker.rerank(expand_legal_terms(query), pool_docs, top_k=max(top_k, LEGAL_POOL))
+            # Second stage: multilingual cross-encoder + legal priors (heading overlap, judgment part).
+            ranked = legal_rerank(expand_legal_terms(query), ranked, top_k=top_k)
             # Drop weak matches so off-topic questions reach the "no provisions found" decline path.
             strong = [d for d in ranked if (d.metadata.get("rerank_score") or 0.0) >= settings.RETRIEVAL_MIN_SCORE]
             if not strong:
@@ -405,6 +417,8 @@ class LegalHybridRetriever:
             # unrelated question that happens to share vocabulary; they must clear a higher bar.
             strong = [d for d in strong if d.metadata.get("document_type") != "judgment"
                       or (d.metadata.get("rerank_score") or 0.0) >= JUDGMENT_MIN_SCORE]
+            # Off-topic gate: the cross-encoder gives near-zero probability to questions the text does not answer.
+            strong = [d for d in strong if d.metadata.get("legal_score", 1.0) >= LEGAL_MIN_SCORE]
             ranked = strong
         # Ranking ran on the best-matching chunk; the LLM gets the whole provision it belongs to.
         # merged() copies the chunk's metadata, so rerank scores carry over.

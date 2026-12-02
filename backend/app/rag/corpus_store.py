@@ -78,6 +78,11 @@ def _group_key(meta: Dict) -> Tuple:
     return (act, "path", meta.get("parent_id") or meta.get("chunk_id") or "")
 
 
+def d_is_judgment(low_name: str) -> bool:
+    """Case titles ("a v. b") are not act titles."""
+    return " v. " in low_name or " vs. " in low_name or " v " in low_name
+
+
 class CorpusStore:
     def __init__(self):
         self.docs: List[Document] = []
@@ -234,6 +239,43 @@ class CorpusStore:
             names = self._act_names = {(d.metadata.get("act_name") or "").lower() for d in self.docs}
         needle = (needle or "").lower()
         return any(needle in n for n in names)
+
+    def act_named_in(self, query: str) -> Optional[str]:
+        """The indexed act whose full title (with or without its year) appears in the query, as a lowercase
+        needle for find_provisions; None if no title, or only an ambiguous one, is named. Covers every act in
+        the corpus, not just the aliases in legal_refs ("section 175 of the Insolvency and Bankruptcy Code")."""
+        import re as _re
+        idx = getattr(self, "_act_title_index", None)
+        if idx is None:
+            def norm(t):
+                t = _re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+                return _re.sub(r"^the ", "", t)
+            full, bare = {}, {}
+            for name in {(d.metadata.get("act_name") or "") for d in self.docs}:
+                low = name.lower().strip()
+                if not low or d_is_judgment(low):
+                    continue
+                n = norm(low)
+                if len(n.split()) < 3:
+                    continue
+                needle = _re.sub(r"^the\s+", "", low)
+                full.setdefault(n, needle)
+                b = _re.sub(r"\s*\d{4}$", "", n).strip()
+                if b != n and len(b.split()) >= 3:
+                    bare.setdefault(b, set()).add(needle)
+            idx = self._act_title_index = (
+                full, {b: next(iter(v)) for b, v in bare.items() if len(v) == 1})
+        full, bare = idx
+        q = " " + _re.sub(r"[^a-z0-9]+", " ", query.lower()) + " "
+        q = q.replace(" the the ", " the ")
+        best = ""
+        for table in (full, bare):
+            for n, needle in table.items():
+                if len(n) > len(best) and f" {n} " in q:
+                    best, hit = n, needle
+            if best:
+                return hit
+        return None
 
     def find_cards(self, title_needle: str, limit: int = 5, predicate=None) -> List[Document]:
         """Document overview ('card') chunks whose title contains the needle."""
