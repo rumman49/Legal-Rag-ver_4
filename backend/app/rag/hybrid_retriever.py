@@ -23,7 +23,7 @@ from app.rag.bm25_index import get_bm25_index, reset_bm25_index
 from app.rag.corpus_store import get_corpus_store, reset_corpus_store
 from app.rag.legal_refs import extract_references, strong_acts
 from app.rag.query_filters import QueryFilters, describe, make_predicate, parse_filters
-from app.rag.strategies import expand_legal_terms
+from app.rag.strategies import cross_references, expand_legal_terms
 from app.rag.reranker import get_shared_reranker
 
 logger = logging.getLogger(__name__)
@@ -169,7 +169,40 @@ class LegalHybridRetriever:
             return []
         if docs and _CASE_V.search(query):
             docs = self._add_case_summary(docs, top_k)
+        if docs:
+            docs = self._add_cross_references(docs, top_k)
         return docs
+
+    def _add_cross_references(self, docs: List[Document], top_k: int, limit: int = 2) -> List[Document]:
+        """Appends (after the top_k results) the provisions of the same act that the leading statutory result
+        cites ("subject to section 33B", "under sub-section (2) of section 7"). The answer then has the
+        referenced text instead of a bare number. Judgments and unnumbered references are skipped."""
+        lead = docs[0]
+        meta = lead.metadata
+        if meta.get("document_type") == "judgment" or not meta.get("act_name"):
+            return docs
+        have = {provision_key(d.metadata) for d in docs}
+        store, added = get_corpus_store(), []
+        for ref in cross_references(lead, limit=limit + 2):
+            kind = {"section": "section_no", "article": "article_no", "rule": "rule_no",
+                    "regulation": "regulation_no"}.get(ref["kind"])
+            if not kind:
+                continue
+            try:
+                found = store.find_provisions(act_needle=str(meta["act_name"]).lower(), limit=1,
+                                              **{kind: ref["number"]})
+            except Exception:
+                continue
+            for d in found:
+                if provision_key(d.metadata) in have or str(d.metadata.get("act_name")) != str(meta["act_name"]):
+                    continue
+                d.metadata["rerank_score"] = lead.metadata.get("rerank_score")
+                d.metadata["retrieval_via"] = "cross_reference"
+                have.add(provision_key(d.metadata))
+                added.append(d)
+            if len(added) >= limit:
+                break
+        return docs + added
 
     def _add_case_summary(self, docs: List[Document], top_k: int) -> List[Document]:
         """For a question about a named case, make sure the judgment's conclusion and headnote are in the
