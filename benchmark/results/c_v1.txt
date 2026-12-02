@@ -1,0 +1,22 @@
+prov_exact  n= 60 hit@4=100.0% MRR=0.87
+prov_nl     n= 60 hit@4= 86.7% MRR=0.85
+case_name   n= 50 hit@4=100.0% MRR=0.97
+case_para   n= 37 hit@4= 78.4% MRR=0.74
+none        n= 10 hit@4=100.0% MRR=1.00
+OVERALL hit@4 = 92.6%   avg 1.3s/query
+FAIL ('prov_nl', 'Articles under the The Companies Act, 2013', ['The Companies Act, 2013|None', 'The Companies Act, 2013|None', 'The Companies Act, 2013|None'], [0.8045, 0.8008])
+FAIL ('prov_nl', 'Repealed under the The Indian Contract Act, 1872', ['The Indian Contract Act, 1872|264', 'The Indian Contract Act, 1872|255', 'The Indian Contract Act, 1872|262'], [0.8802, 0.8801])
+FAIL ('prov_nl', 'Licence to issue [electronic signature] Certificates under the Information Technology Act, 2000 (Cen', ['The Information Technology Act, |21', 'The Information Technology Act, |35', 'The Information Technology Act, |10'], [0.8622, 0.8226])
+FAIL ('prov_nl', '[Omitted.] under the The Information Technology Act, 2000', ['The Information Technology Act, |51', 'The Information Technology Act, |52A', 'The Information Technology Act, |92'], [0.8783, 0.8777])
+FAIL ('prov_nl', 'Compliance with section 207 under the THE CODE OF CRIMINAL PROCEDURE, 1973', ['The Code of Criminal Procedure 1|207', 'THE CODE OF CRIMINAL PROCEDURE, |207', 'the Code of Criminal Procedure A|207'], [None, None])
+FAIL ('prov_nl', 'Power of Central Government to make rules under the Information Technology Act, 2000 (Central Act 21', ['The Information Technology Act, |87', 'The Information Technology Act, |10', 'The Information Technology Act, |90'], [0.88, 0.8787])
+FAIL ('prov_nl', 'Duties of subscriber of Electronic Signature Certificate under the Information Technology Act, 2000 ', ['The Information Technology Act, |40A', 'The Information Technology Act, |35', 'The Information Technology Act, |41'], [0.8615, 0.7997])
+FAIL ('prov_nl', 'Repealed under the The Indian Contract Act, 1872', ['The Indian Contract Act, 1872|264', 'The Indian Contract Act, 1872|255', 'The Indian Contract Act, 1872|262'], [0.8802, 0.8801])
+FAIL ('case_para', 'Which Supreme Court judgment held: emission standard BS-IV shall be sold or registered in entire cou', [], [])
+FAIL ('case_para', 'Which Supreme Court judgment held: Digital Supreme Court Reports out from the room in flames has nar', ['The Code of Criminal Procedure 1|164', 'THE CODE OF CRIMINAL PROCEDURE, |164', 'the Code of Criminal Procedure A|164'], [None, None])
+FAIL ('case_para', 'Which Supreme Court judgment held: 1.Article 32 of the Constitution provides for a Fundamental Right', ['The Constitution of India in Eng|None', 'THE CONSTITUTION OF INDIA|None'], [None, None])
+FAIL ('case_para', 'Which Supreme Court judgment held: are reduced to eight years and both the sentences are to run conc', ['The Indian Penal Code, 45 of 186|376', 'The Indian Penal Code, 45 of 186|120'], [None, None])
+FAIL ('case_para', 'Which Supreme Court judgment held: The trial court as well as the High Court has not committed any e', ['HEMANTHA KUMAR v. R. MAHADEVAIAH|conclusion', 'RAM PRATAP v. ANAND KANWAR & ORS|facts', 'HAJABHAI RAJASHIBHAI ODEDARA v. |facts'], [0.7394, 0.7174])
+FAIL ('case_para', 'Which Supreme Court judgment held: 120B IPC is restored – So far as A-2, A-3 and A-12 are concerned,', ['The Indian Penal Code, 45 of 186|120B'], [None])
+FAIL ('case_para', 'Which Supreme Court judgment held: Code of Civil Procedure, 1908 – Properties not in the possession ', [], [])
+FAIL ('case_para', 'Which Supreme Court judgment held: Section 9 of the Insolvency and Bankruptcy Code, 2016 provides fo', ['The Insolvency and Bankruptcy Co|9', 'The Insolvency and Bankruptcy Co|8'], [None, None])

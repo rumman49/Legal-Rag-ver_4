@@ -63,6 +63,16 @@ def ensure_local_embedding_model(model_name: str = settings.EMBEDDING_MODEL_NAME
     return str(local_path)
 
 
+
+def _device() -> str:
+    """CUDA when the installed torch can use the GPU (queries embed and rerank several times faster), else CPU."""
+    try:
+        import torch
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    except Exception:
+        return "cpu"
+
+
 class PrefixedEmbeddings(Embeddings):
     """Sentence-transformers embeddings with the query/passage prefixes that e5 models are trained on.
 
@@ -71,7 +81,7 @@ class PrefixedEmbeddings(Embeddings):
     """
 
     def __init__(self, model_path: str, query_prefix: str, passage_prefix: str):
-        self.model = SentenceTransformer(model_path, device="cpu")
+        self.model = SentenceTransformer(model_path, device=_device())
         self.query_prefix = query_prefix
         self.passage_prefix = passage_prefix
 

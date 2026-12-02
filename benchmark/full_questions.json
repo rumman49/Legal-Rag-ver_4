@@ -1,421 +1,321 @@
 {
  "prov_exact": [
   {
-   "q": "What does section 481 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "481"
-  },
-  {
-   "q": "What does section 121 of the The Negotiable Instruments Act, 1881 say?",
-   "act": "The Negotiable Instruments Act, 1881",
-   "sec": "121"
-  },
-  {
-   "q": "What does section 343 of the The Companies Act, 2013 say?",
-   "act": "The Companies Act, 2013",
-   "sec": "343"
-  },
-  {
-   "q": "What does section 454 of the the Code of Criminal Procedure Act say?",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "454"
-  },
-  {
-   "q": "What does section 41 of the The Bharatiya Nyaya Sanhita, 2023 say?",
-   "act": "The Bharatiya Nyaya Sanhita, 2023",
-   "sec": "41"
-  },
-  {
-   "q": "What does section 378V of the The Companies Act, 2013 say?",
-   "act": "The Companies Act, 2013",
-   "sec": "378V"
-  },
-  {
-   "q": "What does section 269 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "269"
-  },
-  {
-   "q": "What does section 90 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "90"
-  },
-  {
-   "q": "What does section 292 of the the Code of Criminal Procedure Act say?",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "292"
-  },
-  {
-   "q": "What does section 87 of the The Code of Civil Procedure, 1908 say?",
-   "act": "The Code of Civil Procedure, 1908",
-   "sec": "87"
-  },
-  {
-   "q": "What does section 175 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "175"
-  },
-  {
-   "q": "What does section 27A of the The Narcotic Drugs and Psychotropic Substances Act, 1985 say?",
-   "act": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
-   "sec": "27A"
-  },
-  {
-   "q": "What does section 117 of the The Bharatiya Nyaya Sanhita, 2023 say?",
-   "act": "The Bharatiya Nyaya Sanhita, 2023",
-   "sec": "117"
-  },
-  {
-   "q": "What does section 482 of the the Code of Criminal Procedure Act say?",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "482"
-  },
-  {
-   "q": "What does section 237 of the the Code of Criminal Procedure Act say?",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "237"
-  },
-  {
-   "q": "What does section 114 of the The Transfer of Property Act, 1882 say?",
-   "act": "The Transfer of Property Act, 1882",
-   "sec": "114"
-  },
-  {
-   "q": "What does section 14 of the The Indian Institutes of Information Technology Act, 2014 say?",
-   "act": "The Indian Institutes of Information Technology Act, 2014",
-   "sec": "14"
-  },
-  {
-   "q": "What does section 68S of the The Narcotic Drugs and Psychotropic Substances Act, 1985 say?",
-   "act": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
-   "sec": "68S"
-  },
-  {
-   "q": "What does section 378 of the the Code of Criminal Procedure Act say?",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "378"
-  },
-  {
-   "q": "What does section 31 of the The Hindu Succession Act, 1956 say?",
-   "act": "The Hindu Succession Act, 1956",
-   "sec": "31"
-  },
-  {
-   "q": "What does section 1 of the The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988 say?",
-   "act": "The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988",
-   "sec": "1"
-  },
-  {
-   "q": "What does section 113 of the The Transfer of Property Act, 1882 say?",
-   "act": "The Transfer of Property Act, 1882",
-   "sec": "113"
-  },
-  {
-   "q": "What does section 250 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "250"
-  },
-  {
-   "q": "What does section 57 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "57"
-  },
-  {
-   "q": "What does section 353 of the The Companies Act, 2013 say?",
-   "act": "The Companies Act, 2013",
-   "sec": "353"
-  },
-  {
-   "q": "What does section 310 of the The Companies Act, 2013 say?",
-   "act": "The Companies Act, 2013",
-   "sec": "310"
-  },
-  {
-   "q": "What does section 333 of the The Companies Act, 2013 say?",
-   "act": "The Companies Act, 2013",
-   "sec": "333"
-  },
-  {
-   "q": "What does section 475 of the the Code of Criminal Procedure Act say?",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "475"
-  },
-  {
-   "q": "What does section 17 of the The Specific Relief Act, 1963 say?",
-   "act": "The Specific Relief Act, 1963",
-   "sec": "17"
-  },
-  {
-   "q": "What does section 121 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "121"
-  },
-  {
-   "q": "What does section 72 of the Information Technology Act, 2000 (Central Act 21 of 2000) say?",
-   "act": "Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "sec": "72"
-  },
-  {
-   "q": "What does section 62 of the The Code of Civil Procedure, 1908 say?",
-   "act": "The Code of Civil Procedure, 1908",
+   "q": "What does section 62 of the The Indian Contract Act, 1872 say?",
+   "act": "The Indian Contract Act, 1872",
    "sec": "62"
   },
   {
-   "q": "What does section 41 of the The Companies Act, 2013 say?",
+   "q": "What does section 332 of the The Companies Act, 2013 say?",
    "act": "The Companies Act, 2013",
-   "sec": "41"
+   "sec": "332"
   },
   {
-   "q": "What does section 263 of the The Indian Contract Act, 1872 say?",
-   "act": "The Indian Contract Act, 1872",
-   "sec": "263"
-  },
-  {
-   "q": "What does section 182B of the The Motor Vehicles Act, 1988 say?",
+   "q": "What does section 5 of the The Motor Vehicles Act, 1988 say?",
    "act": "The Motor Vehicles Act, 1988",
-   "sec": "182B"
+   "sec": "5"
   },
   {
-   "q": "What does section 143 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "q": "What does section 86 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
    "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "143"
+   "sec": "86"
   },
   {
-   "q": "What does section 2 of the The Limitation Act, 1963 say?",
-   "act": "The Limitation Act, 1963",
-   "sec": "2"
-  },
-  {
-   "q": "What does section 136 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "136"
-  },
-  {
-   "q": "What does section 131 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
-   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
-   "sec": "131"
-  },
-  {
-   "q": "What does section 4 of the The Jaypee University of Information Technology Act, 2002 say?",
-   "act": "The Jaypee University of Information Technology Act, 2002",
-   "sec": "4"
-  },
-  {
-   "q": "What does section 35 of the The Consumer Protection Act, 2019 say?",
-   "act": "The Consumer Protection Act, 2019",
-   "sec": "35"
-  },
-  {
-   "q": "What does section 12 of the The Narcotic Drugs and Psychotropic Substances Act, 1985 say?",
-   "act": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
-   "sec": "12"
-  },
-  {
-   "q": "What does section 3 of the The Specific Relief Act, 1963 say?",
-   "act": "The Specific Relief Act, 1963",
-   "sec": "3"
-  },
-  {
-   "q": "What does section 39 of the Uttar Pradesh Maharishi University of Information Technology Act, 2001 say?",
-   "act": "Uttar Pradesh Maharishi University of Information Technology Act, 2001",
-   "sec": "39"
-  },
-  {
-   "q": "What does section 442 of the The Companies Act, 2013 say?",
+   "q": "What does section 3A of the The Companies Act, 2013 say?",
    "act": "The Companies Act, 2013",
-   "sec": "442"
+   "sec": "3A"
   },
   {
-   "q": "What does section 66 of the The Companies Act, 2013 say?",
-   "act": "The Companies Act, 2013",
-   "sec": "66"
+   "q": "What does section 225 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "225"
   },
   {
-   "q": "What does section 6 of the The Right to Information Act, 2005 say?",
-   "act": "The Right to Information Act, 2005",
-   "sec": "6"
+   "q": "What does section 27 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "27"
   },
   {
-   "q": "What does section 13 of the The Arbitration and Conciliation Act, 1996 say?",
-   "act": "The Arbitration and Conciliation Act, 1996",
-   "sec": "13"
+   "q": "What does section 108 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "108"
   },
   {
-   "q": "What does section 9 of the The Bharatiya Nyaya Sanhita, 2023 say?",
+   "q": "What does section 137 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "137"
+  },
+  {
+   "q": "What does section 306 of the The Bharatiya Nyaya Sanhita, 2023 say?",
    "act": "The Bharatiya Nyaya Sanhita, 2023",
-   "sec": "9"
+   "sec": "306"
   },
   {
-   "q": "What does section 37 of the The Information Technology Act, 2000 say?",
-   "act": "The Information Technology Act, 2000",
-   "sec": "37"
+   "q": "What does section 161 of the The Insolvency and Bankruptcy Code, 2016 say?",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "161"
   },
   {
-   "q": "What does section 35 of the The Specific Relief Act, 1963 say?",
-   "act": "The Specific Relief Act, 1963",
-   "sec": "35"
+   "q": "What does section 25 of the The Motor Vehicles Act, 1988 say?",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "25"
   },
   {
-   "q": "What does section 429 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "q": "What does section 123 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
    "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "429"
+   "sec": "123"
   },
   {
-   "q": "What does section 114 of the The Negotiable Instruments Act, 1881 say?",
-   "act": "The Negotiable Instruments Act, 1881",
-   "sec": "114"
+   "q": "What does section 436 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "436"
   },
   {
-   "q": "What does section 201 of the The Insolvency and Bankruptcy Code, 2016 say?",
+   "q": "What does section 264 of the The Companies Act, 2013 say?",
+   "act": "The Companies Act, 2013",
+   "sec": "264"
+  },
+  {
+   "q": "What does section 104 of the The Code of Civil Procedure, 1908 say?",
+   "act": "The Code of Civil Procedure, 1908",
+   "sec": "104"
+  },
+  {
+   "q": "What does section 160 of the The Insolvency and Bankruptcy Code, 2016 say?",
    "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "201"
+   "sec": "160"
   },
   {
-   "q": "What does section 183 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "183"
-  },
-  {
-   "q": "What does section 12 of the The Hindu Succession Act, 1956 say?",
-   "act": "The Hindu Succession Act, 1956",
-   "sec": "12"
-  },
-  {
-   "q": "What does section 9 of the The Negotiable Instruments Act, 1881 say?",
-   "act": "The Negotiable Instruments Act, 1881",
-   "sec": "9"
-  },
-  {
-   "q": "What does section 1 of the The Information Technology Act, 2000 say?",
-   "act": "The Information Technology Act, 2000",
+   "q": "What does section 1 of the The Code of Civil Procedure, 1908 say?",
+   "act": "The Code of Civil Procedure, 1908",
    "sec": "1"
   },
   {
-   "q": "What does section 80 of the The Insolvency and Bankruptcy Code, 2016 say?",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "80"
+   "q": "What does section 324 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "324"
   },
   {
-   "q": "What does section 61 of the The Insolvency and Bankruptcy Code, 2016 say?",
+   "q": "What does section 184 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "184"
+  },
+  {
+   "q": "What does section 12 of the The Bharatiya Nyaya Sanhita, 2023 say?",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "12"
+  },
+  {
+   "q": "What does section 77 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+   "sec": "77"
+  },
+  {
+   "q": "What does section 186 of the The Motor Vehicles Act, 1988 say?",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "186"
+  },
+  {
+   "q": "What does section 154 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "154"
+  },
+  {
+   "q": "What does section 110B of the The Motor Vehicles Act, 1988 say?",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "110B"
+  },
+  {
+   "q": "What does section 41 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+   "sec": "41"
+  },
+  {
+   "q": "What does section 7 of the The Jaypee University of Information Technology Act, 2002 say?",
+   "act": "The Jaypee University of Information Technology Act, 2002",
+   "sec": "7"
+  },
+  {
+   "q": "What does section 210 of the The Indian Contract Act, 1872 say?",
+   "act": "The Indian Contract Act, 1872",
+   "sec": "210"
+  },
+  {
+   "q": "What does section 150 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+   "sec": "150"
+  },
+  {
+   "q": "What does section 164A of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "164A"
+  },
+  {
+   "q": "What does section 15 of the Portuguese Code of Civil Procedure, 1939 say?",
+   "act": "Portuguese Code of Civil Procedure, 1939",
+   "sec": "15"
+  },
+  {
+   "q": "What does section 95 of the The Code of Civil Procedure, 1908 say?",
+   "act": "The Code of Civil Procedure, 1908",
+   "sec": "95"
+  },
+  {
+   "q": "What does section 300 of the The Bharatiya Nyaya Sanhita, 2023 say?",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "300"
+  },
+  {
+   "q": "What does section 31 of the The Bharatiya Nyaya Sanhita, 2023 say?",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "31"
+  },
+  {
+   "q": "What does section 198 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "198"
+  },
+  {
+   "q": "What does section 464 of the The Companies Act, 2013 say?",
+   "act": "The Companies Act, 2013",
+   "sec": "464"
+  },
+  {
+   "q": "What does section 140 of the The Companies Act, 2013 say?",
+   "act": "The Companies Act, 2013",
+   "sec": "140"
+  },
+  {
+   "q": "What does section 59 of the The Motor Vehicles Act, 1988 say?",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "59"
+  },
+  {
+   "q": "What does section 228 of the The Companies Act, 2013 say?",
+   "act": "The Companies Act, 2013",
+   "sec": "228"
+  },
+  {
+   "q": "What does section 156 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+   "sec": "156"
+  },
+  {
+   "q": "What does section 345 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "345"
+  },
+  {
+   "q": "What does section 50 of the The Indian Institutes of Information Technology Act, 2014 say?",
+   "act": "The Indian Institutes of Information Technology Act, 2014",
+   "sec": "50"
+  },
+  {
+   "q": "What does section 74 of the The Companies Act, 2013 say?",
+   "act": "The Companies Act, 2013",
+   "sec": "74"
+  },
+  {
+   "q": "What does section 97 of the The Consumer Protection Act, 2019 say?",
+   "act": "The Consumer Protection Act, 2019",
+   "sec": "97"
+  },
+  {
+   "q": "What does section 55 of the The Insolvency and Bankruptcy Code, 2016 say?",
    "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "61"
+   "sec": "55"
+  },
+  {
+   "q": "What does section 332 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "332"
+  },
+  {
+   "q": "What does section 174 of the The Motor Vehicles Act, 1988 say?",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "174"
+  },
+  {
+   "q": "What does section 144 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "144"
+  },
+  {
+   "q": "What does section 23 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+   "sec": "23"
+  },
+  {
+   "q": "What does section 82 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "82"
+  },
+  {
+   "q": "What does section 258 of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "258"
+  },
+  {
+   "q": "What does section 14 of the The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988 say?",
+   "act": "The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988",
+   "sec": "14"
+  },
+  {
+   "q": "What does section 28 of the The Negotiable Instruments Act, 1881 say?",
+   "act": "The Negotiable Instruments Act, 1881",
+   "sec": "28"
+  },
+  {
+   "q": "What does section 265 of the the Code of Criminal Procedure Act say?",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "265"
+  },
+  {
+   "q": "What does section 53 of the The Bharatiya Sakshya Adhiniyam, 2023 say?",
+   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
+   "sec": "53"
+  },
+  {
+   "q": "What does section 469 of the The Companies Act, 2013 say?",
+   "act": "The Companies Act, 2013",
+   "sec": "469"
+  },
+  {
+   "q": "What does section 138 of the The Indian Contract Act, 1872 say?",
+   "act": "The Indian Contract Act, 1872",
+   "sec": "138"
+  },
+  {
+   "q": "What does section 108 of the The Transfer of Property Act, 1882 say?",
+   "act": "The Transfer of Property Act, 1882",
+   "sec": "108"
+  },
+  {
+   "q": "What does section 139 of the The Negotiable Instruments Act, 1881 say?",
+   "act": "The Negotiable Instruments Act, 1881",
+   "sec": "139"
+  },
+  {
+   "q": "What does section 105K of the THE CODE OF CRIMINAL PROCEDURE, 1973 say?",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "105K"
   }
  ],
  "prov_nl": [
   {
-   "q": "Liability of officers in respect of offences committed prior to merger, amalgamation, etc under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "240"
+   "q": "Constitution of Advisory Committee under the The Information Technology Act, 2000",
+   "act": "The Information Technology Act, 2000",
+   "sec": "88"
   },
   {
-   "q": "Three offences of same kind within year may be charged together under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "219"
-  },
-  {
-   "q": "Arrest by Magistrate under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "44"
-  },
-  {
-   "q": "Person once convicted or acquitted not to be tried for same offence under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "300"
-  },
-  {
-   "q": "Punishment for rape under the The Bharatiya Nyaya Sanhita, 2023",
-   "act": "The Bharatiya Nyaya Sanhita, 2023",
-   "sec": "64"
-  },
-  {
-   "q": "Guidelines for mutually satisfactory disposition under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "265C"
-  },
-  {
-   "q": "Competence of arbitral tribunal to rule on its jurisdiction under the The Arbitration and Conciliation Act, 1996",
-   "act": "The Arbitration and Conciliation Act, 1996",
+   "q": "Term of office and conditions of service under the The Right to Information Act, 2005",
+   "act": "The Right to Information Act, 2005",
    "sec": "16"
   },
   {
-   "q": "Place of arbitration under the The Arbitration and Conciliation Act, 1996",
-   "act": "The Arbitration and Conciliation Act, 1996",
-   "sec": "20"
-  },
-  {
-   "q": "Co-sureties liable to contribute equally under the The Indian Contract Act, 1872",
-   "act": "The Indian Contract Act, 1872",
-   "sec": "146"
-  },
-  {
-   "q": "Formation of company under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "3"
-  },
-  {
-   "q": "Power to remove difficulties under the The Protection of Children from Sexual Offences Act, 2012",
-   "act": "The Protection of Children from Sexual Offences Act, 2012",
-   "sec": "46"
-  },
-  {
-   "q": "Personation of assessor under the The Bharatiya Nyaya Sanhita, 2023",
-   "act": "The Bharatiya Nyaya Sanhita, 2023",
-   "sec": "268"
-  },
-  {
-   "q": "Right of usufructuary mortgagor to recover possession under the The Transfer of Property Act, 1882",
-   "act": "The Transfer of Property Act, 1882",
-   "sec": "62"
-  },
-  {
-   "q": "Acquittal under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "232"
-  },
-  {
-   "q": "Insolvency and Bankruptcy Fund under the The Insolvency and Bankruptcy Code, 2016",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "224"
-  },
-  {
-   "q": "Grant of conductor's licence under the The Motor Vehicles Act, 1988",
+   "q": "Requirements of policies and limits of liability under the The Motor Vehicles Act, 1988",
    "act": "The Motor Vehicles Act, 1988",
-   "sec": "30"
-  },
-  {
-   "q": "Confiscation of sale proceeds of illicit drugs or substances under the The Narcotic Drugs and Psychotropic Substances Act, 1985",
-   "act": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
-   "sec": "62"
-  },
-  {
-   "q": "Casual vacancies under the The Delimitation Act, 2002",
-   "act": "The Delimitation Act, 2002",
-   "sec": "6"
-  },
-  {
-   "q": "Procedure for submission, etc., of financial information under the The Insolvency and Bankruptcy Code, 2016",
-   "act": "The Insolvency and Bankruptcy Code, 2016.",
-   "sec": "215"
-  },
-  {
-   "q": "Injunction to perform negative agreement under the The Specific Relief Act, 1963",
-   "act": "The Specific Relief Act, 1963",
-   "sec": "42"
-  },
-  {
-   "q": "Exemption from arrest and personal appearance under the The Code of Civil Procedure, 1908",
-   "act": "The Code of Civil Procedure, 1908",
-   "sec": "81"
-  },
-  {
-   "q": "Renewal of licence under the The Information Technology Act, 2000",
-   "act": "The Information Technology Act, 2000",
-   "sec": "23"
-  },
-  {
-   "q": "Marshalling securities under the The Transfer of Property Act, 1882",
-   "act": "The Transfer of Property Act, 1882",
-   "sec": "81"
+   "sec": "147"
   },
   {
    "q": "Arbitration agreement not to be discharged by death of party thereto under the The Arbitration and Conciliation Act, 1996",
@@ -423,124 +323,19 @@
    "sec": "40"
   },
   {
-   "q": "Temporary registration under the The Motor Vehicles Act, 1988",
+   "q": "Using evidence known to be false under the The Bharatiya Nyaya Sanhita, 2023",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "233"
+  },
+  {
+   "q": "Provisions of this Chapter generally applicable to summonses and warrants of arrest under the THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "90"
+  },
+  {
+   "q": "Registration, where to be made under the The Motor Vehicles Act, 1988",
    "act": "The Motor Vehicles Act, 1988",
-   "sec": "43"
-  },
-  {
-   "q": "Procedure when not convicted under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "254"
-  },
-  {
-   "q": "Opinions of experts under the The Bharatiya Sakshya Adhiniyam, 2023",
-   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
-   "sec": "39"
-  },
-  {
-   "q": "Withdrawal of cases by Judicial Magistrate under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "410"
-  },
-  {
-   "q": "Bailee not responsible on re-delivery to bailor without title under the The Indian Contract Act, 1872",
-   "act": "The Indian Contract Act, 1872",
-   "sec": "166"
-  },
-  {
-   "q": "Maximum period of detention under the The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988",
-   "act": "The Prevention of Illicit Traffic Narcotic Drugs and Psychotropic Substances Act, 1988",
-   "sec": "11"
-  },
-  {
-   "q": "Articles under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "5"
-  },
-  {
-   "q": "Confession to police officer under the The Bharatiya Sakshya Adhiniyam, 2023",
-   "act": "The Bharatiya Sakshya Adhiniyam, 2023",
-   "sec": "23"
-  },
-  {
-   "q": "Repealed under the The Indian Contract Act, 1872",
-   "act": "The Indian Contract Act, 1872",
-   "sec": "91"
-  },
-  {
-   "q": "Confirmation or new sentence to be signed by two Judges under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "369"
-  },
-  {
-   "q": "Adjudication of penalties under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "454"
-  },
-  {
-   "q": "Conviction on plea of guilty under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "252"
-  },
-  {
-   "q": "The Executive Council under the The Jaypee University of Information Technology Act, 2002",
-   "act": "The Jaypee University of Information Technology Act, 2002",
-   "sec": "12"
-  },
-  {
-   "q": "Constitution of National Financial Reporting Authority under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "132"
-  },
-  {
-   "q": "Licence to issue [electronic signature] Certificates under the Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "act": "Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "sec": "21"
-  },
-  {
-   "q": "Mortgage to secure uncertain amount when maximum is expressed under the The Transfer of Property Act, 1882",
-   "act": "The Transfer of Property Act, 1882",
-   "sec": "79"
-  },
-  {
-   "q": "Date for prosecution evidence under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "230"
-  },
-  {
-   "q": "Appointment of interim administrator under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "256"
-  },
-  {
-   "q": "Short title under the The Negotiable Instruments Act, 1881",
-   "act": "The Negotiable Instruments Act, 1881",
-   "sec": "1"
-  },
-  {
-   "q": "Restitution of conjugal right under the The Hindu Marriage Act, 1955",
-   "act": "The Hindu Marriage Act, 1955",
-   "sec": "9"
-  },
-  {
-   "q": "[Omitted.] under the The Information Technology Act, 2000",
-   "act": "The Information Technology Act, 2000",
-   "sec": "53"
-  },
-  {
-   "q": "Provisions of Chapter cumulative under the The Companies Act, 2013",
-   "act": "The Companies Act, 2013",
-   "sec": "377"
-  },
-  {
-   "q": "Compliance with section 207 under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "238"
-  },
-  {
-   "q": "Display of licence under the The Information Technology Act, 2000",
-   "act": "The Information Technology Act, 2000",
-   "sec": "32"
+   "sec": "40"
   },
   {
    "q": "Power of State Government to make rules under the The Motor Vehicles Act, 1988",
@@ -548,498 +343,668 @@
    "sec": "164D"
   },
   {
-   "q": "Offences by juveniles under the The Motor Vehicles Act, 1988",
-   "act": "The Motor Vehicles Act, 1988",
-   "sec": "199A"
-  },
-  {
-   "q": "Final meeting and dissolution of company under the The Companies Act, 2013",
+   "q": "Effect of incorporation of Producer Company under the The Companies Act, 2013",
    "act": "The Companies Act, 2013",
-   "sec": "318"
+   "sec": "378K"
   },
   {
-   "q": "Illegal purchase or bid for property offered for sale by authority of public servant under the The Bharatiya Nyaya Sanhita, 2023",
-   "act": "The Bharatiya Nyaya Sanhita, 2023",
-   "sec": "220"
+   "q": "Notice of suspension or revocation under the The Information Technology Act, 2000",
+   "act": "The Information Technology Act, 2000",
+   "sec": "39"
   },
   {
-   "q": "Trials before High Courts under the THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "q": "Undervalued transactions under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "164"
+  },
+  {
+   "q": "Criminal liability for mis-statements in prospectus under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "34"
+  },
+  {
+   "q": "Attribution of electronic records under the The Information Technology Act, 2000",
+   "act": "The Information Technology Act, 2000",
+   "sec": "11"
+  },
+  {
+   "q": "Appointment of receiver under the The Transfer of Property Act, 1882",
+   "act": "The Transfer of Property Act, 1882",
+   "sec": "69A"
+  },
+  {
+   "q": "Public nuisances and other wrongful acts affecting the public under the The Code of Civil Procedure, 1908",
+   "act": "The Code of Civil Procedure, 1908",
+   "sec": "91"
+  },
+  {
+   "q": "Authentication of documents, proceedings and contracts under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "21"
+  },
+  {
+   "q": "Execution of sentence of imprisonment under the THE CODE OF CRIMINAL PROCEDURE, 1973",
    "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "474"
+   "sec": "418"
   },
   {
-   "q": "No influence to be used to induce disclosure under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "316"
-  },
-  {
-   "q": "Interpretation of evidence to accused or his pleader under the the Code of Criminal Procedure Act",
-   "act": "the Code of Criminal Procedure Act",
-   "sec": "279"
-  },
-  {
-   "q": "Power of Central Government to make rules under the Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "act": "Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "sec": "87"
-  },
-  {
-   "q": "Duties of subscriber of Electronic Signature Certificate under the Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "act": "Information Technology Act, 2000 (Central Act 21 of 2000)",
-   "sec": "40A"
-  },
-  {
-   "q": "Partial absence or failure of money-consideration under the The Negotiable Instruments Act, 1881",
+   "q": "Negotiation by indorsement under the The Negotiable Instruments Act, 1881",
    "act": "The Negotiable Instruments Act, 1881",
-   "sec": "44"
+   "sec": "48"
   },
   {
-   "q": "Payment to innocent purchaser of money found on accused under the THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
-   "sec": "453"
-  },
-  {
-   "q": "Repealed under the The Indian Contract Act, 1872",
+   "q": "Bailee not responsible on re-delivery to bailor without title under the The Indian Contract Act, 1872",
    "act": "The Indian Contract Act, 1872",
-   "sec": "102"
+   "sec": "166"
+  },
+  {
+   "q": "Riding on running board, etc under the The Motor Vehicles Act, 1988",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "123"
+  },
+  {
+   "q": "Effect, on agreement, of misrepresentation or fraud by agent under the The Indian Contract Act, 1872",
+   "act": "The Indian Contract Act, 1872",
+   "sec": "238"
+  },
+  {
+   "q": "Accident in doing a lawful act under the The Bharatiya Nyaya Sanhita, 2023",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "18"
+  },
+  {
+   "q": "Punishment for non-disclosure of dispute or payment of debt by operational creditor under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "76"
+  },
+  {
+   "q": "Suspension of initiation of corporate insolvency resolution process under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "10A"
+  },
+  {
+   "q": "Procedure of Magistrate taking cognizance under the THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "343"
+  },
+  {
+   "q": "Restrictions on disposition of property under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "158"
+  },
+  {
+   "q": "Directions for filing statement of affairs under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "274"
+  },
+  {
+   "q": "Establishment of District Consumer Disputes Redressal Commission under the The Consumer Protection Act, 2019",
+   "act": "The Consumer Protection Act, 2019",
+   "sec": "28"
+  },
+  {
+   "q": "Disqualification of bankrupt under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "140"
+  },
+  {
+   "q": "Certain transfers to be void under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "330"
+  },
+  {
+   "q": "Provisions in respect of officers and other employees of inter-State co-operative society under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "378N"
+  },
+  {
+   "q": "Court to which petition shall be presented under the The Hindu Marriage Act, 1955",
+   "act": "The Hindu Marriage Act, 1955",
+   "sec": "19"
+  },
+  {
+   "q": "Person arrested to be taken before Magistrate or officer in charge of police station under the the Code of Criminal Procedure Act",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "56"
+  },
+  {
+   "q": "Withdrawal of remaining charges on conviction on one of several charges under the THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "224"
+  },
+  {
+   "q": "Effect of rules in First Schedule under the The Code of Civil Procedure, 1908",
+   "act": "The Code of Civil Procedure, 1908",
+   "sec": "121"
+  },
+  {
+   "q": "State Council for Right to Information under the Goa Right to Information Act, 1997",
+   "act": "Goa Right to Information Act, 1997",
+   "sec": "11"
+  },
+  {
+   "q": "Right to proceeds of revenue sale or compensation on acquisition under the The Transfer of Property Act, 1882",
+   "act": "The Transfer of Property Act, 1882",
+   "sec": "73"
+  },
+  {
+   "q": "Act done by a person bound, or by mistake of fact believing himself bound, by law under the The Bharatiya Nyaya Sanhita, 2023",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "14"
+  },
+  {
+   "q": "Affidavit in proof of conduct of public servants under the THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "295"
+  },
+  {
+   "q": "Submission of report by Company Liquidator under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "281"
+  },
+  {
+   "q": "Bond of accused and sureties under the the Code of Criminal Procedure Act",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "441"
+  },
+  {
+   "q": "Exercise of powers of Advocate-General outside presidency-towns under the The Code of Civil Procedure, 1908",
+   "act": "The Code of Civil Procedure, 1908",
+   "sec": "93"
+  },
+  {
+   "q": "Liability of bailee making unauthorized use of goods bailed under the The Indian Contract Act, 1872",
+   "act": "The Indian Contract Act, 1872",
+   "sec": "154"
+  },
+  {
+   "q": "Motor Vehicle Accident Fund under the The Motor Vehicles Act, 1988",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "164B"
+  },
+  {
+   "q": "Power of judicial authority to refer parties to arbitration under the The Arbitration and Conciliation Act, 1996",
+   "act": "The Arbitration and Conciliation Act, 1996",
+   "sec": "54"
+  },
+  {
+   "q": "Right to legal representation under the The Information Technology Act, 2000",
+   "act": "The Information Technology Act, 2000",
+   "sec": "59"
+  },
+  {
+   "q": "Application to initiate pre-packaged insolvency resolution process under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "54C"
+  },
+  {
+   "q": "Power to issue warrant and authorisation under the The Narcotic Drugs and Psychotropic Substances Act, 1985",
+   "act": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
+   "sec": "41"
+  },
+  {
+   "q": "Objection to the proposal under the The Motor Vehicles Act, 1988",
+   "act": "The Motor Vehicles Act, 1988",
+   "sec": "100"
+  },
+  {
+   "q": "Compensation to persons groundlessly arrested under the THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "act": "THE CODE OF CRIMINAL PROCEDURE, 1973",
+   "sec": "358"
+  },
+  {
+   "q": "Dishonour of cheque for insufficiency, etc., of funds in the account under the The Negotiable Instruments Act, 1881",
+   "act": "The Negotiable Instruments Act, 1881",
+   "sec": "138"
+  },
+  {
+   "q": "Persons not entitled to make application under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "11"
+  },
+  {
+   "q": "Declaration in respect of beneficial interest in any share under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "89"
+  },
+  {
+   "q": "Amendments of Act 51 of 2007 under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "253"
+  },
+  {
+   "q": "Punishment for false evidence under the The Bharatiya Nyaya Sanhita, 2023",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "229"
+  },
+  {
+   "q": "Release, sale and restoration of attached property under the the Code of Criminal Procedure Act",
+   "act": "the Code of Criminal Procedure Act",
+   "sec": "85"
+  },
+  {
+   "q": "Merger or amalgamation of company with foreign company under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "234"
+  },
+  {
+   "q": "Duties of interim resolution professional under the The Insolvency and Bankruptcy Code, 2016",
+   "act": "The Insolvency and Bankruptcy Code, 2016.",
+   "sec": "18"
+  },
+  {
+   "q": "Act of a person of unsound mind under the The Bharatiya Nyaya Sanhita, 2023",
+   "act": "The Bharatiya Nyaya Sanhita, 2023",
+   "sec": "22"
+  },
+  {
+   "q": "Punishment for wrongful withholding of property under the The Companies Act, 2013",
+   "act": "The Companies Act, 2013",
+   "sec": "452"
   }
  ],
  "case_name": [
   {
-   "q": "Summarise RAM PRATAP v. ANAND KANWAR & ORS",
-   "doc_id": "b217e4c0caf8",
-   "title": "RAM PRATAP v. ANAND KANWAR & ORS."
+   "q": "Summarise THE INSPECTOR OF PANCHAYATS AND DISTRICT COLLECTOR, SALEM v. S. ARICHANDRAN & ORS",
+   "doc_id": "0abb0865e12b",
+   "title": "THE INSPECTOR OF PANCHAYATS AND DISTRICT COLLECTOR, SALEM v. S. ARICHANDRAN & ORS"
   },
   {
-   "q": "Summarise M/S. SANVIRA INDUSTRIES v. RAIN CII CARBON (VIZAG) LTD. & ORS",
-   "doc_id": "b0515a93b15a",
-   "title": "M/S. SANVIRA INDUSTRIES v. RAIN CII CARBON (VIZAG) LTD. & ORS."
+   "q": "Summarise M/S KALEDONIA JUTE AND FIBRES PVT. LTD. v. M/S AXIS NIRMAN AND INDUSTRIES LTD. & ORS",
+   "doc_id": "0330903c81bb",
+   "title": "M/S KALEDONIA JUTE AND FIBRES PVT. LTD. v. M/S AXIS NIRMAN AND INDUSTRIES LTD. & ORS."
   },
   {
-   "q": "Summarise PASCHIMANCHAL VIDYUT VITRAN NIGAM LTD. v. RAMAN ISPAT PRIVATE LIMITED & ORS",
-   "doc_id": "4c6c75236b6c",
-   "title": "PASCHIMANCHAL VIDYUT VITRAN NIGAM LTD. v. RAMAN ISPAT PRIVATE LIMITED & ORS."
+   "q": "Summarise Vikram Bhalchandra Ghongade v. The State of Maharashtra & Ors",
+   "doc_id": "a310ea2a3316",
+   "title": "Vikram Bhalchandra Ghongade v. The State of Maharashtra & Ors."
   },
   {
-   "q": "Summarise Ashok v. State of Uttar Pradesh",
-   "doc_id": "5bdc8dfcb3de",
-   "title": "Ashok v. State of Uttar Pradesh"
+   "q": "Summarise RAFIQ AHMEDBHAI PALIWALA v. THE STATE OF GUJARAT & ORS",
+   "doc_id": "8b4ab87ac764",
+   "title": "RAFIQ AHMEDBHAI PALIWALA v. THE STATE OF GUJARAT & ORS."
   },
   {
-   "q": "Summarise CHENNAI METROPOLITAN DEVELOPMENT AUTHORITY REP. BY ITS MEMBER-SECRETARY & ANR. v. PRESTIGE ESTATES PROJECT LTD",
-   "doc_id": "9f9bd3fbe915",
-   "title": "CHENNAI METROPOLITAN DEVELOPMENT AUTHORITY REP. BY ITS MEMBER-SECRETARY & ANR. v. PRESTIGE ESTATES PROJECT LTD."
+   "q": "Summarise MATHEW ALEXANDER v. MOHAMMED SHAFI AND ANR",
+   "doc_id": "7021f20a412c",
+   "title": "MATHEW ALEXANDER v. MOHAMMED SHAFI AND ANR."
   },
   {
-   "q": "Summarise TAJ MAHAL HOTEL v. UNITED INDIA INSURANCE COMPANY LTD. & ORS",
-   "doc_id": "7cd4e51380bc",
-   "title": "TAJ MAHAL HOTEL v. UNITED INDIA INSURANCE COMPANY LTD. & ORS."
+   "q": "Summarise State of Assam and Others v. Binod Kumar and Others",
+   "doc_id": "4520318df521",
+   "title": "State of Assam and Others v. Binod Kumar and Others"
   },
   {
-   "q": "Summarise SUNNY ABRAHAM v. UNION OF INDIA & ANR",
-   "doc_id": "ed2a6493328c",
-   "title": "SUNNY ABRAHAM v. UNION OF INDIA & ANR."
+   "q": "Summarise SATISH @ SABBE v. THE STATE OF UTTAR PRADESH",
+   "doc_id": "80bce2ffe313",
+   "title": "SATISH @ SABBE v. THE STATE OF UTTAR PRADESH"
   },
   {
-   "q": "Summarise MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LIMITED v. ADANI POWER MAHARASHTRA LIMITED AND OTHERS",
-   "doc_id": "4935f5f7a187",
-   "title": "MAHARASHTRA STATE ELECTRICITY DISTRIBUTION COMPANY LIMITED v. ADANI POWER MAHARASHTRA LIMITED AND OTHERS"
+   "q": "Summarise BIKRAM CHATTERJI & ORS v. UNION OF INDIA & ORS",
+   "doc_id": "9b4046c05716",
+   "title": "BIKRAM CHATTERJI & ORS v. UNION OF INDIA & ORS."
   },
   {
-   "q": "Summarise Anna Waman Bhalerao v. State of Maharashtra",
-   "doc_id": "c1bce98ad54e",
-   "title": "Anna Waman Bhalerao v. State of Maharashtra"
+   "q": "Summarise SUSHANTA KUMAR BANIK v. STATE OF TRIPURA & ORS",
+   "doc_id": "f560c864e72d",
+   "title": "SUSHANTA KUMAR BANIK v. STATE OF TRIPURA & ORS."
   },
   {
-   "q": "Summarise Prabir Purkayastha v. State (NCT of Delhi)",
-   "doc_id": "e93f79bbc584",
-   "title": "Prabir Purkayastha v. State (NCT of Delhi)"
+   "q": "Summarise J. VEDHASINGH v. R.M. GOVINDAN & ORS",
+   "doc_id": "32c99b7f1401",
+   "title": "J. VEDHASINGH v. R.M. GOVINDAN & ORS."
   },
   {
-   "q": "Summarise SHANTI BHUSHAN v. SUPREME COURT OF INDIA THROUGH ITS REGISTRAR AND ANOTHER",
-   "doc_id": "ceefc2b7c9ba",
-   "title": "SHANTI BHUSHAN v. SUPREME COURT OF INDIA THROUGH ITS REGISTRAR AND ANOTHER"
+   "q": "Summarise S. V. ASGAONKAR & ORS. v. THE MUMBAI METROPOLITAN REGION DEVELOPMENT AUTHORITY & ORS",
+   "doc_id": "f6b325e8c4b3",
+   "title": "S. V. ASGAONKAR & ORS. v. THE MUMBAI METROPOLITAN REGION DEVELOPMENT AUTHORITY & ORS."
   },
   {
-   "q": "Summarise Narcotics Control Bureau v. Kashif",
-   "doc_id": "49729243debb",
-   "title": "Narcotics Control Bureau v. Kashif"
+   "q": "Summarise THE SURAT PARSI PANCHAYAT BOARD AND ANOTHER v. UNION OF INDIA AND OTHERS",
+   "doc_id": "5aa6239e64fe",
+   "title": "THE SURAT PARSI PANCHAYAT BOARD AND ANOTHER v. UNION OF INDIA AND OTHERS"
   },
   {
-   "q": "Summarise K. LUBNA & ORS. v. BEEVI & ORS",
-   "doc_id": "cc5947ee1091",
-   "title": "K. LUBNA & ORS. v. BEEVI & ORS."
+   "q": "Summarise R. R. INAMDAR v. STATE OF KARNATAKA & ORS",
+   "doc_id": "496c62e00f70",
+   "title": "R. R. INAMDAR v. STATE OF KARNATAKA & ORS."
   },
   {
-   "q": "Summarise ASSET RECONSTRUCTION COMPANY (INDIA) LIMITED v. S. P. VELAYUTHAM & ORS",
-   "doc_id": "4e649da0faba",
-   "title": "ASSET RECONSTRUCTION COMPANY (INDIA) LIMITED v. S. P. VELAYUTHAM & ORS"
+   "q": "Summarise SECURITIES AND EXCHANGE BOARD OF INDIA v. SUNIL KRISHNA KHAITAN AND OTHERS",
+   "doc_id": "3c75a27e8dc8",
+   "title": "SECURITIES AND EXCHANGE BOARD OF INDIA v. SUNIL KRISHNA KHAITAN AND OTHERS"
   },
   {
-   "q": "Summarise M/S. DAKSHIN GUJARAT VIJ COMPANY LIMITED v. M/S. GAYATRI SHAKTI PAPER AND BOARD LIMITED AND ANOTHER, ETC",
-   "doc_id": "8fd98a5b9858",
-   "title": "M/S. DAKSHIN GUJARAT VIJ COMPANY LIMITED v. M/S. GAYATRI SHAKTI PAPER AND BOARD LIMITED AND ANOTHER, ETC."
+   "q": "Summarise AVITEL POST STUDIOZ LIMITED & ORS. v. HSBC PI HOLDINGS (MAURITIUS) LIMITED",
+   "doc_id": "4c482ccb6023",
+   "title": "AVITEL POST STUDIOZ LIMITED & ORS. v. HSBC PI HOLDINGS (MAURITIUS) LIMITED"
   },
   {
-   "q": "Summarise SATISH CHANDRA YADAV v. UNION OF INDIA & ORS",
-   "doc_id": "519c7f62c8c9",
-   "title": "SATISH CHANDRA YADAV v. UNION OF INDIA & ORS"
+   "q": "Summarise RAGINI DWIVEDI @ GINI @ RAGS v. THE STATE OF KARNATAKA",
+   "doc_id": "55ff3cb19dfc",
+   "title": "RAGINI DWIVEDI @ GINI @ RAGS v. THE STATE OF KARNATAKA"
   },
   {
-   "q": "Summarise THE SECRETARY TO GOVT. OF KERALA, IRRIGATION DEPARTMENT AND OTHERS v. JAMES VARGHESE AND OTHERS",
-   "doc_id": "7235ad1ecaa7",
-   "title": "THE SECRETARY TO GOVT. OF KERALA, IRRIGATION DEPARTMENT AND OTHERS v. JAMES VARGHESE AND OTHERS"
+   "q": "Summarise B. K. RAVICHANDRA & ORS. v. UNION OF INDIA & ORS",
+   "doc_id": "306144b65740",
+   "title": "B. K. RAVICHANDRA & ORS. v. UNION OF INDIA & ORS."
   },
   {
-   "q": "Summarise M/s S.R.S. Travels by its Proprietor K.T. Rajashekar v. The Karnataka State Road Transport Corporation Workers & Ors",
-   "doc_id": "a71b4a12b98d",
-   "title": "M/s S.R.S. Travels by its Proprietor K.T. Rajashekar v. The Karnataka State Road Transport Corporation Workers & Ors."
+   "q": "Summarise GHANSHYAM UPADHYAY v. STATE OF U.P. & ORS",
+   "doc_id": "48fcf3781251",
+   "title": "GHANSHYAM UPADHYAY v. STATE OF U.P. & ORS."
   },
   {
-   "q": "Summarise Rakesh Mittal v. Ajay Pal Gupta @ Sonu Chaudhary and Another",
-   "doc_id": "3f33cc527196",
-   "title": "Rakesh Mittal v. Ajay Pal Gupta @ Sonu Chaudhary and Another"
+   "q": "Summarise STATE OF MADHYA PRADESH v. CHHAAKKI LAL AND ANOTHER",
+   "doc_id": "da52b1194612",
+   "title": "STATE OF MADHYA PRADESH v. CHHAAKKI LAL AND ANOTHER"
   },
   {
-   "q": "Summarise Rupesh Kumar Meena v. Union of India & Others",
-   "doc_id": "9122c2b15dda",
-   "title": "Rupesh Kumar Meena v. Union of India & Others"
+   "q": "Summarise NKGSB COOPERATIVE BANK LIMITED v. SUBIR CHAKRAVARTY & ORS",
+   "doc_id": "815c212737ea",
+   "title": "NKGSB COOPERATIVE BANK LIMITED v. SUBIR CHAKRAVARTY & ORS."
   },
   {
-   "q": "Summarise DEPARTMENT OF CUSTOMS v. SHARAD GANDHI",
-   "doc_id": "5006fc008ede",
-   "title": "DEPARTMENT OF CUSTOMS v. SHARAD GANDHI"
+   "q": "Summarise AROON PURIE v. STATE OF NCT OF DELHI & ORS",
+   "doc_id": "8d896f979575",
+   "title": "AROON PURIE v. STATE OF NCT OF DELHI & ORS."
   },
   {
-   "q": "Summarise LAHARI SAKHAMURI v. SOBHAN KODALI",
-   "doc_id": "eefc418284c4",
-   "title": "LAHARI SAKHAMURI v. SOBHAN KODALI"
+   "q": "Summarise HANUMAN LAXMAN AROSKAR v. UNION OF INDIA",
+   "doc_id": "eb8eb0159860",
+   "title": "HANUMAN LAXMAN AROSKAR v. UNION OF INDIA"
   },
   {
-   "q": "Summarise BALWANT SINGH v. UNION OF INDIA & ORS",
-   "doc_id": "22a2c4097383",
-   "title": "BALWANT SINGH v. UNION OF INDIA & ORS."
+   "q": "Summarise CHECKMATE SERVICES P. LTD. v. COMMISSIONER OF INCOME TAX-1",
+   "doc_id": "578afb3e9689",
+   "title": "CHECKMATE SERVICES P. LTD. v. COMMISSIONER OF INCOME TAX-1"
   },
   {
-   "q": "Summarise GURCHARAN SINGH & ORS. v. ANGREZ KAUR & ANR",
-   "doc_id": "3d32002489fb",
-   "title": "GURCHARAN SINGH & ORS. v. ANGREZ KAUR & ANR."
+   "q": "Summarise BHUPINDER SINGH v. JOGINDER SINGH (D) BY LRS. & ORS",
+   "doc_id": "63dc6ec1b491",
+   "title": "BHUPINDER SINGH v. JOGINDER SINGH (D) BY LRS. & ORS."
   },
   {
-   "q": "Summarise SANTOSH @ SANTOSH KUMAR v. STATE OF KERALA",
-   "doc_id": "e60eeb50bbff",
-   "title": "SANTOSH @ SANTOSH KUMAR v. STATE OF KERALA"
+   "q": "Summarise CITIZENS FOR GREEN DOON & ORS. v. UNION OF INDIA & ORS",
+   "doc_id": "0d6cea0f51c3",
+   "title": "CITIZENS FOR GREEN DOON & ORS. v. UNION OF INDIA & ORS."
   },
   {
-   "q": "Summarise IN RE: T.N. GODAVARMAN THIRUMULPAD v. UNION OF INDIA AND ORS",
-   "doc_id": "1a96845d62d1",
-   "title": "IN RE: T.N. GODAVARMAN THIRUMULPAD v. UNION OF INDIA AND ORS."
+   "q": "Summarise GOVERNMENT OF NCT OF DELHI v. UNION OF INDIA",
+   "doc_id": "08b08e7c1bb4",
+   "title": "GOVERNMENT OF NCT OF DELHI v. UNION OF INDIA"
   },
   {
-   "q": "Summarise MAHESH CHANDRA VERMA v. THE STATE OF JHARKHAND Through: ITS CHIEF SECRETARY & ORS",
-   "doc_id": "c3dd9cdb08e7",
-   "title": "MAHESH CHANDRA VERMA v. THE STATE OF JHARKHAND Through: ITS CHIEF SECRETARY & ORS."
+   "q": "Summarise Sri R Raghu v. Sri G M Krishna & Anr",
+   "doc_id": "5643f037a745",
+   "title": "Sri R Raghu v. Sri G M Krishna & Anr."
   },
   {
-   "q": "Summarise N. RAMKUMAR v. THE STATE REP. BY INSPECTOR OF POLICE",
-   "doc_id": "2991004ea2f3",
-   "title": "N. RAMKUMAR v. THE STATE REP. BY INSPECTOR OF POLICE"
+   "q": "Summarise UNION OF INDIA AND ORS v. P. BALASUBRAHMANAYAM",
+   "doc_id": "db9c47bdacb6",
+   "title": "UNION OF INDIA AND ORS v. P. BALASUBRAHMANAYAM"
   },
   {
-   "q": "Summarise THE IDOL OF SRI RENGANATHASWAMY REPRESENTED BY ITS EXECUTIVE OFFICER, JOINT COMMISSIONER v. PK THOPPULAN CHETTIAR, RAMANUJA KOODAM ANANDHANA TRUST, REP. BY ITS MANAGING TRUSTEE AND ORS",
-   "doc_id": "3a65a87bc7c2",
-   "title": "THE IDOL OF SRI RENGANATHASWAMY REPRESENTED BY ITS EXECUTIVE OFFICER, JOINT COMMISSIONER v. PK THOPPULAN CHETTIAR, RAMANUJA KOODAM ANANDHANA TRUST, REP. BY ITS MANAGING TRUSTEE AND ORS."
+   "q": "Summarise INDIAN OVERSEAS BANK v. M/S RCM INFRASTRUCTURE LTD. AND ANOTHER",
+   "doc_id": "1d573ed91c1c",
+   "title": "INDIAN OVERSEAS BANK v. M/S RCM INFRASTRUCTURE LTD. AND ANOTHER"
   },
   {
-   "q": "Summarise State of Haryana & Ors. v. M/s Jai Durgaa Finvest P. Ltd",
-   "doc_id": "1672d99a14cd",
-   "title": "State of Haryana & Ors. v. M/s Jai Durgaa Finvest P. Ltd."
+   "q": "Summarise Abdul Nassar v. State of Kerala & Anr",
+   "doc_id": "c7c9cdd44c06",
+   "title": "Abdul Nassar v. State of Kerala & Anr."
   },
   {
-   "q": "Summarise SARTAJ SINGH v. STATE OF HARYANA & ANR. ETC",
-   "doc_id": "1f043f68e94d",
-   "title": "SARTAJ SINGH v. STATE OF HARYANA & ANR. ETC."
+   "q": "Summarise Rajesh Kumar v. National Insurance Co. Ltd",
+   "doc_id": "27e288d430e2",
+   "title": "Rajesh Kumar v. National Insurance Co. Ltd."
   },
   {
-   "q": "Summarise SRI CHANAPPA NAGAPPA MUCHALAGODA v. DIVISIONAL MANAGER, NEW INDIA INSURANCE COMPANY LIMITED",
-   "doc_id": "5284efe00c05",
-   "title": "SRI CHANAPPA NAGAPPA MUCHALAGODA v. DIVISIONAL MANAGER, NEW INDIA INSURANCE COMPANY LIMITED"
+   "q": "Summarise UNION OF INDIA v. KRISHNA MODI & ANR",
+   "doc_id": "3a75be86a7cc",
+   "title": "UNION OF INDIA v. KRISHNA MODI & ANR."
   },
   {
-   "q": "Summarise In Re: \u201cCity Hounded By Strays, Kids Pay Price\u201d versus",
-   "doc_id": "8e924784a58d",
-   "title": "In Re: \u201cCity Hounded By Strays, Kids Pay Price\u201d versus"
+   "q": "Summarise BALWINDER SINGH (BINDA) v. THE NARCOTICS CONTROL BUREAU",
+   "doc_id": "2972c944e93b",
+   "title": "BALWINDER SINGH (BINDA) v. THE NARCOTICS CONTROL BUREAU"
   },
   {
-   "q": "Summarise Noida Special Economic Zone Authority v. Manish Agarwal & Ors",
-   "doc_id": "c90196949b14",
-   "title": "Noida Special Economic Zone Authority v. Manish Agarwal & Ors."
+   "q": "Summarise BHARATKUMAR RAMESHCHANDRA BAROT v. STATE OF GUJARAT",
+   "doc_id": "df07f682fc5b",
+   "title": "BHARATKUMAR RAMESHCHANDRA BAROT v. STATE OF GUJARAT"
   },
   {
-   "q": "Summarise SANJEEV KAPOOR v. CHANDANA KAPOOR & ORS",
-   "doc_id": "9d54d1ccb34d",
-   "title": "SANJEEV KAPOOR v. CHANDANA KAPOOR & ORS."
+   "q": "Summarise PRABHAGIYA VAN ADHIKARI AWADH VAN PRABHAG v. ARUN KUMAR BHARDWAJ (DEAD) THR. LRS. & ORS",
+   "doc_id": "a286f7031317",
+   "title": "PRABHAGIYA VAN ADHIKARI AWADH VAN PRABHAG v. ARUN KUMAR BHARDWAJ (DEAD) THR. LRS. & ORS."
   },
   {
-   "q": "Summarise JIGNESH SHAH & ANR. v. UNION OF INDIA & ANR",
-   "doc_id": "7f719f3c6858",
-   "title": "JIGNESH SHAH & ANR. v. UNION OF INDIA & ANR."
+   "q": "Summarise Tankadhar Tripathy v. Dipali Das",
+   "doc_id": "09c0daf3db5e",
+   "title": "Tankadhar Tripathy v. Dipali Das"
   },
   {
-   "q": "Summarise HARISH CHANDRA SHRIVASTAVA v. THE STATE OF BIHAR AND OTHERS",
-   "doc_id": "b9e572c563e5",
-   "title": "HARISH CHANDRA SHRIVASTAVA v. THE STATE OF BIHAR AND OTHERS"
+   "q": "Summarise Allarakha Habib Memon Etc. v. State of Gujarat",
+   "doc_id": "39f55ae1ac51",
+   "title": "Allarakha Habib Memon Etc. v. State of Gujarat"
   },
   {
-   "q": "Summarise CENTRAL BUREAU OF INVESTIGATION v. NAROTTAM DHAKAD & ANR",
-   "doc_id": "e6861a443943",
-   "title": "CENTRAL BUREAU OF INVESTIGATION v. NAROTTAM DHAKAD & ANR."
+   "q": "Summarise In Re: Right To Privacy of Adolescents versus",
+   "doc_id": "223ea7feb42d",
+   "title": "In Re: Right To Privacy of Adolescents versus"
   },
   {
-   "q": "Summarise KAMLA NETI (DEAD) THROUGH LRS. v. THE SPECIAL LAND ACQUISITION OFFICER & ORS",
-   "doc_id": "4d110bf04379",
-   "title": "KAMLA NETI (DEAD) THROUGH LRS. v. THE SPECIAL LAND ACQUISITION OFFICER & ORS."
+   "q": "Summarise UNION OF INDIA v. NARESHKUMAR BADRIKUMAR JAGAD & ORS",
+   "doc_id": "3ff342ceb04e",
+   "title": "UNION OF INDIA v. NARESHKUMAR BADRIKUMAR JAGAD & ORS."
   },
   {
-   "q": "Summarise STATE OF MADHYA PRADESH AND OTHERS v. LAFARGE DEALERS ASSOCIATION AND OTHERS",
-   "doc_id": "a81c9e5e3697",
-   "title": "STATE OF MADHYA PRADESH AND OTHERS v. LAFARGE DEALERS ASSOCIATION AND OTHERS"
+   "q": "Summarise Sukhdev Singh v. Sukhbir Kaur",
+   "doc_id": "f5ff9d0bfa33",
+   "title": "Sukhdev Singh v. Sukhbir Kaur"
   },
   {
-   "q": "Summarise Ramachandran & Ors. v. Vijayan & Ors",
-   "doc_id": "94de06fa97e2",
-   "title": "Ramachandran & Ors. v. Vijayan & Ors."
+   "q": "Summarise L.R. PATIL v. GULBARGA UNIVERSITY, GULBARGA",
+   "doc_id": "db5cf2a3e387",
+   "title": "L.R. PATIL v. GULBARGA UNIVERSITY, GULBARGA"
   },
   {
-   "q": "Summarise MUNNI DEVI ALIAS NATHI DEVI (DEAD) THR LRS. & ORS. v. RAJENDRA ALIAS LALLU LAL (DEAD) THR LRS. & ORS",
-   "doc_id": "c2b31d493582",
-   "title": "MUNNI DEVI ALIAS NATHI DEVI (DEAD) THR LRS. & ORS. v. RAJENDRA ALIAS LALLU LAL (DEAD) THR LRS. & ORS."
+   "q": "Summarise Vikram Bhalchandra Ghongade v. The Headmistress Girls High School and Junior College, Anji (Mothi), Tah. and Distt. Wardha & Ors",
+   "doc_id": "ac3c89bee317",
+   "title": "Vikram Bhalchandra Ghongade v. The Headmistress Girls High School and Junior College, Anji (Mothi), Tah. and Distt. Wardha & Ors."
   },
   {
-   "q": "Summarise VISHALAKSHI AMMA v. STATE OF KERALA & ORS",
-   "doc_id": "a1b6b5c3865e",
-   "title": "VISHALAKSHI AMMA v. STATE OF KERALA & ORS"
+   "q": "Summarise THE BELGAUM URBAN DEVELOPMENT AUTHORITY v. DHRUVA & ANR",
+   "doc_id": "64d09b2847c1",
+   "title": "THE BELGAUM URBAN DEVELOPMENT AUTHORITY v. DHRUVA & ANR."
   },
   {
-   "q": "Summarise JAGDISH TRANSPORT CORPORATION & ORS v. UNION OF INDIA AND ORS",
-   "doc_id": "d8174b21e95a",
-   "title": "JAGDISH TRANSPORT CORPORATION & ORS v. UNION OF INDIA AND ORS."
+   "q": "Summarise GOVERNMENT OF NCT OF DELHI AND ANR. v. MOHD. ZUBAIR AND ANR",
+   "doc_id": "509b4a2af711",
+   "title": "GOVERNMENT OF NCT OF DELHI AND ANR. v. MOHD. ZUBAIR AND ANR."
   },
   {
-   "q": "Summarise TRIPURARI SHARAN AND ANR. v. RANJIT KUMAR YADAV & ORS",
-   "doc_id": "0743d890492d",
-   "title": "TRIPURARI SHARAN AND ANR. v. RANJIT KUMAR YADAV & ORS."
+   "q": "Summarise MEENA VERMA v. STATE OF HIMACHAL PRADESH AND ANOTHER",
+   "doc_id": "ab95c3ecb886",
+   "title": "MEENA VERMA v. STATE OF HIMACHAL PRADESH AND ANOTHER"
   },
   {
-   "q": "Summarise HARIS MARINE PRODUCTS v. EXPORT CREDIT GUARANTEE CORPORATION (ECGC) LIMITED",
-   "doc_id": "12ecba534ed3",
-   "title": "HARIS MARINE PRODUCTS v. EXPORT CREDIT GUARANTEE CORPORATION (ECGC) LIMITED"
+   "q": "Summarise COMMISSIONER OF INCOME TAX, DELHI-1 v. M/S CONTAINER CORPORATION OF INDIA LTD",
+   "doc_id": "fbdc50786910",
+   "title": "COMMISSIONER OF INCOME TAX, DELHI-1 v. M/S CONTAINER CORPORATION OF INDIA LTD."
   },
   {
-   "q": "Summarise M/s Quippo Energy Ltd. v. Commissioner of Central Excise Ahmedabad \u2013 II",
-   "doc_id": "6d0ae09379c1",
-   "title": "M/s Quippo Energy Ltd. v. Commissioner of Central Excise Ahmedabad \u2013 II"
+   "q": "Summarise M/S UTKAL SUPPLIERS v. M/S MAA KANAK DURGA ENTERPRISES & ORS",
+   "doc_id": "24407959fb92",
+   "title": "M/S UTKAL SUPPLIERS v. M/S MAA KANAK DURGA ENTERPRISES & ORS."
   },
   {
-   "q": "Summarise THE STATE OF MADHYA PRADESH AND OTHERS v. BHUPENDRA YADAV",
-   "doc_id": "86b7e1d2310b",
-   "title": "THE STATE OF MADHYA PRADESH AND OTHERS v. BHUPENDRA YADAV"
+   "q": "Summarise The Auroville Foundation v. Navroz Kersasp Mody & Ors",
+   "doc_id": "372dcf60fb57",
+   "title": "The Auroville Foundation v. Navroz Kersasp Mody & Ors"
   },
   {
-   "q": "Summarise DEVIDAS LOKA RATHOD v. STATE OF MAHARASHTRA",
-   "doc_id": "135f898255a9",
-   "title": "DEVIDAS LOKA RATHOD v. STATE OF MAHARASHTRA"
+   "q": "Summarise RASHID RAZA v. SADAF AKHTAR",
+   "doc_id": "1822b44abd24",
+   "title": "RASHID RAZA v. SADAF AKHTAR"
   },
   {
-   "q": "Summarise Vijay Kumar v. Central Bank of India & Ors",
-   "doc_id": "ad454b48854e",
-   "title": "Vijay Kumar v. Central Bank of India & Ors."
+   "q": "Summarise Bherulal Bhimaji Oswal(D) by Lrs. v. Madhusudan N. Kumbhare",
+   "doc_id": "b2c7feb1ea20",
+   "title": "Bherulal Bhimaji Oswal(D) by Lrs. v. Madhusudan N. Kumbhare"
   }
  ],
  "case_para": [
   {
-   "q": "Which Supreme Court judgment held: emission standard BS-IV shall be sold or registered in entire country with effect from 01.04.2020 \u2013 Constitution of India \u2013 Arts.",
-   "doc_id": "b553c031a0bd",
-   "title": "M. C. MEHTA v. UNION OF INDIA & ORS."
+   "q": "Which Supreme Court judgment held: The date of commencement fixed by the Executive in exercise of power delegated by the Amending Act cannot be treated to be retrospective as the benefit of higher gratuity is one-time available to the employees only after the commencement of",
+   "doc_id": "ad33bb728070",
+   "title": "KRISHNA GOPAL TIWARY & ANR. v. UNION OF INDIA & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: \u201c(iv) An order refusing special leave to appeal may be a non-speaking order or a speaking one.",
-   "doc_id": "6a289d1edb92",
-   "title": "KHODAY DISTILLERIES LTD. (NOW KNOWN AS KHODAY INDIA LIMITED) AND OTHERS v. SRI MAHADESHWARA SAHAKARA SAKKARE KARKHANE LTD., KOLLEGAL (UNDER LIQUIDATION) REPRESENTED BY THE LIQUIDATOR"
+   "q": "Which Supreme Court judgment held: Read thus, there is no inconsistency or repugnancy between the proviso and Section 24(1)(b) of the Act.",
+   "doc_id": "25d07f0236ec",
+   "title": "DELHI DEVELOPMENT AUTHORITY v. VIRENDER LAL BAHRI & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: A B C D E F G H failed to file any such allotment letter nor could file any acceptance letter of Nagar Palika indicating acceptance of his so-called highest bid.",
-   "doc_id": "a51fc28424d9",
-   "title": "MASROOR AHMAD KHAN v. STATE OF UTTARAKHAND & ORS."
+   "q": "Which Supreme Court judgment held: He also stated that the said head injury was sufficient to cause death in the ordinary course of nature.",
+   "doc_id": "291ae970b08f",
+   "title": "THE STATE OF RAJASTHAN v. KANHAIYA LAL"
   },
   {
-   "q": "Which Supreme Court judgment held: Digital Supreme Court Reports out from the room in flames has narrated the incident about the appellant committing the crime \u2013 The statement of the deceased recorded u/s.164 of Cr.P.C.",
-   "doc_id": "109e1e85d2f9",
-   "title": "Rabbu @ Sarvesh v. The State of Madhya Pradesh"
+   "q": "Which Supreme Court judgment held: Tenant did not stop short at executing the partnership agreement dated 01.01.1985 (Exh.48) but went on to execute the assignment agreement dated 15.01.1985 (Exh.49), whereby he assigned his hotel business in the leased premises to a third p",
+   "doc_id": "0c7969fc7097",
+   "title": "YUVRAJ @ MUNNA PRALHAD JAGDALE & ORS. v. JANARDAN SUBAJIRAO WIDE"
   },
   {
-   "q": "Which Supreme Court judgment held: Supreme Court Reports Rule making power u/s.69 cannot be exercised to make a Rule that is inconsistent with the provisions of the 1908 Act \u2013 r.55A(i) is inconsistent with the provisions of the 1908 Act, thus, r.55 declared ultra vires the 1",
-   "doc_id": "cce6fb810c6b",
-   "title": "K. Gopi v. The Sub-Registrar & Ors."
+   "q": "Which Supreme Court judgment held: Whether Aadhaar Act strikes a fair balance between the two fundamental rights, right to privacy on the one hand and right to food, shelter and employment on the other hand \u2013 Held:",
+   "doc_id": "5f973f0783f3",
+   "title": "JUSTICE K. S. PUTTASWAMY (RETD.) v. UNION OF INDIA & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: Uniqueness of NGT vis-a-vis other Tribunals \u2013 The statutory Tribunals are categorized to fall under four subheads;",
-   "doc_id": "40d01ecaa54f",
-   "title": "MUNICIPAL CORPORATION OF GREATER MUMBAI v. ANKITA SINHA & ORS."
+   "q": "Which Supreme Court judgment held: The object of use of electricity may be to produce items for sale, but use or consumption of electricity by them was for their own factory.",
+   "doc_id": "07e19106b502",
+   "title": "BIHAR STATE ELECTRICITY BOARD ETC. v. M/S ICEBERG INDUSTRIES LTD. AND OTHERS ETC."
   },
   {
-   "q": "Which Supreme Court judgment held: It was also held that the land is situated in the midst of well-developed area of the city and is surrounded by several big factories, industrial estate and the housing colonies.",
-   "doc_id": "435ad7d9b8e2",
-   "title": "MALLAPPA DEAD BY L.RS. & ORS. v. THE SPECIAL LAND ACQUISITION OFFICER & ANR."
+   "q": "Which Supreme Court judgment held: In view of the various Supreme Court judgments, there is no confusion with regard to what the seat of arbitration and venue of arbitration mean.",
+   "doc_id": "54b18e192e39",
+   "title": "UNION OF INDIA v. HARDY EXPLORATION AND PRODUCTION (INDIA) INC"
   },
   {
-   "q": "Which Supreme Court judgment held: \u2018Enquiry\u2019 \u2013 Meaning of Expression \u2018Custody\u2019 \u2013 Meaning of \u2013 Distinction from the expression \u2018arrest\u2019.",
-   "doc_id": "0c05fad09009",
-   "title": "TOFAN SINGH v. STATE OF TAMIL NADU"
+   "q": "Which Supreme Court judgment held: The clause relating to fixation of total maintenance charges only specifies the obligation of an allottee to pay such charges and the substantive Agreement specifies again that the maintenance charges would be payable to the maintenance age",
+   "doc_id": "dadd86b753df",
+   "title": "UTPAL TREHAN v. DLF HOME DEVELOPERS LTD."
   },
   {
-   "q": "Which Supreme Court judgment held: It is quite clear that PW-12 and PW-15 were not aware of the identity of the assailants.",
-   "doc_id": "f2f76ea213c9",
-   "title": "SURYAVIR v. STATE OF HARYANA"
+   "q": "Which Supreme Court judgment held: As per the pleadings, there may be admission to the extent of execution of the Lease Agreement, rate of rent and monthly payment but simultaneously the defense taken by the Defendant is also based on ATS-I, II and III.",
+   "doc_id": "659d55a2f078",
+   "title": "KARAN KAPOOR v. MADHURI KUMAR"
   },
   {
-   "q": "Which Supreme Court judgment held: 1.Article 32 of the Constitution provides for a Fundamental Right to approach the Supreme Court for enforcement of the Fundamental Rights.",
-   "doc_id": "981c784ecd7b",
-   "title": "SUNIL KUMAR RAI & ORS. v. THE STATE OF BIHAR & ORS."
+   "q": "Which Supreme Court judgment held: A B C D E F G H projecting or claiming the property in question as untainted property that the offence of s.3 would be complete, is rejected.",
+   "doc_id": "201f36ba00ee",
+   "title": "VIJAY MADANLAL CHOUDHARY & ORS. v. UNION OF INDIA & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: closure of the slaughter house has since been overtaken by subsequent events \u2013 The SPCB has exercised its statutory powers u/s.",
-   "doc_id": "f28867770948",
-   "title": "PANCHAYAT QURESHIAN AND ANOTHER v. STATE OF RAJASTHAN AND OTHERS"
+   "q": "Which Supreme Court judgment held: Section 27(3) of the Arms Act having been declared ultra vires in terms of the judgment of Supreme Court in *State of Punjab the conviction and sentence awarded to the petitioner in relation to the said offence cannot be reckoned in law.",
+   "doc_id": "90c1571e32d2",
+   "title": "RAJAN v. THE HOME SECRETARY, HOME DEPARTMENT OF TAMIL NADU AND ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: are reduced to eight years and both the sentences are to run concurrently \u2013 Penal Code, 1860 \u2013 s.376(2)(g) and s.120-B \u2013 Crime against women.",
-   "doc_id": "e0b6cae5cea9",
-   "title": "THONGAM TARUN SINGH v. THE STATE OF MANIPUR"
+   "q": "Which Supreme Court judgment held: Section 26 (b) of the Act clearly bars filing of civil suit to examine the legality of the order passed by the Prescribed Authority under the Act.",
+   "doc_id": "e43f4676f4ae",
+   "title": "MEG RAJ (DEAD) THR. L.RS. & ORS. v. MANPHOOL(DEAD) THR. L.RS. & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: 2.32 per unit determined as per the agreement \u2013 Thus, for the assessment year under consideration, the assessee was paid at the rate of Rs.",
-   "doc_id": "ee277989622f",
-   "title": "COMMISSIONER OF INCOME TAX v. M/S JINDAL STEEL & POWER LIMITED THROUGH ITS MANAGING DIRECTOR"
+   "q": "Which Supreme Court judgment held: As to who shall be the Appellate Officer, has also been specified in the same provision.",
+   "doc_id": "e5b30f32956e",
+   "title": "LIFE INSURANCE CORPORATION OF v. NANDINI J. SHAH & ORS"
   },
   {
-   "q": "Which Supreme Court judgment held: 1.1 As regards the question regarding the payment of compensation in regard to earlier surrender of land, the appellant cannot introduce the said aspect for the purpose of impugning the notices in question.",
-   "doc_id": "0ace08b47ce4",
-   "title": "MAHANAGAR TELEPHONE NIGAM LTD. (EAST-I) v. THE ASSISTANT COMMISSIONER BIHANMUMBAI MAHANAGARPALIKA AND ORS."
+   "q": "Which Supreme Court judgment held: In case he does not own the tug, he has to provide documents to prove that he has entered into a lease for charter hire of tug(s) for deploying them in the Port Trust during the period of the contract.",
+   "doc_id": "5442dd4a13ed",
+   "title": "GREAT EASTERN SHIPPING CO. LTD. v. STATE OF KARNATAKA & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: deceased was voluntarily making the statement or not and thereafter, recorded her statement.",
-   "doc_id": "95b736b237f9",
-   "title": "MAKHAN SINGH v. THE STATE OF HARYANA"
+   "q": "Which Supreme Court judgment held: The respondents have wrongly interpreted the advertisement to mean that the person should possess both graduate with Psychology as well as L.T./B.T.",
+   "doc_id": "9659862930fa",
+   "title": "ASHISH KUMAR v. THE STATE OF UTTAR PRADESH & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: From the Judgment and Order dated 01.10.2018 of the High Court of Judicature at Patna in MA No.",
-   "doc_id": "330f148ff749",
-   "title": "MAMTA DEVI & ORS. v. THE RELIANCE GENERAL INSURANCE COMPANY LIMITED & ANR"
+   "q": "Which Supreme Court judgment held: The concerned contract contained provisions for liquidated damages for breach of contract, particularly breach of deadlines set in the contract.",
+   "doc_id": "90810b33345a",
+   "title": "WELSPUN SPECIALTY SOLUTIONS LIMITED (FORMERLY KNOWN AS REMI METALS GUJARAT LTD. v. OIL AND NATURAL GAS CORPORATION LTD."
   },
   {
-   "q": "Which Supreme Court judgment held: List of Keywords Injuries sustained due to falling of a roadside tree on the vehicle;",
-   "doc_id": "6947d2969447",
-   "title": "The Commissioner, Bruhat Bangalore Mahanagara Palike v. K.K. Umesh Kumar & Ors."
+   "q": "Which Supreme Court judgment held: Yes \u2013 Section 125 of the CrPC applies to all married women including Muslim married women.",
+   "doc_id": "5c449d5f4950",
+   "title": "Mohd. Abdul Samad v. The State of Telangana & Anr."
   },
   {
-   "q": "Which Supreme Court judgment held: 1.1 The provisions of Section 37(1) under the Act has been amended by Finance (No.2) Act, 1998 by introducing",
-   "doc_id": "b33275302e6b",
-   "title": "THE COMMISSIONER OF INCOME TAX JAIPUR v. PRAKASH CHAND LUNIA (D) THR. LRS. & ANR."
+   "q": "Which Supreme Court judgment held: The High Court ought not to have entertained the writ petition in view of the adequate alternate statutory remedies available to the Respondent.",
+   "doc_id": "d11658689fdf",
+   "title": "AUTHORIZED OFFICER, STATE BANK OF TRAVANCORE AND ANOTHER v. MATHEW K. C."
   },
   {
-   "q": "Which Supreme Court judgment held: all the respondents obtained qualifying marks in written examination, but none of them had secured qualifying aggregate/ consolidated percentage marks \u2013 Thus, the respondents did not secure consolidated qualifying marks (i.e.",
-   "doc_id": "e40f2837a0ae",
-   "title": "HIGH COURT OF HYDERABAD FOR THE STATE OF TELANGANA AND STATE OF ANDHRA PRADESH, THROUGH ITS REGISTRAR GENERAL & ANR. ETC. v. P. MURALI MOHANA REDDY AND ORS. ETC."
+   "q": "Which Supreme Court judgment held: The High Court cannot sit as a Court of Appeal over the findings recorded by a competent administrative authority, nor reappreciate evidence for itself to correct the error of fact, that does not go to the root of jurisdiction.",
+   "doc_id": "8ccfcc3c4ceb",
+   "title": "SANJAY KUMAR JHA v. PRAKASH CHANDRA CHAUDHARY & ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: Supreme Court Reports the candidate\u2019s eligibility to appear in the examination \u2013 Not a case of submission of false certificates of qualifying examination or a false caste certificate \u2013 High Court wrongly set aside the appellant\u2019s appointmen",
-   "doc_id": "76f65695cde6",
-   "title": "Shyam Nandan Mehta v. Santosh Kumar & Ors."
+   "q": "Which Supreme Court judgment held: However, after amendment of the definition of \u201cdividend\u201d, after 31.05.1987, a \u201cshareholder\u201d is a person who is the beneficial owner of shares holding not less than 10% of the voting power of the Company.",
+   "doc_id": "4fe5ba206a96",
+   "title": "NATIONAL TRAVEL SERVICES v. COMMISSIONER OF INCOME TAX, DELHI, VIII"
   },
   {
-   "q": "Which Supreme Court judgment held: Expression \u2018control and supervision \u2013 Meaning of, in the context of contract labour \u2013 Labour laws.",
-   "doc_id": "1f585e8db29d",
-   "title": "BHARAT HEAVY ELECTRICALS LTD. v. MAHENDRA PRASAD JAKHMOLA & ORS."
+   "q": "Which Supreme Court judgment held: This power to legislate with retrospective effect, which vests in every sovereign legislature, is not taken away by a court decision.",
+   "doc_id": "25d832f66eea",
+   "title": "INDEPENDENT SCHOOLS\u2019 FEDERATION OF INDIA (REGD.) v. UNION OF INDIA AND ANOTHER"
   },
   {
-   "q": "Which Supreme Court judgment held: The trial court as well as the High Court has not committed any error in law or on facts, as such, the order is upheld.",
-   "doc_id": "0015deba130b",
-   "title": "KALABHAI HAMIRBHAI KACHHOT v. STATE OF GUJARAT"
+   "q": "Which Supreme Court judgment held: This is because in respect of the sale of an immovable property, worth value which makes the sale deed compulsorily registrable, the genuineness of the denial of title cannot be decided based on presumptions and oral assertations ignoring a",
+   "doc_id": "8a0f30588c2c",
+   "title": "GOPI @ GOVERDHANNATH (D) BY LRS. & ORS. v. SRI BALLABH VYAS"
   },
   {
-   "q": "Which Supreme Court judgment held: 120B IPC is restored \u2013 So far as A-2, A-3 and A-12 are concerned, no further interference is required and their appeals are dismissed.",
-   "doc_id": "a00b1249cbcf",
-   "title": "CENTRAL BUREAU OF INVESTIGATION & ANR v. MOHD. PARVEZ ABDUL KAYUUM ETC"
+   "q": "Which Supreme Court judgment held: A B C D E F G H includes the interchange fee that is retained by the issuing bank) taxable for single service rendered by both the acquiring and issuing bank (respondent) cannot be called upon to pay service tax again as this would result i",
+   "doc_id": "38caca738a87",
+   "title": "COMMISSIONER OF GST AND CENTRAL EXCISE v. M/s CITI BANK N. A."
   },
   {
-   "q": "Which Supreme Court judgment held: conclusion that the case for pre-emptive purchase of suit land as contemplated u/s.",
-   "doc_id": "edc711d74865",
-   "title": "KRISHNA KUMAR RAWAT & ORS. v. UNION OF INDIA & ORS."
+   "q": "Which Supreme Court judgment held: Even if he was denied voluntary retirement, the first respondent did not challenge this decision but resigned.",
+   "doc_id": "65c20eaa216b",
+   "title": "BSES YAMUNA POWER LTD. v. SH. GHANSHYAM CHAND SHARMA & ANR."
   },
   {
-   "q": "Which Supreme Court judgment held: Code of Civil Procedure, 1908 \u2013 Properties not in the possession of co-sharers/coparceners being omitted cannot result in a suit for the partition of the properties which are in their possession being rejected.",
-   "doc_id": "79a7a000a906",
-   "title": "B. R. PATIL v. TULSA Y. SAWKAR & ORS."
+   "q": "Which Supreme Court judgment held: A B C D E F G H or on the receipt of a report about the seizure, order the forest produce so seized, together with all tools, vehicles, boats or article used in the commission of the offence to be confiscated.",
+   "doc_id": "715f44383ab5",
+   "title": "THE STATE OF MADHYA PRADESH v. UDAY SINGH"
   },
   {
-   "q": "Which Supreme Court judgment held: It is not uncommon, like in the present facts, when although the number of accused is more than five at the time of charge- sheeting, but owing to acquittals of some of them over the course of trial, the remaining number of accused falls be",
-   "doc_id": "1302929d267b",
-   "title": "ROHTAS & ANR. v. STATE OF HARYANA"
+   "q": "Which Supreme Court judgment held: A B C D E F G H 1.2 Therefore, at the outset when the scheme applicable to the entire State is made under a common guideline, the alteration of the requirement by prescribing an additional criteria only in respect of one District without su",
+   "doc_id": "9f49f511005c",
+   "title": "NITESH KUMAR PANDEY v. THE STATE OF MADHYA PRADESH AND ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: independent document can also be imported and engrafted in the contract between the parties, by reference to such independent document in the contract, even if there is no specific provision for arbitration.",
-   "doc_id": "62ccfb982a1f",
-   "title": "M/S. ELITE ENGINEERING AND CONSTRUCTION (HYD.) PRIVATE LIMITED REP. BY ITS MANAGING DIRECTOR v. M/S. TEACHTRANS CONSTRUCTION INDIA PRIVATE LIMITED REP. BY ITS MANAGING DIRECTOR"
+   "q": "Which Supreme Court judgment held: Looking to the averments and allegations in the complaint, it is not appreciable at all, how the appellants are alleged to have committed the offence of cheating.",
+   "doc_id": "6979dc2f6e1b",
+   "title": "SHRI SUKHBIR SINGH BADAL v. BALWANT SINGH KHERA AND ORS."
   },
   {
-   "q": "Which Supreme Court judgment held: Section 9 of the Insolvency and Bankruptcy Code, 2016 provides for initiation of corporate insolvency resolution process by operating creditor on the basis of application filed by such a creditor.",
-   "doc_id": "4d4217daa22b",
-   "title": "TRANSMISSION CORPORATION OF ANDHRA PRADESH LIMITED v. EQUIPMENT CONDUCTORS AND CABLES LIMITED"
+   "q": "Which Supreme Court judgment held: Case Law Reference [1989] 1 SCR 612 relied on Para 5 (2018) 10 SCALE 89 relied on Para 5 [1978] 1 SCR 607 relied on Para 5 [1993] 2 SCR 250 distinguished Para 6 CIVIL APPELLATE JURISDICTION:",
+   "doc_id": "263f5eb1259e",
+   "title": "SANJAY JAIN v. NATIONAL AVIATION CO. OF INDIA LTD."
   },
   {
-   "q": "Which Supreme Court judgment held: A B C D E F G H From the Judgment and Order dated 30.06.2016 of the High Court of Kerala at Ernakulam in W.A.",
-   "doc_id": "7b1bc5cc008c",
-   "title": "BIJU K.K. v. COCHIN UNIVERSITY OF SCIENCE AND TECHNOLOGY, KOCHI & ORS."
+   "q": "Which Supreme Court judgment held: A B C D E F G H Singh & Ors., without going into the controversy of physical possession had declared that the acquisition with respect to the said land is deemed to have lapsed as the compensation with respect to the land in question has no",
+   "doc_id": "179f5e99fcae",
+   "title": "THE SECRETARY, THE DEPARTMENT OF LAND AND BUILDING AND ORS. v. ANJEET SINGH (DEAD) THROUGH LRS. AND ANR."
   },
   {
-   "q": "Which Supreme Court judgment held: Lands were acquired between 1984-85 and 1992-93 for Sambalpur-Talcher Rail Link Project.",
-   "doc_id": "83cf54c434a6",
-   "title": "UNION OF INDIA & ORS. v. SHANKAR PRASAD DEEP ETC.ETC."
-  },
-  {
-   "q": "Which Supreme Court judgment held: 2357 of 2024, appellants discharged \u2013 Chargesheet in SLP (Crl.) No.9482/2021 bereft of details and particulars, summoning order quashed.",
-   "doc_id": "08f839578891",
-   "title": "Sharif Ahmed and Another v. State of Uttar Pradesh and Another"
-  },
-  {
-   "q": "Which Supreme Court judgment held: future medical treatment and grant of additional amount for special diet) in addition to the amount already awarded by the High Court \u2013 Insurance company to deposit the enhanced amount with interest @ 7.5% per annum with effect from 29.08.2",
-   "doc_id": "17c2594f2534",
-   "title": "DIVYA v. THE NATIONAL INSURANCE CO. LTD. & ANR"
-  },
-  {
-   "q": "Which Supreme Court judgment held: It is not in dispute that at the time of allotment, the appellant made the upfront payment of Rs.94,500/- and thereafter made payment towards the first three instalments.",
-   "doc_id": "a8f61910ab35",
-   "title": "ANJANA SARAIYA v. THE STATE OF U.P. & ORS."
-  },
-  {
-   "q": "Which Supreme Court judgment held: A B C D E F G H Case Law Reference [2020] 3 SCR 1 followed Para 6, 7 (2014) 3 SCC 183 referred to Para 2, 6 (2019) 10 SCC 229 referred to Para 3, 4, 7 (2015) 17 SCC 1 referred to Para 4 CIVIL APPELLATE JURISDICTION:",
-   "doc_id": "65a1c80f5d3d",
-   "title": "GOVT. OF NCT OF DELHI & ANR v. MANJEET KAUR & ANR."
-  },
-  {
-   "q": "Which Supreme Court judgment held: Plaintiffs and Defendant are entitled to amend the plaint, written statement or file an additional written statement.",
-   "doc_id": "d2b9d9ec9cb0",
-   "title": "GANESH PRASAD v. RAJESHWAR PRASAD AND ORS."
-  },
-  {
-   "q": "Which Supreme Court judgment held: In the present case, after the NCLAT set aside the order of the NCLT initiating the CIRP, the proceedings were remitted back for determining the insolvency resolution costs.",
-   "doc_id": "16ec50dac5b7",
-   "title": "DEVARAJAN RAMAN v. BANK OF INDIA LIMITED"
-  },
-  {
-   "q": "Which Supreme Court judgment held: Indeed, it is much after the period of six months of the notice given by the appellant that the proceeding has been instituted.",
-   "doc_id": "8fcb1478fa39",
-   "title": "MAHESH KUMAR AGARWAL (DEAD) BY LRS v. NARESH CHANDRA & ORS."
+   "q": "Which Supreme Court judgment held: The argument of prejudice was raised by the appellants to the detail but the High Court has failed to deal with the same, to say the least satisfactorily.",
+   "doc_id": "6ccd5a80c44b",
+   "title": "M/S STAR WIRE (INDIA) VIDYUT PVT. LTD. & ANR. v. HARYANA ELECTRICITY REGULATORY COMMISSION"
   }
  ],
  "none": [

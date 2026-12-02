@@ -53,3 +53,66 @@ class LegalReranker:
             reranked_docs.append(original_doc)
 
         return reranked_docs
+
+
+# ----- second stage: multilingual cross-encoder plus legal structure priors ------------------------------
+
+import math
+import os
+import re
+
+LEGAL_MODEL_DIR = Path(__file__).resolve().parents[3] / "data" / "models" / "bge-reranker-v2-m3"
+_STOP = set("the of and for with under what does say which that this section act code any are was were from "
+            "into upon about their there shall when where whom whose have has had its not but can may how why who".split())
+# Judgment parts that state the law and the result carry more than the party header or the arguments.
+ROLE_PRIOR = {"headnote": 0.06, "conclusion": 0.06, "analysis": 0.02, "issues": 0.03,
+              "facts": 0.0, "submissions": -0.05, "header": -0.12}
+
+def _device() -> str:
+    """CUDA when the installed torch can use the GPU (queries embed and rerank several times faster), else CPU."""
+    try:
+        import torch
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    except Exception:
+        return "cpu"
+
+
+_legal_ce = None
+
+
+def _load_legal_ce():
+    global _legal_ce
+    if _legal_ce is None:
+        if os.environ.get("LEGAL_RERANKER", "1") == "0" or not (LEGAL_MODEL_DIR / "model.safetensors").exists():
+            _legal_ce = False
+        else:
+            from sentence_transformers import CrossEncoder
+            _legal_ce = CrossEncoder(str(LEGAL_MODEL_DIR), max_length=384, device=_device())
+    return _legal_ce
+
+
+def _terms(text: str) -> set:
+    return {w for w in re.findall(r"[a-z]{4,}", (text or "").lower()) if w not in _STOP}
+
+
+def legal_rerank(query: str, docs: List[Document], top_k: int = 4) -> List[Document]:
+    """Re-scores the first-stage candidates with the multilingual BGE cross-encoder, then adds legal priors:
+    overlap between the query and the provision's heading / act title, and a prior by judgment part.
+    Sets metadata["legal_score"] in 0..1 (probability-like). Returns docs sorted by it."""
+    ce = _load_legal_ce()
+    if not ce or not docs:
+        return docs[:top_k]
+    passages = []
+    for d in docs:
+        head = d.metadata.get("heading_context") or d.metadata.get("section_title") or ""
+        passages.append((query, (head + chr(10) + d.page_content)[:1800]))
+    logits = ce.predict(passages, show_progress_bar=False, batch_size=8)
+    q_terms = _terms(query)
+    for d, z in zip(docs, logits):
+        p = 1.0 / (1.0 + math.exp(-float(z)))
+        head_terms = _terms(f"{d.metadata.get('section_title') or ''} {d.metadata.get('act_name') or ''}")
+        overlap = len(q_terms & head_terms) / max(1, len(q_terms)) if q_terms else 0.0
+        prior = ROLE_PRIOR.get(d.metadata.get("judgment_role") or "", 0.0)
+        d.metadata["ce_score"] = round(p, 4)
+        d.metadata["legal_score"] = round(min(1.0, max(0.0, p + 0.15 * overlap + prior)), 4)
+    return sorted(docs, key=lambda d: d.metadata["legal_score"], reverse=True)[:top_k]

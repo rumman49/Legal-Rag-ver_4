@@ -28,7 +28,7 @@ for l in open(f, encoding="utf-8"):
             cases[d] = (r["act_title"], r["petitioner"], r["respondent"], r.get("decision_year"))
 out = {"prov_exact": [], "prov_nl": [], "case_name": [], "case_para": [], "none": []}
 good = [(a, s, h) for a, d in secs.items() for s, h in d.items()
-        if 4 < len(h) < 90 and re.fullmatch(r"\d{1,3}[A-Z]?", s)]
+        if 22 < len(h) < 90 and not re.search(r"omitted|repealed|substituted|inserted|section \d|\[|\(", h, re.I) and re.fullmatch(r"\d{1,3}[A-Z]?", s)]
 random.shuffle(good)
 for a, s, h in good[:60]:
     out["prov_exact"].append({"q": f"What does section {s} of the {re.sub(r'[.,]$','',a)} say?", "act": a, "sec": s})
@@ -41,7 +41,8 @@ for d in ids[:50]:
 for d in ids[50:100]:
     h = re.sub(r"\s+", " ", heads[d][0])
     h = re.sub(r"^\[[^\]]*\]\s*[^\n]{0,200}?(?:v\.|vs\.?)[^\n]{0,200}?\n?", "", h)
-    sent = [x for x in re.split(r"(?<=[.;:])\s", h) if 80 < len(x) < 300]
+    sent = [x for x in re.split(r"(?<=[.;:])\s", h) if 80 < len(x) < 300 and x[0].isupper() and len(re.findall(r"[A-Za-z]{3,}", x)) >= 12
+            and not re.search(r"Reports|From the Judgment|Digital|�|CIVIL APPEAL|SLP|No\.\s*\d", x)]
     if sent:
         out["case_para"].append({"q": "Which Supreme Court judgment held: " + sent[0][:240], "doc_id": d, "title": cases[d][0]})
 out["none"] = ["What is the capital of France?", "How do I bake a chocolate cake?", "Who won the 2011 cricket world cup?",
