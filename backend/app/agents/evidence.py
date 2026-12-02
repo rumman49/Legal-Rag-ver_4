@@ -69,6 +69,20 @@ def kind_of(meta: Dict) -> str:
     return "rule" if t in RULE_TYPES else "legislation"
 
 
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def provenance(e: EvidenceItem) -> Dict:
+    """Where a piece of evidence came from, for the claim audit. Built only from corpus metadata."""
+    return {"evidence_id": e.id, "doc_id": e.doc_id, "title": e.title, "provision": e.provision, "kind": e.kind,
+            "pages": [p for p in (e.page_start, e.page_end) if p is not None], "version": e.source_version,
+            "date": e.date, "citation": e.citation, "judgment_part": e.judgment_part, "source_file": e.source_file}
+
+
 def _date(meta: Dict) -> str:
     return str(meta.get("decision_date") or meta.get("issued_date") or meta.get("act_year") or "")
 
@@ -83,6 +97,9 @@ def from_document(doc: Document, eid: str, source_agent: str) -> EvidenceItem:
         status=str(m.get("status") or ""), court=str(m.get("court") or ""), date=_date(m),
         citation=str(m.get("citation") or ""), judgment_part=str(m.get("judgment_role") or ""),
         text=doc.page_content, source_agent=source_agent, verified=True,
+        doc_id=str(m.get("doc_id") or m.get("parent_id") or ""), source_file=str(m.get("document_name") or m.get("source_file") or ""),
+        page_start=_int(m.get("page_start")), page_end=_int(m.get("page_end")),
+        source_version=str(m.get("version") or m.get("decision_date") or m.get("act_year") or ""),
         score=float(score) if isinstance(score, (int, float)) else None,
         meta={k: m.get(k) for k in ("document_type", "section_no", "article_no", "rule_no", "section_title", "parent_act",
                                     "amended_by", "document_name", "source_url", "chunk_id") if m.get(k) is not None})
@@ -100,6 +117,7 @@ class EvidenceStore:
     def __init__(self) -> None:
         self.items: List[EvidenceItem] = []
         self._keys: set = set()
+        self.failures: List = []          # (agent_id, error) for research agents that raised
 
     def add_documents(self, docs: Iterable[Document], source_agent: str, kinds: Optional[set] = None) -> int:
         n = 0

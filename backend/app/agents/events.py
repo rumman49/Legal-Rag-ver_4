@@ -23,9 +23,9 @@ from app.agents.store import state_dir
 
 # agent statuses the UI understands
 STATUSES = {"idle", "queued", "working", "completed", "failed", "waiting", "awaiting_review", "skipped"}
-TERMINAL_RUN = {"completed", "declined", "failed", "error"}      # run-level statuses after which no more events come
+TERMINAL_RUN = {"completed", "declined", "failed", "error", "cancelled"}      # run-level statuses after which no more events come
 WORKFLOW_AGENTS = ["supervisor", "legislation_research", "rules_research", "case_law_research", "legal_analysis",
-                   "opposing_counsel", "citation_checker", "compliance", "explainer"]
+                   "opposing_counsel", "citation_checker", "compliance", "scribe", "explainer"]
 MAX_RUNS_IN_MEMORY = 60
 _lock = threading.RLock()
 
@@ -39,6 +39,9 @@ class RunLog:
         self.started = time.time()
         self.ended: Optional[float] = None
         self.last_status: Dict[str, str] = {}      # agent_id -> last status (to close out untouched agents)
+        self.kind = "production"           # production | benchmark | test: history views show production by default
+        self.owner = ""                    # short hash of whoever started the run (browser/chat id); "" = unknown
+        self.cancel = threading.Event()    # set by request_cancel(); the pipeline stops at its next checkpoint
 
     @property
     def finished(self) -> bool:
@@ -46,7 +49,7 @@ class RunLog:
 
     def summary(self) -> Dict[str, Any]:
         return {"run_id": self.run_id, "question": self.question[:300], "status": self.status, "started": self.started,
-                "ended": self.ended, "events": len(self.events)}
+                "ended": self.ended, "events": len(self.events), "kind": self.kind}
 
 
 _runs: "OrderedDict[str, RunLog]" = OrderedDict()
@@ -74,8 +77,8 @@ def _apply_run_status(run: RunLog, ev: Dict[str, Any]) -> None:
         run.status = "running"
     elif t == "run_awaiting_review":
         run.status = "awaiting_review"
-    elif t in ("run_completed", "run_failed"):
-        run.status = ev["data"].get("run_status") or ("failed" if t == "run_failed" else "completed")
+    elif t in ("run_completed", "run_failed", "run_cancelled"):
+        run.status = ev["data"].get("run_status") or {"run_failed": "failed", "run_cancelled": "cancelled"}.get(t, "completed")
         run.ended = ev["timestamp"]
 
 
@@ -105,6 +108,8 @@ def get_run(run_id: str) -> Optional[RunLog]:
             if ev["event_type"] == "run_started" and not run.question:
                 run.question = ev["data"].get("question", "")
                 run.started = ev["timestamp"]
+                run.kind = ev["data"].get("run_kind") or "production"
+                run.owner = ev["data"].get("owner") or ""
             _apply_run_status(run, ev)
     except (OSError, ValueError, KeyError):
         return None
@@ -115,10 +120,13 @@ def get_run(run_id: str) -> Optional[RunLog]:
     return run
 
 
-def start_run(run_id: str, question: str) -> RunLog:
+def start_run(run_id: str, question: str, kind: str = "production", owner: str = "") -> RunLog:
     with _lock:
         run = _runs.get(run_id) or RunLog(run_id, question)
         run.question = run.question or question
+        if kind != "production" or not run.events:
+            run.kind = kind
+        run.owner = run.owner or owner
         _runs[run_id] = run
         while len(_runs) > MAX_RUNS_IN_MEMORY:
             _runs.popitem(last=False)
@@ -148,6 +156,21 @@ def emit(run_id: str, agent_id: str, event_type: str, status: str, task: str = "
         return ev
 
 
+def request_cancel(run_id: str) -> bool:
+    """Asks a running pipeline to stop at its next checkpoint (stage boundary or generated token)."""
+    run = get_run(run_id)
+    if not run or run.finished:
+        return False
+    run.cancel.set()
+    return True
+
+
+def is_cancelled(run_id: str) -> bool:
+    with _lock:
+        run = _runs.get(run_id)
+    return bool(run and run.cancel.is_set())
+
+
 def close_out(run_id: str, run_status: str, note: str = "", keep: tuple = ()) -> None:
     """End of run: agents that never started are reported as skipped (so the UI never shows them as pending)."""
     run = get_run(run_id)
@@ -166,17 +189,22 @@ def events_after(run_id: str, after: int = 0) -> List[Dict[str, Any]]:
         return run.events[after:]
 
 
-def list_runs(limit: int = 30) -> List[Dict[str, Any]]:
+def list_runs(limit: int = 30, kind: Optional[str] = "production", owner: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Run history, newest first. `kind=None` lists every kind; benchmark and test runs never appear in the default view."""
     seen: Dict[str, Dict[str, Any]] = {}
     with _lock:
         for r in _runs.values():
             seen[r.run_id] = r.summary()
     d = state_dir() / "runs"
     if d.exists():
-        files = sorted(d.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:limit]
+        files = sorted(d.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:limit * 4]
         for f in files:
             if f.stem not in seen:
                 r = get_run(f.stem)
                 if r:
                     seen[r.run_id] = r.summary()
-    return sorted(seen.values(), key=lambda s: s["started"], reverse=True)[:limit]
+    rows = [s for s in seen.values() if kind is None or s.get("kind", "production") == kind]
+    if owner:
+        owners = {r.run_id: r.owner for r in _runs.values()}
+        rows = [s for s in rows if owners.get(s["run_id"], "") in ("", owner)]
+    return sorted(rows, key=lambda s: s["started"], reverse=True)[:limit]

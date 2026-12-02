@@ -270,7 +270,8 @@ class PipelineTests(unittest.TestCase):
             review.decide(t.id, "Adv. Test Reviewer", "reject")         # a decision is final
 
     def test_opposing_counsel_revision_one_cycle(self):
-        opp = {"objections": [{"issue": "Check the proviso", "severity": "medium", "evidence_ids": ["E1", "E77"]}]}
+        opp = {"objections": [{"issue": "Check the proviso", "severity": "medium", "evidence_ids": ["E1", "E77"],
+                               "quote": "shall be punished with death or imprisonment for life, and shall also be liable to fine"}]}
         llm = script(GOOD, opposing=opp)
         r = run_multi_agent("What does the Bharatiya Nyaya Sanhita say about murder and punishment?",
                             retriever=FakeRetriever([doc(MURDER)]), llm_fn=llm)

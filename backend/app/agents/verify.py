@@ -73,12 +73,47 @@ def durations(s: str) -> set:
     return {f"{_WORDNUM.get(n.lower(), '1' if n.lower() == 'one' else n)} {u.lower().rstrip('s')}" for n, u in _DUR.findall(s or "")}
 
 
+_SUBJECT = re.compile(r"\b([A-Z][a-z]{2,}(?:\s+[A-Z][a-z.]+){1,3})\s+(?:observed|held|ruled|laid down|stated|noted|said|reasoned|concluded)\b")
+_NOT_A_CASE = {"court", "tribunal", "bench", "parliament", "legislature", "government", "judge", "justice", "committee", "commission",
+               "supreme", "high", "apex", "constitution", "state", "union", "authority", "magistrate"}
+_GENERIC_Q = {"suprem", "court", "judgm", "held", "hold", "case", "cases", "law", "legal", "india", "indian", "what", "does", "expla",
+              "about", "state", "union", "matte", "under", "which", "decis", "decid", "says", "tell", "said", "explain"}
+
+
+def _case_identity_problems(claim: Claim, evidence: List[EvidenceItem]) -> List[str]:
+    """A claim that names a person or case as the author of a holding ("Arnesh Kumar observed ...") must rest on a judgment whose
+    own title carries that name; a later judgment that merely quotes it is not that case."""
+    judg = [e for e in evidence if e.kind == "judgment"]
+    if not judg:
+        return []
+    out = []
+    for m in _SUBJECT.finditer(claim.text):
+        toks = re.findall(r"[a-z]{3,}", m.group(1).lower())
+        if not toks or any(t in _NOT_A_CASE for t in toks):
+            continue
+        if not any(all(t in e.title.lower() for t in toks) for e in judg):
+            out.append(f"'{m.group(1)}' is named as the source of a holding but the cited judgment is "
+                       f"{'; '.join(sorted({e.title for e in judg}))[:140]}")
+    return out
+
+
+def _relevance_problem(claim: Claim, question: str, cited: List[EvidenceItem]) -> Optional[str]:
+    """Support is not relevance: a judgment paragraph can be quoted accurately and still not answer the question asked.
+    Judgment-based claims must share at least one distinctive term with the question."""
+    if not question or not any(e.kind == "judgment" for e in cited):
+        return None
+    qw = _content_words(question) - _GENERIC_Q
+    if len(qw) < 2:
+        return None
+    return None if qw & _content_words(claim.text) else "claim does not address the question (shares no distinctive term with it)"
+
+
 def _attribution_problems(claim: Claim, evidence: List[EvidenceItem]) -> List[str]:
     """A provision named WITH its act ("section 406 BNS", "Article 19 of the Constitution") must exist in that act in the
     evidence: either as an evidence provision of that act, or quoted inside that act's evidence text (cross-reference).
     An IPC section can therefore never pass as a BNS section, nor the reverse."""
     from app.rag.legal_refs import extract_references
-    out: List[str] = []
+    out: List[str] = _case_identity_problems(claim, evidence)
     for r in extract_references(claim.text):
         needle = (r.get("act_needle") or "").lower()
         num = str(r.get("section_no") or r.get("article_no") or "")
@@ -118,15 +153,19 @@ def _provkey(e: EvidenceItem):
     return tuple(str(e.meta.get(k) or "") for k in ("section_no", "article_no", "rule_no"))
 
 
-def check_claim(claim: Claim, ev: Dict[str, EvidenceItem], pool: Optional[List[EvidenceItem]] = None) -> ClaimVerdict:
+def check_claim(claim: Claim, ev: Dict[str, EvidenceItem], pool: Optional[List[EvidenceItem]] = None,
+                question: str = "") -> ClaimVerdict:
     """Auditable verdict. Hard failures (identifiers, judgment-part misuse) reject. Support is then established by,
     in order: a verbatim/fuzzy quote; paraphrase coverage of the cited evidence; pooled coverage across the cited
     evidence plus the other verified evidence. Weak support is `needs_check`, never silently approved."""
     reasons: List[str] = []
 
     def verdict(status, basis=(), cov=0.0, ids=None):
-        return ClaimVerdict(claim=claim, supported=status == "verified", reasons=reasons, status=status,
-                            basis=list(basis), coverage=round(cov, 2), evidence_ids=list(ids or []))
+        from app.agents.evidence import provenance
+        used_ids = list(ids or [])
+        return ClaimVerdict(claim=claim, claim_id=claim.claim_id, supported=status == "verified", reasons=reasons, status=status,
+                            basis=list(basis), coverage=round(cov, 2), evidence_ids=used_ids,
+                            sources=[provenance(ev[i]) for i in dict.fromkeys(used_ids) if i in ev])
 
     if len(claim.text.split()) < 3:
         reasons.append("claim is empty")
@@ -170,6 +209,10 @@ def check_claim(claim: Claim, ev: Dict[str, EvidenceItem], pool: Optional[List[E
     if neg_claim - neg_ev:
         reasons.append(f"claim is negated ({sorted(neg_claim - neg_ev)}) but the cited evidence is not")
         return verdict("needs_check", ["negation"], cov)
+    off_topic = _relevance_problem(claim, question, cited)
+    if off_topic:
+        reasons.append(off_topic)
+        return verdict("needs_check", ["off-topic"], cov)
     if not quote_ok and len(norm(claim.quote)) >= MIN_QUOTE_WORDS:
         reasons.append("supplied quote not found in the cited evidence; claim supported by paraphrase coverage only")
     if quote_ok:
@@ -192,12 +235,12 @@ def check_claim(claim: Claim, ev: Dict[str, EvidenceItem], pool: Optional[List[E
     return verdict("rejected", cov=cov)
 
 
-def verify_claims(claims: List[Claim], evidence: List[EvidenceItem]) -> Tuple[List[ClaimVerdict], List[ClaimVerdict]]:
+def verify_claims(claims: List[Claim], evidence: List[EvidenceItem], question: str = "") -> Tuple[List[ClaimVerdict], List[ClaimVerdict]]:
     """-> (verified, not_verified). `not_verified` holds rejected AND needs_check verdicts; read `.status`."""
     ev = {e.id: e for e in evidence}
     ok, bad = [], []
     for c in claims:
-        v = check_claim(c, ev, evidence)
+        v = check_claim(c, ev, evidence, question)
         (ok if v.supported else bad).append(v)
     return ok, bad
 

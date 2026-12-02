@@ -95,6 +95,13 @@ def supervisor_plan(question: str, ctx: RunContext, use_llm: bool = True) -> Dic
         agents = ["legislation_research"] + (["case_law_research"] if plan["wants_case_law"] else [])
         plan["sub_questions"] = [question]
     plan["agents"] = [a for a in agents if registry.get_agent(a).enabled]
+    plan["why"] = [f"legislation research: always (the law is the evidence base)"] + \
+                  (["rules research: the question mentions rules, regulations or notifications"] if "rules_research" in plan["agents"] else []) + \
+                  (["case-law research: the question asks for judgments or names a case/landmark topic"] if "case_law_research" in plan["agents"] else []) + \
+                  (["issue spotting by the supervisor model: a situation-style or multi-part question"] if plan["planner"] == "llm" else [])
+    # Nexus call budget for the stages after planning: analysis + counter-argument + one revision. An exact provision lookup
+    # needs only analysis (plus one spare for a retry).
+    plan["budget"] = {"max_llm_calls": 2 if plan["exact_ref"] else 3, "deadline_s": 240}
     ctx.step("supervisor", "ok", (time.time() - t0) * 1000, planner=plan["planner"], plan=plan["agents"])
     return plan
 
@@ -219,6 +226,7 @@ def run_research(question: str, plan: Dict[str, Any], retriever, ctx: RunContext
         for job, docs, err, ms in pool.map(work, jobs):
             results[job] = (docs, err)
             ctx.step(job[0], "error" if err else "ok", ms, found=len(docs), error=err)
+    store.failures = [(job[0], err) for job, (docs, err) in results.items() if err]     # surfaced to compliance, never silent
     order = {a: i for i, a in enumerate(ALL_RESEARCH)}
     for job in sorted(results, key=lambda j: order[j[0]]):
         docs, _ = results[job]

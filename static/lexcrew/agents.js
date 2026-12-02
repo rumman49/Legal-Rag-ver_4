@@ -11,7 +11,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Room ids are the backend's agent ids (app/agents/registry.py), plus "user" (the asker) and "human_review" (the lawyer).
 const COLORS = {                  // bright jewel tones, shown on dark graphite (at least 4.5:1)
   user: 0x4aa8ff, supervisor: 0xe5e7eb, legislation_research: 0x34d399, rules_research: 0xf472b6, case_law_research: 0x2fd3e0,
-  legal_analysis: 0xfb923c, opposing_counsel: 0xf87171, citation_checker: 0xa3e635, compliance: 0xc084fc, explainer: 0x818cf8,
+  legal_analysis: 0xfb923c, opposing_counsel: 0xf87171, citation_checker: 0xa3e635, compliance: 0xc084fc, scribe: 0x38bdf8, explainer: 0x818cf8,
   human_review: 0xfacc15,
 };
 // [name on the name tag, job]; the ids stay the server's. The server's roster (/api/agents/roster) supplies the model.
@@ -19,7 +19,7 @@ const NAMES = {
   user: ["You", "asks the question"], supervisor: ["Nexus", "Supervisor"], legislation_research: ["LexScan", "Legislation Researcher"],
   rules_research: ["RuleTrace", "Rules Researcher"], case_law_research: ["CaseTrace", "Case Law Researcher"],
   legal_analysis: ["Insight", "Legal Analysis"], opposing_counsel: ["Counterpoint", "Opposing Counsel"],
-  citation_checker: ["CiteProof", "Citation Checker"], compliance: ["RiskShield", "Compliance"], explainer: ["Outline", "Explainer"],
+  citation_checker: ["CiteProof", "Citation Checker"], compliance: ["RiskShield", "Compliance"], scribe: ["Scribe", "Final Answer Writer"], explainer: ["Outline", "Explainer"],
   human_review: ["Lawyer Review", "Human Lawyer"],
 };
 function rename(info) {
@@ -28,8 +28,8 @@ function rename(info) {
 }
 // places around the supervisor, in the order the work flows (degrees; 90 is nearest the camera)
 const ANGLES = {
-  user: 90, legislation_research: 126, rules_research: 162, case_law_research: 198, legal_analysis: 234,
-  opposing_counsel: 270, citation_checker: 306, compliance: 342, explainer: 18, human_review: 54,
+  user: 90, legislation_research: 122.7, rules_research: 155.5, case_law_research: 188.2, legal_analysis: 220.9,
+  opposing_counsel: 253.6, citation_checker: 286.4, compliance: 319.1, scribe: 351.8, explainer: 24.5, human_review: 57.3,
 };
 const css = id => "#" + COLORS[id].toString(16).padStart(6, "0");
 const WHITE = new THREE.Color(0xffffff), STEEL = 0x9a9ea3;
@@ -553,6 +553,14 @@ function applyEvent(ev, animate) {
     bubble(people.user, d.question || "", live);
     face(people.user);
   }
+  if (type === "answer_token") {                                      // the answer being written, token by token (real model output)
+    person.phase = "generating";
+    person.status = "working";
+    person.working = true;
+    person.activity = "writing the answer: " + ((d.offset || 0) + (d.text || "").length) + " characters";
+    paintRoster();
+    return;
+  }
   if (type === "model_token") {                                       // real generation progress: roster only, no log line
     person.phase = "generating";
     person.activity = d.tokens_generated + " tokens generated";
@@ -594,11 +602,11 @@ function applyEvent(ev, animate) {
   write(person, null, d.error ? `${ev.task_summary}: ${d.error}` : text, meta, ev.status === "failed" ? "failed" : "");
   bubble(person, d.error || d.output_summary || ev.task_summary, live);
   if (type === "run_awaiting_review") { setState("Held for a human lawyer's decision."); showResult(); }
-  if (type === "run_completed" || type === "run_failed") {
+  if (type === "run_completed" || type === "run_failed" || type === "run_cancelled") {
     state.finished = true;
     settleUnreached();
     if (type === "run_completed" && d.run_status !== "declined") fly(person, people.user, live);
-    setState(type === "run_failed" ? "Run failed." : d.run_status === "declined"
+    setState(type === "run_cancelled" ? "Run cancelled." : type === "run_failed" ? "Run failed." : d.run_status === "declined"
       ? "Run finished: the question was declined (no supporting law found)." : `Run finished in ${seconds(ev.duration || 0)}.`);
     showResult();
   }

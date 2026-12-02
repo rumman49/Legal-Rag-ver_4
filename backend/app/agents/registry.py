@@ -36,7 +36,13 @@ PROMPTS = {
         "conditions, contradictions between authorities, repealed or state-specific law, claims that overstate the "
         "quote. Raise only objections you can tie to the supplied evidence or to a gap in it; mark severity "
         '"high" only if a claim is probably wrong or misleading. Output JSON: {"objections": [{"issue": "...", '
-        '"severity": "low|medium|high", "evidence_ids": ["E2"]}]} (empty list if none). ' + COMMON_RULES),
+        '"severity": "low|medium|high", "evidence_ids": ["E2"], "quote": "words copied word-for-word from that evidence (at least 6 words) that show the problem"}]} (empty list if none). An objection without a verbatim quote is ignored, so raise only objections you can quote. ' + COMMON_RULES),
+    "scribe": (
+        "You are Scribe, the final answer writer of an Indian legal research team. You receive VERIFIED statements, each with "
+        "its [E#] evidence tag, and write the answer to the question in the requested style. Use ONLY those statements: do not "
+        "add facts, numbers, sections, cases, advice or qualifications of your own, and keep every statement's [E#] tag next "
+        "to the words that rely on it. Keep every section number, year, duration and Act name exactly as given. The system adds "
+        "the 'Important' notes and the disclaimer itself, so do not write them. Output plain Markdown text, not JSON."),
     "explainer": (
         "You are a plain-language explainer for non-lawyers. Rewrite the VERIFIED answer simply in the requested "
         "language (English, Hindi in Devanagari, or Hinglish in Roman script). Keep every section number, number, "
@@ -66,6 +72,8 @@ DEFAULT_AGENTS: List[Dict[str, Any]] = [
          kind="deterministic", speciality="quote matching, claim-to-evidence mapping", locked=True),
     dict(id="compliance", name="Compliance", role="Risk flags and mandatory human-review triage",
          kind="deterministic", speciality="legal risk, missing evidence, human review", locked=True),
+    dict(id="scribe", name="Scribe", role="Writes the final answer in the chosen style from verified claims", kind="llm",
+         speciality="answer composition and style", system_prompt=PROMPTS["scribe"], max_tokens=700),
     dict(id="explainer", name="Explainer", role="Simple English / Hindi / Hinglish", kind="llm",
          speciality="plain-language translation of verified answers", system_prompt=PROMPTS["explainer"],
          max_tokens=700, output_schema=S.ExplainerOutput.model_json_schema()),

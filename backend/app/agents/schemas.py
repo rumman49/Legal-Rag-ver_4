@@ -20,6 +20,11 @@ class EvidenceItem(BaseModel):
     text: str = Field(default="", repr=False)
     source_agent: str = ""
     verified: bool = True            # False for anything that did not come from the corpus (external agents)
+    doc_id: str = ""                 # corpus document id (stable across the run)
+    source_file: str = ""
+    page_start: Optional[int] = None
+    page_end: Optional[int] = None
+    source_version: str = ""         # Act year / decision date / amendment version as recorded by the corpus
     score: Optional[float] = None
     meta: Dict[str, Any] = Field(default_factory=dict, repr=False)
 
@@ -28,11 +33,14 @@ class EvidenceItem(BaseModel):
 
 
 class Claim(BaseModel):
+    claim_id: str = ""               # assigned by the orchestrator (C1, C2, ...); kept unchanged to the final audit
     text: str
     evidence_ids: List[str] = Field(default_factory=list)
     quote: str = ""                  # verbatim words from the cited evidence that support the claim
+    confidence: str = ""             # the model's own estimate (high/medium/low): informational, never used to verify
+    uncertainty: str = ""            # what the model says it is unsure of
 
-    @field_validator("text", "quote", mode="before")
+    @field_validator("text", "quote", "claim_id", "confidence", "uncertainty", mode="before")
     @classmethod
     def _s(cls, v):
         return "" if v is None else str(v).strip()
@@ -47,6 +55,8 @@ class Objection(BaseModel):
     issue: str
     severity: Literal["low", "medium", "high"] = "low"
     evidence_ids: List[str] = Field(default_factory=list)
+    quote: str = ""                  # words copied from the cited evidence that show the problem; without a verifiable
+                                     # quote an objection is downgraded to "low" and can never hold an answer
 
 
 class OpposingOutput(BaseModel):
@@ -67,8 +77,10 @@ class ClaimVerdict(BaseModel):
     `supported` is True only for verified. `basis` says HOW it was verified (quote / paraphrase / multi-source);
     `reasons` says why it was rejected or flagged; `evidence_ids` are the ids that actually carried the support."""
     claim: Claim
+    claim_id: str = ""
     supported: bool
     reasons: List[str] = Field(default_factory=list)
+    sources: List[Dict[str, Any]] = Field(default_factory=list)     # provenance of every evidence item that supports the claim
     status: Literal["verified", "needs_check", "rejected"] = "rejected"
     basis: List[str] = Field(default_factory=list)
     evidence_ids: List[str] = Field(default_factory=list)

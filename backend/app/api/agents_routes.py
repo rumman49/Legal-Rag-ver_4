@@ -39,6 +39,9 @@ class AskAgentsRequest(BaseModel):
     languages: Optional[List[str]] = None
     explain: Optional[bool] = None
     use_external: bool = False
+    style: Optional[str] = None          # short | detailed | long | simple | structured (None: legacy bullet list)
+    scribe: bool = False                 # let the Scribe agent write and stream the answer body
+    request_id: Optional[str] = None     # idempotency key: a retried POST returns the same run
 
 
 @router.post("/ask")
@@ -72,12 +75,34 @@ def start_run(req: AskAgentsRequest):
     q = (req.query or req.question or "").strip()
     if not q:
         raise HTTPException(status_code=400, detail="Query string cannot be empty.")
-    return {"run_id": runner.submit(q, languages=req.languages, explain=req.explain, use_external=req.use_external)}
+    run_id, created = runner.submit_ex(q, languages=req.languages, explain=req.explain, use_external=req.use_external,
+                                       style=req.style, scribe=req.scribe, request_id=req.request_id)
+    return {"run_id": run_id, "created": created}
 
 
 @router.get("/runs")
-def list_runs(limit: int = 30):
-    return events.list_runs(min(max(limit, 1), 100))
+def list_runs(request: Request, limit: int = 30, kind: str = "production"):
+    """Run history. Production runs by default; benchmark/test runs only with kind=benchmark|test|all. The list shows other
+    people's questions, so it is limited to localhost unless AGENT_ADMIN_TOKEN is set and sent (a run's own id stays
+    sufficient to open that run)."""
+    require_admin(request)
+    return events.list_runs(min(max(limit, 1), 100), None if kind == "all" else kind)
+
+
+@router.post("/runs/{run_id}/cancel")
+def cancel_run(run_id: str, request: Request):
+    """Stops a running run at its next checkpoint. The run ends as `cancelled` and its events stay in the history."""
+    require_admin(request)
+    if not events.get_run(run_id):
+        raise HTTPException(status_code=404, detail="Unknown run")
+    return {"run_id": run_id, "cancelling": runner.cancel(run_id)}
+
+
+@router.get("/cache/stats")
+def cache_stats(request: Request):
+    require_admin(request)
+    from app.agents import answer_cache
+    return answer_cache.get_stats()
 
 
 @router.get("/runs/{run_id}")

@@ -5,10 +5,10 @@ from typing import Any, Dict, List, Optional
 
 from app.agents import registry
 from app.agents.evidence import EvidenceStore, format_for_prompt
-from app.agents.llm import RunContext, call_agent
+from app.agents.llm import RunContext, call_agent, stream_text
 from app.agents.schemas import (AnalysisOutput, Claim, ClaimVerdict, EvidenceItem, ExplainerOutput, Objection,
                                 OpposingOutput)
-from app.agents.verify import numbers
+from app.agents.verify import match_quote, numbers
 
 PROMPT_ITEMS = 4
 LANG_NAME = {"english": "simple English", "hindi": "simple Hindi (Devanagari script)",
@@ -28,7 +28,7 @@ def run_analysis(ctx: RunContext, question: str, store: EvidenceStore, prior: Op
                  f"{json.dumps([o.model_dump() for o in objections or []], ensure_ascii=False)}\n"
                  "Revise the draft: remove or correct claims the objections show to be wrong, add a caveat for valid "
                  "gaps, keep every quote verbatim from the evidence. Return the full revised JSON.")
-    out, _ = call_agent(ctx, "legal_analysis", user, AnalysisOutput)
+    out, _ = call_agent(ctx, "legal_analysis", user, AnalysisOutput, essential=prior is None)   # the first analysis is never budget-limited
     return out
 
 
@@ -41,10 +41,19 @@ def run_opposing(ctx: RunContext, question: str, store: EvidenceStore, claims: L
     out, _ = call_agent(ctx, "opposing_counsel", user, OpposingOutput)
     if not out:
         return []
-    valid = {e.id for e in store.items}
-    # An objection may only point at evidence that exists; unknown ids are dropped, not trusted.
-    return [Objection(issue=o.issue[:400], severity=o.severity, evidence_ids=[i for i in o.evidence_ids if i in valid])
-            for o in out.objections if o.issue.strip()][:6]
+    by = {e.id: e for e in store.items}
+    result = []
+    # An objection may only point at evidence that exists (unknown ids are dropped, not trusted) AND must quote the evidence it
+    # relies on. Without a quote that matches the cited text, the objection is kept as a low-severity note: it cannot hold an answer.
+    for o in out.objections:
+        if not o.issue.strip():
+            continue
+        ids = [i for i in o.evidence_ids if i in by]
+        pool = [by[i] for i in ids] or list(by.values())
+        backed = bool(o.quote.strip()) and any(match_quote(o.quote, e.text)[0] for e in pool)
+        result.append(Objection(issue=(o.issue if backed else "(no verifiable evidence quote) " + o.issue)[:400],
+                                severity=o.severity if backed else "low", evidence_ids=ids, quote=o.quote if backed else ""))
+    return result[:6]
 
 
 def compose_answer(verified: List[ClaimVerdict], notes: List[str]) -> str:
@@ -74,6 +83,20 @@ def run_explainer(ctx: RunContext, answer: str, language: str) -> Optional[str]:
             return text
         user += "\nYour explanation added numbers or evidence tags that are not in the verified answer. Use only those."
     return None
+
+
+def run_scribe(ctx: RunContext, question: str, verified: List[ClaimVerdict], notes: List[str], style: str):
+    """Scribe: the model writes the answer body from VERIFIED statements and its tokens are streamed as they are produced.
+    Returns (text, reason): text is the accepted draft, or None with the reason it was refused (the caller then uses the
+    deterministic composition and tells the viewers to discard the streamed draft)."""
+    from app.agents.answer_style import scribe_ok, scribe_user_prompt
+    if not registry.get_agent("scribe").enabled or not verified:
+        return None, "scribe disabled or nothing verified"
+    text = stream_text(ctx, "scribe", registry.get_agent("scribe").system_prompt, scribe_user_prompt(question, verified, style))
+    if text is None:
+        return None, "the writing model produced no usable output"
+    ok, why = scribe_ok(text, verified, notes)
+    return (text, "") if ok else (None, why)
 
 
 # ---- Compliance (deterministic) -----------------------------------------------------------------------------------

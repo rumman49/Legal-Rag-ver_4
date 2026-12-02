@@ -70,6 +70,7 @@
             <button type="button" data-style="detailed">Detailed</button>
             <button type="button" data-style="long">Long</button>
             <button type="button" data-style="simple">Simple English</button>
+            <button type="button" data-style="structured">Structured</button>
           </div>
           <span class="spacer"></span>
           <select class="chip optional" id="engine" aria-label="AI model"><option value="ollama">Ollama (local)</option><option value="groq">Groq</option><option value="gemini">Gemini</option></select>
@@ -182,7 +183,7 @@ function watch(body, id, chatId) {
 
 
 // the backend's answer and the sources it was built from (text only, never HTML)
-const STYLES = { short: "Short", detailed: "Detailed", long: "Long", simple: "Simple English" };
+const STYLES = { short: "Short", detailed: "Detailed", long: "Long", simple: "Simple English", structured: "Structured" };
 
 function compactReply(data) {
   return { q: data.q || "", style: data.style || "detailed", text: data.text || "", citations: (data.citations || []).slice(0, 8).map(c => ({
@@ -360,16 +361,18 @@ async function send(text, style) {
 
   try {
     const provider = $("engine").value;
-    const response = await fetch("/api/ask/stream", {
+    const requestId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());   // a retried POST maps to the same run
+    const post = () => fetch("/api/ask/stream", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: text, session_id: chat.id, provider, model: provider, style }),
+      body: JSON.stringify({ query: text, session_id: chat.id, provider, model: provider, style, request_id: requestId }),
     });
+    let response = await post();
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
       throw new Error(typeof data.detail === "string" && data.detail ? data.detail : `the server answered ${response.status}`);
     }
-    // the answer is drawn while it is written; the checked final text then replaces it
-    let raw = "", timer = 0, last = null;
+    // the answer is drawn while the Scribe agent writes it; the checked final text then replaces it
+    let raw = "", timer = 0, last = null, runId = null, lastSeq = 0, cached = false;
     const paint = () => {
       timer = 0;
       const clean = raw.replace(/<think>[\s\S]*?(<\/think>|$)/gi, "");
@@ -378,29 +381,46 @@ async function send(text, style) {
       body.replaceChildren(formatAnswer(clean));
       if (near) toBottom();
     };
-    const reader = response.body.getReader(), decoder = new TextDecoder();
-    let buffer = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const events = buffer.split("\n\n");
-      buffer = events.pop();
-      for (const chunk of events) {
-        const line = chunk.split("\n").find(l => l.startsWith("data: "));
-        if (!line) continue;
-        const ev = JSON.parse(line.slice(6));
-        if (ev.type === "run") {
-          const link = el("a", "link", "Watch this run live in 3D ↗");
+    const handle = ev => {
+      if (ev.seq != null) { if (ev.seq <= lastSeq) return; lastSeq = ev.seq; }       // reconnect overlap: each event once
+      if (ev.type === "run") {
+        runId = ev.run_id; cached = !!ev.cached;
+        if (!body.querySelector("a.runlink")) {
+          const link = el("a", "link runlink", ev.cached ? "Cached answer: replay the run that produced it ↗" : "Watch this run live in 3D ↗");
           link.href = ev.url; link.target = "agents-3d"; link.style.display = "block";
           working.after(link);
-          try { new BroadcastChannel("lexcrew-runs").postMessage({ run_id: ev.run_id }); } catch {}
         }
-        else if (ev.type === "status") { if (!raw) working.textContent = ev.text; }
-        else if (ev.type === "token") { raw += ev.text; if (!timer) timer = setTimeout(paint, 60); }
-        else if (ev.type === "reset") { raw = ""; body.replaceChildren(working); }
-        else if (ev.type === "final" || ev.type === "error") last = ev;
+        if (!ev.cached && !ev.resumed) { try { new BroadcastChannel("lexcrew-runs").postMessage({ run_id: ev.run_id }); } catch {} }
       }
+      else if (ev.type === "status") { if (!raw) working.textContent = ev.text; }
+      else if (ev.type === "token") { raw += ev.text; if (!timer) timer = setTimeout(paint, 60); }
+      else if (ev.type === "reset") { raw = ""; body.replaceChildren(working); }
+      else if (ev.type === "final" || ev.type === "error") last = ev;
+    };
+    const drain = async resp => {
+      const reader = resp.body.getReader(), decoder = new TextDecoder();
+      let buffer = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split("\n\n");
+        buffer = events.pop();
+        for (const chunk of events) {
+          const line = chunk.split("\n").find(l => l.startsWith("data: "));
+          if (line) handle(JSON.parse(line.slice(6)));
+        }
+      }
+    };
+    for (let attempt = 0; ; attempt++) {
+      try { await drain(response); } catch { /* connection dropped: resume below */ }
+      if (last || !runId || attempt >= 5) break;
+      // the run keeps going on the server: ask for what we missed instead of starting another execution
+      await new Promise(r => setTimeout(r, 1000 * (attempt + 1)));
+      try {
+        response = await fetch(`/api/ask/stream/${encodeURIComponent(runId)}?after=${lastSeq}&session_id=${encodeURIComponent(chat.id)}&style=${style}`);
+        if (!response.ok) break;
+      } catch { continue; }
     }
     clearTimeout(timer);
     if (!last) throw new Error("the answer stopped early");

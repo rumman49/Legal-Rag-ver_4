@@ -8,7 +8,7 @@ import logging
 import os
 import threading
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from app.agents import events
 from app.agents.store import state_dir
@@ -41,22 +41,54 @@ def run_error(run_id: str) -> Optional[str]:
     return _errors.get(run_id)
 
 
-def submit(question: str, languages: Optional[List[str]] = None, explain: Optional[bool] = None,
-           use_external: bool = False) -> str:
-    from app.agents.orchestrator import run_multi_agent
-    run_id = uuid.uuid4().hex[:12]
-    events.start_run(run_id, question)
+_lock = threading.Lock()
+_active: Dict[str, str] = {}                  # dedupe key -> run_id while that run is still executing
+_by_request: Dict[str, str] = {}              # client request id -> run_id (a retried POST returns the same run)
+RUN_TIMEOUT_S = float(os.environ.get("AGENT_RUN_TIMEOUT_S", "900"))     # hard wall-clock cap per run
+
+
+def _dedupe_key(question: str, style: Optional[str], owner: str) -> str:
+    return f"{owner}|{style or ''}|{' '.join((question or '').lower().split())}"
+
+
+def cancel(run_id: str) -> bool:
+    """Stops a run at its next checkpoint (a stage boundary or the next generated token)."""
+    return events.request_cancel(run_id)
+
+
+def submit_ex(question: str, languages: Optional[List[str]] = None, explain: Optional[bool] = None,
+              use_external: bool = False, *, style: Optional[str] = None, scribe: bool = False, kind: str = "production",
+              owner: str = "", request_id: Optional[str] = None) -> Tuple[str, bool]:
+    """Starts a run in the background and returns (run_id, created). A retry with the same `request_id`, or the same
+    question/style/owner while that run is still executing, returns the EXISTING run instead of starting another."""
+    from app.agents import orchestrator
+    key = _dedupe_key(question, style, owner)
+    with _lock:
+        if request_id and request_id in _by_request:
+            return _by_request[request_id], False
+        if kind == "production" and key in _active:
+            return _active[key], False
+        run_id = uuid.uuid4().hex[:12]
+        _active[key] = run_id
+        if request_id:
+            _by_request[request_id] = run_id
+            while len(_by_request) > 500:
+                _by_request.pop(next(iter(_by_request)))
+    events.start_run(run_id, question, kind=kind, owner=owner)
     got = _sem.acquire(blocking=False)
     if not got:
         events.emit(run_id, "supervisor", "run_queued", "queued", "Waiting for a free execution slot",
                     question=question[:500])
+    timer = threading.Timer(RUN_TIMEOUT_S, lambda: events.request_cancel(run_id))
+    timer.daemon = True
 
     def work():
         try:
             if not got:
                 _sem.acquire()
-            result = run_multi_agent(question, languages=languages, explain=explain, use_external=use_external,
-                                     run_id=run_id)
+            timer.start()
+            result = orchestrator.run_multi_agent(question, languages=languages, explain=explain, use_external=use_external,
+                                                  run_id=run_id, style=style, scribe=scribe, kind=kind, owner=owner)
             _results[run_id] = result
             while len(_results) > 50:
                 _results.pop(next(iter(_results)))
@@ -69,7 +101,16 @@ def submit(question: str, languages: Optional[List[str]] = None, explain: Option
             logger.exception("agent run %s failed", run_id)         # run_failed was already emitted
             _errors[run_id] = "the agent run crashed"
         finally:
+            timer.cancel()
+            with _lock:
+                if _active.get(key) == run_id:
+                    del _active[key]
             _sem.release()
 
     threading.Thread(target=work, name=f"agent-run-{run_id}", daemon=True).start()
-    return run_id
+    return run_id, True
+
+
+def submit(question: str, languages: Optional[List[str]] = None, explain: Optional[bool] = None,
+           use_external: bool = False, **kw) -> str:
+    return submit_ex(question, languages, explain, use_external, **kw)[0]

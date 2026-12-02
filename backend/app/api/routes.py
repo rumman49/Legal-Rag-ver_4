@@ -62,7 +62,8 @@ class AskRequest(BaseModel):
     model_name: Optional[str] = None
     model: Optional[str] = None
     history: Optional[List[Any]] = None
-    style: Optional[str] = "detailed"      # short | detailed | long | simple
+    style: Optional[str] = "detailed"      # short | detailed | long | simple | structured (structured: agent path only)
+    request_id: Optional[str] = None       # idempotency key: a retried request returns the same run
 
 
 class SessionCreateRequest(BaseModel):
@@ -255,12 +256,105 @@ def ask_stream(req: AskRequest):
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "Connection": "keep-alive"})
 
 
+_persisted: "OrderedDict[str, str]" = OrderedDict()      # run_id -> session_id: a resumed stream never saves the answer twice
+
+
+def _owner(req) -> str:
+    import hashlib
+    return hashlib.sha1((req.session_id or "").encode()).hexdigest()[:10] if req.session_id else ""
+
+
+def _agent_style(req_style, fallback: str) -> str:
+    from app.agents.answer_style import STYLES
+    v = (req_style or "").lower()
+    return v if v in STYLES else fallback
+
+
+def _forward(put, run_id: str, seq: int, wait_result: bool = True):
+    """Forwards a run's REAL events to the chat in one protocol: agent | token | reset | status (each with the run's `seq`,
+    so a client that reconnects asks for `after=<last seq>` and never sees a duplicate). Returns (result, last_seq)."""
+    from app.agents import events as agent_events, runner
+    while True:
+        batch = agent_events.events_after(run_id, seq)
+        for ev in batch:
+            seq = ev["seq"]
+            t = ev["event_type"]
+            if t == "answer_token":
+                put({"type": "token", "run_id": run_id, "seq": seq, "text": ev["data"].get("text", ""),
+                     "offset": ev["data"].get("offset")})
+                continue
+            if t == "answer_reset":
+                put({"type": "reset", "run_id": run_id, "seq": seq})
+            put({"type": "agent", "run_id": run_id, "seq": seq, "agent_id": ev["agent_id"], "agent_name": ev["agent_name"],
+                 "event_type": t, "status": ev["status"], "text": ev.get("message") or "",
+                 "source_count": ev.get("source_count"), "duration": ev.get("duration")})
+            if t not in ("model_token", "handoff", "answer_reset") and ev.get("message"):
+                put({"type": "status", "text": f"{ev['agent_name']}: {ev['message']}"})
+        result = runner.peek_result(run_id)
+        if result is not None and not batch:
+            return result, seq
+        if result is None:
+            run = agent_events.get_run(run_id)
+            if runner.run_error(run_id) or (run and run.finished and not batch):
+                return None, seq
+            if not wait_result:
+                return None, seq
+        time.sleep(0.12)
+
+
+def _finish_chat(put, db, run_id: str, result, user_query: str, style: str, provider: str, session_id, cached_meta=None):
+    """Turns a run's result into the chat's final message and saves the exchange once."""
+    from app.rag.rag_pipeline import ensure_structure
+    if result is None:
+        put({"type": "error", "text": "The agent run failed. See server logs.", "run_id": run_id})
+        return
+    if result.get("status") == "cancelled":
+        put({"type": "error", "text": "This run was cancelled.", "run_id": run_id})
+        return
+    answer = result.get("answer") or ""
+    if style == "simple" and result.get("status") == "answered":
+        answer = (result.get("simple_explanation") or {}).get("english") or answer
+    elif result.get("status") == "answered" and "## " not in answer:
+        lang = "hindi" if re.search(r"[\u0900-\u097F]", user_query) else "english"
+        try:
+            answer = ensure_structure(answer, lang, style if style in ("short", "detailed", "long") else "detailed")
+        except Exception:
+            pass
+    payload = {"answer": answer, "citations": result.get("citations") or [], "provider": provider, "run_id": run_id,
+               "run_status": result.get("status"), "style": style, "verification": None,
+               "scribe_used_model_text": (result.get("scribe") or {}).get("used_model_text")}
+    if cached_meta:
+        payload.update(cached_meta)
+    if run_id in _persisted and not cached_meta:
+        payload["session_id"] = _persisted[run_id]
+    else:
+        payload["session_id"] = _persist(db, session_id, user_query, payload, provider)
+        if not cached_meta:
+            _persisted[run_id] = payload["session_id"]
+            while len(_persisted) > 200:
+                _persisted.popitem(last=False)
+    put({"type": "final", **payload})
+
+
 def _chat_via_agents(q, db, req, user_query, history, provider, style) -> bool:
     """The chat answer IS the multi-agent run: one run_id, one execution. The run is started in the background
-    (app.agents.runner) and every event it really emits is forwarded to the chat as a status line, while the 3D room
-    subscribes to the very same run_id. Returns False only if the run could not be started (caller falls back)."""
-    from app.agents import events as agent_events, runner
-    from app.rag.rag_pipeline import ensure_structure
+    (app.agents.runner) and every event it really emits is forwarded to the chat, while the 3D room subscribes to the very
+    same run_id. A repeated question served from the safe cache starts NO run and shows no fake agent activity.
+    Returns False only if the run could not be started (caller falls back)."""
+    from app.agents import answer_cache, runner
+    agent_style = _agent_style(req.style, style)
+    lang = "hindi" if re.search(r"[\u0900-\u097F]", user_query) else "english"
+    if not history:
+        hit = answer_cache.lookup(user_query, agent_style, lang)
+        if hit:
+            q.put({"type": "run", "run_id": hit["run_id"], "cached": True, "url": f"/agents?run={hit['run_id']}"})
+            payload = dict(hit["payload"])
+            payload.update(cached=True, cached_from_run=hit["run_id"], cached_at=hit["time"],
+                           cache_note="Served from the answer cache: no agents ran for this request. The run that produced "
+                                      "it can be replayed from the run history.")
+            payload["session_id"] = _persist(db, req.session_id, user_query, payload, provider)
+            q.put({"type": "final", **payload})
+            return True
     question = user_query
     if history:
         try:
@@ -268,43 +362,71 @@ def _chat_via_agents(q, db, req, user_query, history, provider, style) -> bool:
         except Exception:
             question = user_query
     try:
-        run_id = runner.submit(question)
+        run_id, created = runner.submit_ex(question, style=agent_style, scribe=True, owner=_owner(req),
+                                           request_id=getattr(req, "request_id", None))
     except Exception:
         logger.exception("could not start the agent run; using the plain pipeline")
         return False
-    q.put({"type": "run", "run_id": run_id, "url": f"/agents?run={run_id}"})
-    seq, last_beat = 0, time.time()
-    while True:
-        for ev in agent_events.events_after(run_id, seq):
-            seq = ev["seq"]
-            q.put({"type": "agent", "run_id": run_id, "seq": seq, "agent_id": ev["agent_id"], "agent_name": ev["agent_name"],
-                   "event_type": ev["event_type"], "status": ev["status"], "text": ev.get("message") or "",
-                   "source_count": ev.get("source_count"), "duration": ev.get("duration")})
-            if ev["event_type"] not in ("model_token", "handoff") and ev.get("message"):
-                q.put({"type": "status", "text": f"{ev['agent_name']}: {ev['message']}"})
-        result = runner.peek_result(run_id)
-        if result is not None:
-            for ev in agent_events.events_after(run_id, seq):          # events emitted just before the result
-                seq = ev["seq"]
-                q.put({"type": "agent", "run_id": run_id, "seq": seq, "agent_id": ev["agent_id"], "agent_name": ev["agent_name"],
-                       "event_type": ev["event_type"], "status": ev["status"], "text": ev.get("message") or ""})
-            break
-        if runner.run_error(run_id):
-            q.put({"type": "error", "text": "The agent run failed. See server logs.", "run_id": run_id})
-            return True
-        time.sleep(0.15)
-    lang = "hindi" if re.search(r"[ऀ-ॿ]", user_query) else "english"
-    answer = result.get("answer") or ""
-    if result.get("status") == "answered":
-        try:
-            answer = ensure_structure(answer, lang, style)
-        except Exception:
-            pass
-    payload = {"answer": answer, "citations": result.get("citations") or [], "provider": provider, "run_id": run_id,
-               "run_status": result.get("status"), "verification": None}
-    payload["session_id"] = _persist(db, req.session_id, user_query, payload, provider)
-    q.put({"type": "final", **payload})
+    q.put({"type": "run", "run_id": run_id, "created": created, "url": f"/agents?run={run_id}"})
+    result, _ = _forward(q.put, run_id, 0)
+    _finish_chat(q.put, db, run_id, result, user_query, agent_style, provider, req.session_id)
+    if not history and result and result.get("status") == "answered":
+        answer_cache.store(user_query, agent_style, run_id, {
+            "answer": result.get("answer"), "citations": result.get("citations") or [], "provider": provider,
+            "run_id": run_id, "run_status": "answered", "style": agent_style, "verification": None}, lang)
     return True
+
+
+def _sse_response(target):
+    q: "queue.Queue" = queue.Queue()
+
+    def work():
+        db = SessionLocal()
+        try:
+            target(q, db)
+        except Exception:
+            logger.exception("stream failed")
+            q.put({"type": "error", "text": "The question could not be processed. See server logs."})
+        finally:
+            db.close()
+            q.put(None)
+
+    threading.Thread(target=work, name="ask-resume", daemon=True).start()
+
+    def gen():
+        yield ": open\n\n"
+        while True:
+            try:
+                item = q.get(timeout=15)
+            except queue.Empty:
+                yield ": keep-alive\n\n"
+                continue
+            if item is None:
+                return
+            yield _sse(item)
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "Connection": "keep-alive"})
+
+
+@router.get("/ask/stream/{run_id}")
+def resume_stream(run_id: str, after: int = 0, session_id: Optional[str] = None, style: str = "detailed"):
+    """Reconnect to a chat answer that is still running (or finished): replays every event after `after` in the chat
+    protocol and then the final answer. It never starts a new execution."""
+    from app.agents import events as agent_events
+    run = agent_events.get_run(run_id)
+    if not run:
+        raise HTTPException(status_code=404, detail="Unknown run")
+    question = run.question
+
+    def target(qq, db):
+        from app.agents import runner
+        qq.put({"type": "run", "run_id": run_id, "resumed": True, "url": f"/agents?run={run_id}"})
+        result, _ = _forward(qq.put, run_id, max(after, 0))
+        _finish_chat(qq.put, db, run_id, result, question, _agent_style(style, "detailed"),
+                     settings.DEFAULT_LLM_PROVIDER or "ollama", session_id)
+
+    return _sse_response(target)
 
 
 def _persist(db, session_id, question, payload, provider):
