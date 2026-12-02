@@ -1,27 +1,29 @@
 """Statutory retrieval: exact provision lookup, vector + BM25 fusion (reciprocal rank), FlashRank rerank.
 
 Routing:
-- A section/article named together with its act is answered only from that provision. The read-only
-  Chroma SQLite lookup is exact and fast. If the act is not in the corpus (e.g. BNSS), the transition
+- A section/article named together with its act is answered only from that provision. The in-memory
+  corpus store lookup is exact and fast. If the act is not in the corpus (e.g. BNSS), the transition
   mapping gives the old-law equivalent (e.g. CrPC 154). If nothing matches, nothing is returned.
   Other acts are never substituted, since that is how wrong-statute answers happen.
 - A section/article named without an act is a candidate boost, not a pin: the reranker decides.
 - Everything else goes through vector + BM25 fused by reciprocal rank (RRF), restricted to any strongly
   named act, then reranked.
 
-ChromaDB writes stay in vectorstore.add_texts(); this module only reads the SQLite file.
+Chunk text and metadata come from the corpus store (rag/corpus_store.py); Chroma supplies vector
+search. ChromaDB writes stay in vectorstore.add_texts().
 """
 import logging
-import sqlite3
-from pathlib import Path
+import re
 from typing import Dict, List, Optional
 
 from langchain_core.documents import Document
 
 from app.core.config import settings
-from app.core.corpus_service import find_chroma_sqlite_path
 from app.rag.bm25_index import get_bm25_index, reset_bm25_index
+from app.rag.corpus_store import get_corpus_store, reset_corpus_store
 from app.rag.legal_refs import extract_references, strong_acts
+from app.rag.query_filters import QueryFilters, describe, make_predicate, parse_filters
+from app.rag.strategies import expand_legal_terms
 from app.rag.reranker import get_shared_reranker
 
 logger = logging.getLogger(__name__)
@@ -30,7 +32,49 @@ RRF_K = 60            # standard reciprocal-rank-fusion constant
 CANDIDATE_POOL = 40   # per-retriever candidates before fusion
 RERANK_POOL = 30      # fused candidates passed to the reranker
 EXACT_POOL_CAP = 12   # cap on unpinned exact hits so they cannot crowd out semantic candidates
+CONSENSUS_DEPTH = 10  # vector and BM25 must both rank a provision in their top N ...
+CONSENSUS_KEEP = 3    # ... for it to survive a below-threshold rerank (at most this many)
 NEW_LAW_CODES = {"BNS", "BNSS", "BSA"}
+
+
+_CASE_V = re.compile(r"([A-Z][\w.'&-]*(?: [\w.'&-]+){0,5}?) (?:v\.?|vs\.?|versus) ([A-Z][\w.'&-]*(?: [\w.'&-]+){0,5})")
+_PARTY_STOP = {"union", "india", "state", "others", "other", "ors", "anr", "and", "the", "of", "another", "through",
+               "summarise", "summarize", "what", "did", "court", "supreme", "high", "hold", "held", "about", "case",
+               "explain", "tell", "judgment", "ruling"}
+
+
+def _case_name_matches(query: str, docs: List[Document]) -> bool:
+    """A query that names a case ("A v. B") is answered only if a retrieved judgment's title shares a party name.
+
+    Otherwise the nearest judgments on a similar topic would be presented as the case asked about.
+    """
+    m = _CASE_V.search(query)
+    if not m:
+        return True
+    sides = []
+    for side in (m.group(1), m.group(2)):
+        toks = {t for t in re.findall(r"[a-z]{4,}", side.lower()) if t not in _PARTY_STOP}
+        if toks:
+            sides.append(toks)
+    if not sides:
+        return True
+    titles = " ".join((d.metadata.get("act_name") or "").lower() for d in docs)
+    # Every side that has a distinctive name must match: "State of Kerala" alone does not make a case.
+    return all(any(t in titles for t in toks) for toks in sides)
+
+
+JUDGMENT_MIN_SCORE = 0.3  # minimum rerank score for a judgment to be shown
+WEAK_FILTERED_SCORE = 0.5  # below this top rerank score, filtered results are retried without type filters
+
+
+def _top_score(docs: List[Document]) -> float:
+    return max((float(d.metadata.get('rerank_score') or 0.0) for d in docs), default=0.0)
+
+
+def _judgments_only(predicate):
+    def pred(meta: Dict) -> bool:
+        return meta.get("document_type") == "judgment" and (predicate is None or predicate(meta))
+    return pred
 
 
 def provision_key(meta: Dict) -> str:
@@ -59,17 +103,13 @@ def dedupe_provisions(docs: List[Document]) -> List[Document]:
     return [best[k] for k in order]
 
 
-def _open_chroma_sqlite(path: Path) -> sqlite3.Connection:
-    """Opens Chroma's SQLite file strictly read-only."""
-    return sqlite3.connect(f"file:{path.as_posix()}?mode=ro&immutable=1", uri=True, timeout=3.0)
-
-
 def reset_retrieval_caches() -> None:
-    """Call after ingesting documents so the BM25 index is rebuilt from the updated corpus."""
+    """Call after ingesting documents so the corpus store and BM25 index are rebuilt."""
+    reset_corpus_store()
     reset_bm25_index()
 
 
-def query_exact_provisions_sqlite(
+def query_exact_provisions(
     section_no: Optional[str] = None,
     article_no: Optional[str] = None,
     rule_no: Optional[str] = None,
@@ -77,57 +117,15 @@ def query_exact_provisions_sqlite(
     act_needle: Optional[str] = None,
     limit: int = 12,
 ) -> List[Document]:
-    """Exact provision lookup in Chroma's SQLite metadata. Parent (full-text) chunks come first."""
-    path = find_chroma_sqlite_path()
-    if not path:
-        return []
-
-    criteria = [
-        ("section_no", section_no), ("article_no", article_no),
-        ("rule_no", rule_no), ("regulation_no", regulation_no),
-    ]
-    criteria = [(k, str(v)) for k, v in criteria if v]
-    if not criteria:
-        return []
-
-    docs: List[Document] = []
+    """Exact provision lookup. Each result is a whole provision (its chunks merged)."""
     try:
-        conn = _open_chroma_sqlite(path)
-        try:
-            cur = conn.cursor()
-            chunk_ids: List[int] = []
-            for key, val in criteria:
-                if act_needle:
-                    cur.execute(
-                        """SELECT e1.id FROM embedding_metadata e1
-                           JOIN embedding_metadata e2 ON e2.id = e1.id
-                           WHERE e1.key = ? AND e1.string_value = ?
-                             AND e2.key = 'act_name' AND e2.string_value LIKE ?
-                           LIMIT ?""",
-                        (key, val, f"%{act_needle}%", limit),
-                    )
-                else:
-                    cur.execute(
-                        "SELECT id FROM embedding_metadata WHERE key = ? AND string_value = ? LIMIT ?",
-                        (key, val, limit),
-                    )
-                chunk_ids.extend(r[0] for r in cur.fetchall())
-
-            for chunk_id in dict.fromkeys(chunk_ids):
-                meta = dict(cur.execute(
-                    "SELECT key, string_value FROM embedding_metadata WHERE id = ?", (chunk_id,)
-                ).fetchall())
-                text = meta.pop("chroma:document", "")
-                if text:
-                    docs.append(Document(page_content=text, metadata=meta))
-        finally:
-            conn.close()
+        return get_corpus_store().find_provisions(
+            act_needle=act_needle, limit=limit, section_no=section_no, article_no=article_no,
+            rule_no=rule_no, regulation_no=regulation_no,
+        )
     except Exception as e:
         logger.warning(f"Exact provision lookup failed: {e}")
         return []
-
-    docs.sort(key=lambda d: d.metadata.get("chunk_type") != "parent")  # stable: parents first
-    return docs
 
 
 class LegalHybridRetriever:
@@ -139,28 +137,100 @@ class LegalHybridRetriever:
         self.k = k
         self.reranker = get_shared_reranker()
 
-    def retrieve(self, query: str, top_k: int = 4) -> List[Document]:
+    def retrieve(self, query: str, top_k: int = 4, filters: Optional[QueryFilters] = None) -> List[Document]:
+        """`filters` defaults to the ones parsed from the query (state, type, court, years, repealed).
+
+        Parsed filters are a guess, so if they leave nothing (e.g. "judgments on bail" before any
+        judgments are indexed) the search is retried with only the jurisdiction and repeal filters.
+        Filters passed in explicitly (agent tools) are applied as given.
+        """
+        if filters is not None:
+            return self._retrieve(query, top_k, filters)
+        filters = parse_filters(query)
+        if not filters.is_empty():
+            logger.info(f"Query filters: {describe(filters)}")
+        docs = self._retrieve(query, top_k, filters)
+        typed = bool(filters.document_types or filters.court_levels or filters.year_from or filters.year_to)
+        if typed and (not docs or _top_score(docs) < WEAK_FILTERED_SCORE):
+            # "Rules" or "court" in a lay question is a guess at the document type ("POCSO Rules 2020" is
+            # asked about a judgment too). If the filtered results are empty or weak, search again without
+            # the type/court/year filters and keep whichever result set matches the question better.
+            relaxed = QueryFilters(jurisdictions=filters.jurisdictions, include_repealed=filters.include_repealed)
+            logger.info("Weak or no results under the parsed filters; retrying with jurisdiction/repeal filters only.")
+            alt = self._retrieve(query, top_k, relaxed)
+            if alt and (not docs or _top_score(alt) > _top_score(docs)):
+                docs = alt
+        return docs
+
+    def _retrieve(self, query: str, top_k: int, filters: QueryFilters) -> List[Document]:
+        docs = self._retrieve_inner(query, top_k, filters)
+        if docs and not _case_name_matches(query, docs):
+            logger.info("Query names a case that is not among the retrieved judgments; declining.")
+            return []
+        if docs and _CASE_V.search(query):
+            docs = self._add_case_summary(docs, top_k)
+        return docs
+
+    def _add_case_summary(self, docs: List[Document], top_k: int) -> List[Document]:
+        """For a question about a named case, make sure the judgment's conclusion and headnote are in the
+        context: chunk-level retrieval can return only incidental passages of a very long judgment."""
+        lead = docs[0]
+        if lead.metadata.get("document_type") != "judgment":
+            return docs
+        have = {d.metadata.get("chunk_id") for d in docs}
+        extra = [d for d in get_corpus_store().judgment_parts(lead.metadata.get("act_name") or "")
+                 if d.metadata.get("chunk_id") not in have]
+        for d in extra:
+            d.metadata["rerank_score"] = lead.metadata.get("rerank_score")
+        return (docs + extra)[: top_k + len(extra)]
+
+    def _retrieve_inner(self, query: str, top_k: int, filters: QueryFilters) -> List[Document]:
+        predicate = make_predicate(filters)
         refs = extract_references(query)
         pinned, pool = self._exact_candidates(query, refs)
 
-        if any(r.get("act_needle") for r in refs):
+        named_refs = [r for r in refs if r.get("act_needle")]
+        if named_refs:
             # The user named a provision and its act: answer from that provision or nothing.
             if pinned:
                 return dedupe_provisions(pinned)[:top_k]
-            logger.info(f"No provision found for named reference(s) {[r['raw'] for r in refs]}; declining.")
-            return []
+            store = get_corpus_store()
+            all_indexed = all(store.has_act(r["act_needle"]) for r in named_refs)
+            if all_indexed and all(r["type"] in ("rule", "regulation") for r in named_refs):
+                # Some acts' schedules (e.g. the CPC's First Schedule of Orders and Rules) were ingested
+                # without rule numbers, so search within the named act. _hybrid restricts results to that
+                # act, so no other statute is substituted.
+                logger.info(f"No numbered match for {[r['raw'] for r in refs]}; searching within the named act.")
+                docs = self._hybrid(query, top_k, pool, predicate)
+                if docs:
+                    return docs
+            elif all_indexed:
+                # The act is indexed but has no such provision: never answer from another act or from memory.
+                logger.info(f"No provision found for named reference(s) {[r['raw'] for r in refs]}; declining.")
+                return []
+            # The statute's own text is not available (act not indexed, or only a schedule without rule
+            # numbers). Judgments that discuss the provision can still answer; no other statute is substituted.
+            logger.info(f"Statute text for {[r['raw'] for r in refs]} unavailable; searching judgments.")
+            return self._hybrid(query, top_k, [], _judgments_only(predicate), restrict_act=False)
 
-        docs = self._hybrid(query, top_k, pool)
+        docs = self._hybrid(query, top_k, pool, predicate)
 
-        # A bare "Article 44" / "section 103" with no act: keep only results with that number,
-        # so unrelated semantic neighbours are not shown as citations. Falls back if none match.
-        numbers = {str(r.get("section_no") or r.get("article_no")) for r in refs
-                   if not r.get("act_needle") and (r.get("section_no") or r.get("article_no"))}
-        if numbers:
+        # A bare "Article 44" / "section 103" with no act: keep only results with that number, so
+        # unrelated semantic neighbours are not shown as citations. Articles match only articles:
+        # "Article 21" must never be answered with some act's section 21.
+        bare = [r for r in refs if not r.get("act_needle")]
+        sections = {str(r["section_no"]) for r in bare if r.get("section_no")}
+        articles = {str(r["article_no"]) for r in bare if r.get("article_no")}
+        if sections or articles:
             matched = [d for d in docs
-                       if str(d.metadata.get("section_no") or d.metadata.get("article_no") or "") in numbers]
+                       if str(d.metadata.get("section_no") or "") in sections
+                       or str(d.metadata.get("article_no") or "") in articles]
             if matched:
                 docs = matched
+            elif articles and not sections:
+                # No indexed article with that number (the Constitution is not in this corpus).
+                logger.info(f"No article(s) {sorted(articles)} in the corpus; declining.")
+                return []
         return docs
 
     # ----- exact / structured candidates -------------------------------------------------------
@@ -176,7 +246,7 @@ class LegalHybridRetriever:
                 continue
             needle = ref.get("act_needle")
             if needle:
-                found = query_exact_provisions_sqlite(act_needle=needle, **kwargs)
+                found = query_exact_provisions(act_needle=needle, **kwargs)
                 if not found and ref["type"] == "section":
                     found = self._mapped_old_law(ref)
                 for d in found:
@@ -184,16 +254,16 @@ class LegalHybridRetriever:
                     d.metadata["rerank_score"] = 0.99
                 pinned.extend(found)
             else:
-                pool.extend(query_exact_provisions_sqlite(**kwargs, limit=6))
+                pool.extend(query_exact_provisions(**kwargs, limit=6))
 
         # Offense-catalog bridge for plain-language crime queries ("murder", "cheating"): boost only.
         try:
             from app.rag.law_mapping_service import get_law_mapping_service
             for om in get_law_mapping_service().match_offense_catalog(query):
                 for sec in om.get("new_sections", [])[:2]:
-                    pool.extend(query_exact_provisions_sqlite(section_no=sec, act_needle=om["new_act"], limit=2))
+                    pool.extend(query_exact_provisions(section_no=sec, act_needle=om["new_act"], limit=2))
                 for sec in om.get("old_sections", [])[:1]:
-                    pool.extend(query_exact_provisions_sqlite(section_no=sec, act_needle=om["old_act"], limit=2))
+                    pool.extend(query_exact_provisions(section_no=sec, act_needle=om["old_act"], limit=2))
         except Exception as e:
             logger.warning(f"Offense catalog lookup error: {e}")
 
@@ -230,15 +300,28 @@ class LegalHybridRetriever:
         if not old_acts or not row.get("from_section"):
             return []
         logger.info(f"{code} {ref['section_no']} not indexed; using old-law {old_acts[0].code} {row['from_section']}.")
-        return query_exact_provisions_sqlite(section_no=str(row["from_section"]), act_needle=old_acts[0].needle)
+        return query_exact_provisions(section_no=str(row["from_section"]), act_needle=old_acts[0].needle)
 
     # ----- semantic hybrid ----------------------------------------------------------------------
 
-    def _hybrid(self, query: str, top_k: int, pool: List[Document]) -> List[Document]:
-        vector_docs = self.vectorstore.similarity_search(query, k=CANDIDATE_POOL)
+    def _hybrid(self, query: str, top_k: int, pool: List[Document], predicate=None,
+                restrict_act: bool = True) -> List[Document]:
+        store = get_corpus_store()
+        if predicate is not None:
+            pool = [d for d in pool if predicate(d.metadata)]
+        vector_docs = store.vector_search(query, k=CANDIDATE_POOL, predicate=predicate)
 
-        bm25 = get_bm25_index(self.vectorstore)
-        bm25_docs = [bm25.docs[i] for i, _ in bm25.search(query, k=CANDIDATE_POOL)]
+        # Devanagari queries: the corpus text is English, so BM25 only matches the few bilingual
+        # notifications, and the English reranker scores Hindi at random. The multilingual embedding
+        # ranks these well on its own, so use its order.
+        devanagari = any("ऀ" <= ch <= "ॿ" for ch in query)
+        if devanagari:
+            bm25_docs = []
+        else:
+            bm25 = get_bm25_index()
+            # Lay terms get their statutory phrasing added ("cheque bounce" -> "dishonour of cheque").
+            bm25_query = expand_legal_terms(query)
+            bm25_docs = [bm25.docs[i] for i, _ in bm25.search(bm25_query, k=CANDIDATE_POOL, predicate=predicate)]
 
         fused: Dict[str, float] = {}
         rep: Dict[str, Document] = {}
@@ -254,7 +337,7 @@ class LegalHybridRetriever:
 
         candidates = [rep[k] for k in sorted(fused, key=fused.get, reverse=True)]
 
-        named = strong_acts(query)
+        named = strong_acts(query) if restrict_act else []
         if named:
             needles = [a.needle.lower() for a in named]
             candidates = [
@@ -268,10 +351,42 @@ class LegalHybridRetriever:
         # Copies, so reranker metadata writes never leak into the shared BM25 documents.
         pool_docs = [Document(page_content=d.page_content, metadata=dict(d.metadata))
                      for d in candidates[:RERANK_POOL]]
-        ranked = self.reranker.rerank(query, pool_docs, top_k=top_k)
-        # The reranker is an English cross-encoder: it scores Devanagari queries near zero even when
-        # the results are right, so the cutoff applies only to queries that are not in Devanagari.
-        if any("ऀ" <= ch <= "ॿ" for ch in query):
-            return ranked
-        # Drop weak matches so off-topic questions reach the "no provisions found" decline path.
-        return [d for d in ranked if (d.metadata.get("rerank_score") or 0.0) >= settings.RETRIEVAL_MIN_SCORE]
+        if devanagari:
+            ranked = pool_docs[:top_k]
+        else:
+            # The cross-encoder scores statutory wording; lay questions get their legal phrasing appended.
+            ranked = self.reranker.rerank(expand_legal_terms(query), pool_docs, top_k=top_k)
+            # Drop weak matches so off-topic questions reach the "no provisions found" decline path.
+            strong = [d for d in ranked if (d.metadata.get("rerank_score") or 0.0) >= settings.RETRIEVAL_MIN_SCORE]
+            if not strong:
+                # Consensus fallback: a provision that BOTH vector search and keyword search independently put
+                # in their top 10 is relevant even when the cross-encoder under-scores a lay question
+                # ("my cheque bounced"). Off-topic questions rarely produce such agreement, so the decline
+                # gate still holds for them.
+                agree = ({provision_key(d.metadata) for d in vector_docs[:CONSENSUS_DEPTH]}
+                         & {provision_key(d.metadata) for d in bm25_docs[:CONSENSUS_DEPTH]})
+                strong = [d for d in ranked if provision_key(d.metadata) in agree][:CONSENSUS_KEEP]
+                if strong:
+                    logger.info(f"Reranker below threshold; kept {len(strong)} provisions both retrievers agree on.")
+            # Judgments are long and generic ("State of ... v. ..."), so a weak score on one is usually an
+            # unrelated question that happens to share vocabulary; they must clear a higher bar.
+            strong = [d for d in strong if d.metadata.get("document_type") != "judgment"
+                      or (d.metadata.get("rerank_score") or 0.0) >= JUDGMENT_MIN_SCORE]
+            ranked = strong
+        # Ranking ran on the best-matching chunk; the LLM gets the whole provision it belongs to.
+        # merged() copies the chunk's metadata, so rerank scores carry over.
+        return [store.merged(d) for d in ranked]
+
+    # ----- single-signal searches used by agent strategies ---------------------------------------
+
+    def semantic_search(self, text: str, top_k: int = 5, filters: Optional[QueryFilters] = None,
+                        as_passage: bool = False, rerank_query: Optional[str] = None) -> List[Document]:
+        """Vector-only search. HyDE passes a hypothetical provision with as_passage=True and reranks the
+        hits against the real question (rerank_query), since the hypothetical text is only a search key."""
+        store = get_corpus_store()
+        docs = store.vector_search(text, k=CANDIDATE_POOL, predicate=make_predicate(filters), as_passage=as_passage)
+        docs = dedupe_provisions(docs)[:RERANK_POOL]
+        if rerank_query and docs:
+            pool = [Document(page_content=d.page_content, metadata=dict(d.metadata)) for d in docs]
+            docs = self.reranker.rerank(rerank_query, pool, top_k=top_k)
+        return [store.merged(d) for d in docs[:top_k]]

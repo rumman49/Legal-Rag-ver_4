@@ -2,8 +2,9 @@
 import os
 import logging
 from pathlib import Path
+from typing import List
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_core.embeddings import Embeddings
 from sentence_transformers import SentenceTransformer
 from app.core.config import settings
 
@@ -62,15 +63,33 @@ def ensure_local_embedding_model(model_name: str = settings.EMBEDDING_MODEL_NAME
     return str(local_path)
 
 
-def get_embedding_function() -> HuggingFaceEmbeddings:
-    """Initializes sentence-transformers 768-dim multilingual embedding model from local disk (cached)."""
+class PrefixedEmbeddings(Embeddings):
+    """Sentence-transformers embeddings with the query/passage prefixes that e5 models are trained on.
+
+    Queries and documents must be embedded the same way the index was built, or similarity silently
+    degrades: the corpus was embedded as "passage: <heading>\\n<text>", so queries are "query: <text>".
+    """
+
+    def __init__(self, model_path: str, query_prefix: str, passage_prefix: str):
+        self.model = SentenceTransformer(model_path, device="cpu")
+        self.query_prefix = query_prefix
+        self.passage_prefix = passage_prefix
+
+    def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        vecs = self.model.encode([self.passage_prefix + t for t in texts], normalize_embeddings=True)
+        return vecs.tolist()
+
+    def embed_query(self, text: str) -> List[float]:
+        return self.model.encode(self.query_prefix + text, normalize_embeddings=True).tolist()
+
+
+def get_embedding_function() -> PrefixedEmbeddings:
+    """Loads the 768-dim multilingual embedding model from local disk (cached singleton)."""
     global _embeddings_instance
     if _embeddings_instance is None:
         local_model_path = ensure_local_embedding_model(settings.EMBEDDING_MODEL_NAME)
-        _embeddings_instance = HuggingFaceEmbeddings(
-            model_name=local_model_path,
-            model_kwargs={"device": "cpu"},
-            encode_kwargs={"normalize_embeddings": True}
+        _embeddings_instance = PrefixedEmbeddings(
+            local_model_path, settings.EMBEDDING_QUERY_PREFIX, settings.EMBEDDING_PASSAGE_PREFIX
         )
     return _embeddings_instance
 

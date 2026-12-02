@@ -24,7 +24,7 @@ wheels/
 *.egg
 
 # Environment variables
-# .env
+.env
 # *.env.local
 
 # Database & Indexes
@@ -46,3 +46,10 @@ _bmad-output
 .agents
 .claude
 .cline
+# Corpus, index and models (large, built outside git)
+/data/
+
+# Local backups of secrets and large archives
+.env.bak*
+*.env.bak*
+*.7z

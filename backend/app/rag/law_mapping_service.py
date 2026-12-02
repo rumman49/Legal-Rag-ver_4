@@ -14,6 +14,8 @@ logger = logging.getLogger(__name__)
 
 # Base path to mapping file
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+ALL_SIX = {"IPC", "BNS", "CRPC", "BNSS", "IEA", "BSA"}
+
 CSV_CANDIDATE_PATHS = [
     PROJECT_ROOT / "data" / "mappings" / "transition_mappings.csv",
     PROJECT_ROOT / "data" / "mappings" / "mapping.csv",
@@ -294,6 +296,81 @@ class LawMappingService:
                     break
         return matches
 
+    # old code -> new code; the reverse is derived
+    FAMILIES = {"IPC": "BNS", "CRPC": "BNSS", "IEA": "BSA"}
+    _TARGET_CUE_RE = re.compile(r"\b(?:in|to|into|under|equivalent|corresponds?|corresponding|replaced\s+by|"
+                                r"replacement|new|which|now)\s*(?:the\s+)?(?:of\s+)?$", re.I)
+
+    def _counterpart(self, code: str) -> str:
+        return self.FAMILIES.get(code) or {v: k for k, v in self.FAMILIES.items()}.get(code, "")
+
+    def transition_requests(self, query: str, limit: int = 4) -> List[tuple]:
+        """[(source act code, section)] for the numbers in the query that belong to one of the six acts.
+
+        The source is the act the number is written in. When a question names both laws of a pair
+        ("CrPC 438 ... in BNSS"), the one introduced by a cue like "in/to/equivalent" is the target and the
+        other is the source; if that is unclear the old law is assumed.
+        """
+        from app.rag.legal_refs import ALIASES, extract_references, find_acts
+        refs = [r for r in extract_references(query) if r.get("section_no")]
+        named = [a.code for a in find_acts(query) if a.code in ALL_SIX]
+        if not refs or not named:
+            return []
+
+        def first_pos(code: str) -> int:
+            best = -1
+            for alias in ALIASES.get(code, ()):
+                m = re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", query, re.I)
+                if m and (best < 0 or m.start() < best):
+                    best = m.start()
+            return best
+
+        families = {c if c in self.FAMILIES else self._counterpart(c) for c in named}
+        out, seen = [], set()
+        for ref in refs:
+            code = (ref.get("act_code") or "").upper()
+            if code in ALL_SIX and self._counterpart(code) not in named:
+                source = code
+            elif len(families) != 1:
+                continue                                      # numbers for several families: too ambiguous
+            else:
+                old = next(iter(families))
+                new = self.FAMILIES[old]
+                if old in named and new in named:
+                    target = None
+                    for c in (old, new):
+                        i = first_pos(c)
+                        if i >= 0 and self._TARGET_CUE_RE.search(query[max(0, i - 24):i]):
+                            target = c
+                    source = new if target == old else old
+                else:
+                    source = named[0]
+            key = (source, ref["section_no"].lower())
+            if key not in seen:
+                seen.add(key)
+                out.append((source, ref["section_no"]))
+            if len(out) >= limit:
+                break
+        return out
+
+    def _transition_line(self, source: str, section: str) -> Optional[str]:
+        t = self.lookup_section(source, section)
+        old_to_new = source in self.FAMILIES
+        old, new = (source, self.FAMILIES[source]) if old_to_new else (self._counterpart(source), source)
+        if not t:
+            return (f"- {source} Section {section}: no entry in the transition table (it may have no direct "
+                    f"equivalent, or the table is incomplete). Do not state a corresponding section.")
+        rel = (t.get("relation") or "").strip().lower()
+        if rel == "none":
+            return (f"- {source} Section {section} has no direct equivalent in "
+                    f"{self._counterpart(source)} according to the transition table.")
+        note = f" (relation: {rel})" if rel and rel != "exact" else ""
+        if old_to_new:
+            return (f"- **Section Transition**: {old} Section {t['from_section']} ('{t['from_heading']}') is replaced by "
+                    f"**{new} Section {t['to_section']}** ('{t['to_heading']}'){note}.")
+        return (f"- **Section Transition**: {new} Section {t['to_section']} ('{t['to_heading']}') corresponds to former "
+                f"**{old} Section {t['from_section']}** ('{t['from_heading']}'){note}.")
+
     def get_transition_guidance(self, query: str, retrieved_docs: List[Document]) -> Optional[str]:
         """
         Builds authoritative transition context comparing Old Law vs New Law
@@ -311,22 +388,11 @@ class LawMappingService:
                 f"  * **Key Provisions**: {match['summary']}"
             )
 
-        # 2. Check for explicit section references in query or retrieved docs
-        sec_match = re.search(r"\b(?:section|sec|dhara|धारा)\s*(\d+[a-z]?)\b", query, re.IGNORECASE)
-        if sec_match:
-            sec_num = sec_match.group(1).lower()
-            if "ipc" in query.lower() and sec_num in self.ipc_to_bns:
-                t = self.ipc_to_bns[sec_num]
-                transitions_found.append(
-                    f"- **Section Transition**: IPC Section {t['from_section']} ('{t['from_heading']}') "
-                    f"is replaced by **BNS Section {t['to_section']}** ('{t['to_heading']}')."
-                )
-            elif "bns" in query.lower() and sec_num in self.bns_to_ipc:
-                t = self.bns_to_ipc[sec_num]
-                transitions_found.append(
-                    f"- **Section Transition**: BNS Section {t['to_section']} ('{t['to_heading']}') "
-                    f"corresponds to former **IPC Section {t['from_section']}** ('{t['from_heading']}')."
-                )
+        # 2. Explicit section references: IPC<->BNS, CrPC<->BNSS, IEA<->BSA, in either direction.
+        for source, section in self.transition_requests(query):
+            line = self._transition_line(source, section)
+            if line and line not in transitions_found:
+                transitions_found.append(line)
 
         if not transitions_found:
             return None

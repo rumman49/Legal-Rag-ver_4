@@ -25,13 +25,20 @@ class LegalReranker:
         cache_dir.mkdir(parents=True, exist_ok=True)
         self.ranker = Ranker(model_name=model_name, cache_dir=str(cache_dir))
 
+    @staticmethod
+    def _passage_text(doc: Document) -> str:
+        heading = doc.metadata.get("heading_context")
+        return f"{heading}\n{doc.page_content}" if heading else doc.page_content
+
     def rerank(self, query: str, documents: List[Document], top_k: int = 4) -> List[Document]:
         """Reranks documents based on semantic relevance to the query."""
         if not documents:
             return []
 
+        # The section heading ("Dishonour of cheque for insufficiency ...") is often the strongest
+        # relevance signal, and many chunks are provisos or explanations that never restate it.
         passages = [
-            {"id": str(idx), "text": doc.page_content, "metadata": doc.metadata}
+            {"id": str(idx), "text": self._passage_text(doc), "metadata": doc.metadata}
             for idx, doc in enumerate(documents)
         ]
 

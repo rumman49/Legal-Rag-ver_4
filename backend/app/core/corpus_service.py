@@ -91,12 +91,12 @@ def get_corpus_meter_stats(force_refresh: bool = False, limit_docs: int = 1000) 
         total_chunks = cur.fetchone()[0]
 
         # 2. Total Unique Documents
-        cur.execute("SELECT COUNT(DISTINCT string_value) FROM embedding_metadata WHERE key = 'document_name'")
+        cur.execute("SELECT COUNT(DISTINCT string_value) FROM embedding_metadata WHERE key IN ('document_name', 'source_file')")
         total_documents = cur.fetchone()[0]
 
         # 3. Total Unique Acts
         try:
-            cur.execute("SELECT COUNT(DISTINCT string_value) FROM embedding_metadata WHERE key = 'act_name'")
+            cur.execute("SELECT COUNT(DISTINCT string_value) FROM embedding_metadata WHERE key IN ('act_name', 'act_title')")
             total_acts = cur.fetchone()[0]
         except Exception:
             total_acts = total_documents
@@ -114,6 +114,9 @@ def get_corpus_meter_stats(force_refresh: bool = False, limit_docs: int = 1000) 
         except Exception as e:
             logger.warning(f"Error querying chunk_type: {e}")
 
+        # The external pipeline's chunks carry no chunk_type: each is a full passage, counted as parent.
+        parent_chunks += max(0, total_chunks - child_chunks - parent_chunks)
+
         # Compute percentages
         child_pct = round((child_chunks / total_chunks * 100), 1) if total_chunks > 0 else 0.0
         parent_pct = round((parent_chunks / total_chunks * 100), 1) if total_chunks > 0 else 0.0
@@ -124,7 +127,7 @@ def get_corpus_meter_stats(force_refresh: bool = False, limit_docs: int = 1000) 
         try:
             cur.execute(
                 "SELECT string_value, count(*) as c FROM embedding_metadata "
-                "WHERE key = 'act_name' AND string_value IS NOT NULL AND string_value != '' "
+                "WHERE key IN ('act_name', 'act_title') AND string_value IS NOT NULL AND string_value != '' "
                 "GROUP BY string_value ORDER BY c DESC LIMIT ?",
                 (limit_docs,)
             )
@@ -158,7 +161,7 @@ def get_corpus_meter_stats(force_refresh: bool = False, limit_docs: int = 1000) 
             else:
                 cur.execute(
                     "SELECT string_value, count(*) as c FROM embedding_metadata "
-                    "WHERE key = 'document_name' GROUP BY string_value ORDER BY c DESC LIMIT ?",
+                    "WHERE key IN ('document_name', 'source_file') GROUP BY string_value ORDER BY c DESC LIMIT ?",
                     (limit_docs,)
                 )
                 for doc_name, cnt in cur.fetchall():

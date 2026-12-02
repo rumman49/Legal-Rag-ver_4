@@ -5,7 +5,10 @@ from pathlib import Path
 
 # Base directory paths
 BASE_DIR = Path(__file__).resolve().parents[3]
-DEFAULT_CHROMA_DIR = str(BASE_DIR / "data" / "chromadb")
+# The corpus is an external ingestion pipeline's output: data/manifest.json names the current
+# chunker_hash, data/chunks/<hash>/chunks.jsonl holds the text, and Chroma holds only vectors + metadata.
+DEFAULT_CORPUS_DIR = str(BASE_DIR / "data")
+DEFAULT_CHROMA_DIR = str(BASE_DIR / "data" / "indexes" / "full" / "chroma")
 
 
 class Settings(BaseSettings):
@@ -20,7 +23,7 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
     OLLAMA_BASE_URL: str = "http://localhost:11434"
-    OLLAMA_MODEL: str = "qwen3:1:1.7b"
+    OLLAMA_MODEL: str = "qwen2.5:7b"
     DEFAULT_LLM_PROVIDER: str = "groq"
     # Comma-separated providers to try if the selected one fails, e.g. "gemini,ollama".
     # Empty (default) means no fallback: only the selected provider is used.
@@ -37,6 +40,8 @@ class Settings(BaseSettings):
     # Groq: retries for rate limits (429) and connection errors, and per-request timeout in seconds.
     GROQ_MAX_RETRIES: int = 4
     GROQ_TIMEOUT_SECONDS: float = 60.0
+    # Long multi-part legal answers (with quotes and source tags) need more than 800 tokens.
+    GROQ_MAX_TOKENS: int = 1600
 
 
     # LangSmith Tracing
@@ -52,9 +57,14 @@ class Settings(BaseSettings):
     MYSQL_DATABASE: str = "legal_rag_db_v4"
 
     # ChromaDB & Embeddings
+    CORPUS_DIRECTORY: str = DEFAULT_CORPUS_DIR
     CHROMA_PERSIST_DIRECTORY: str = DEFAULT_CHROMA_DIR
-    CHROMA_COLLECTION_NAME: str = "indian_legal_corpus"
-    EMBEDDING_MODEL_NAME: str = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+    CHROMA_COLLECTION_NAME: str = "chunks"
+    # Must match the model that built the index (data/embeddings/*/meta.json). e5 expects these
+    # prefixes; the index was embedded as "passage: {heading_context}\n{text}", normalized.
+    EMBEDDING_MODEL_NAME: str = "intfloat/multilingual-e5-base"
+    EMBEDDING_QUERY_PREFIX: str = "query: "
+    EMBEDDING_PASSAGE_PREFIX: str = "passage: "
     LOCAL_MODELS_DIRECTORY: str = str(BASE_DIR / "data" / "models")
     LOCAL_CACHE_DIRECTORY: str = str(BASE_DIR / "data" / "cache")
     
@@ -73,6 +83,11 @@ class Settings(BaseSettings):
         if not p.is_absolute():
             return (BASE_DIR / p).resolve()
         return p.resolve()
+
+    @property
+    def corpus_path(self) -> Path:
+        p = Path(self.CORPUS_DIRECTORY)
+        return (p if p.is_absolute() else BASE_DIR / p).resolve()
 
 
 settings = Settings()

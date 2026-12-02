@@ -1,0 +1,62 @@
+"""Benchmark questions for the sample corpus (data/sample_build). kinds:
+  case:   expected = substring of the judgment title that must be in the top results
+  prov:   expected = (act substring, section number) that must be in the top results
+  none:   nothing relevant is indexed; retrieval must return [] (the app then declines)
+"""
+CASE = [
+ ("Can an accused claim default bail under section 167(2) CrPC if the charge-sheet is filed but cognizance is not yet taken?", "SERIOUS FRAUD"),
+ ("When can a conviction for abetment of suicide under section 306 IPC be sustained and what is the section 113A presumption?", "Naresh Kumar"),
+ ("What is conscious possession of poppy husk under the NDPS Act?", "Raghuvanshi"),
+ ("Is a chance recovery on a public road exempt from NDPS section 50 compliance?", "KALLU KHAN"),
+ ("Who is a support person under the POCSO Rules 2020 and what is the role?", "BACHPAN BACHAO"),
+ ("Can the execution court decide an application to rescind the contract and extend time to deposit balance sale consideration?", "Ishwar"),
+ ("When is secondary evidence of a document admissible under sections 65 and 66 of the Evidence Act?", "JAGMAIL"),
+ ("Can a plaint be rejected under Order 7 Rule 11 CPC for want of a statutory notice by a landlord suing for possession?", "BIJAY KUMAR"),
+ ("Section 8 of the Kerala Private Forest Vesting and Assignment Act: did the land vest in the government?", "CONSERVATOR AND CUSTODIAN"),
+ ("Does the section 14(1)(d) IBC moratorium apply to a tripartite joint development agreement with a housing authority?", "BHUTTA"),
+ ("Oppression and mismanagement application under sections 241 337 339 Companies Act 1956 with a CBI charge sheet against bank officials", "USHA ANANTHASUBRAMANIAN"),
+ ("Validity of section 35AC(7) of the Income Tax Act for hospital project approval", "PRASHANTI"),
+ ("When does electricity charge become first due under section 56(2) Electricity Act for limitation of two years in disconnection?", "AJMER VIDYUT"),
+ ("Reservation of posts in Punjab government services, can the rules be changed after recruitment began", "Prabhjot Kaur"),
+ ("Can visually impaired candidates be held not suitable for judicial service, Rule 6A Madhya Pradesh Judicial Services", "Visually Impaired"),
+ ("Army Act section 63 summary court martial reduction in rank termination of service Army Rule 17", "SANJAY MARUTIRAO"),
+ ("Election petition against Narendra Modi from Varanasi, grounds under Representation of the People Act sections 81 and 83", "TEJ BAHADUR"),
+ ("Who is the shebait of the Sree Padmanabhaswamy Temple, Travancore royal family rights", "MARTHANDA"),
+ ("Summarise Vineeta Sharma v. Rakesh Sharma on coparcenary rights of daughters", "VINEETA SHARMA"),
+ ("Customs excise confiscation penalty Rule 173Q Central Excise Rules Punjab National Bank", "PUNJAB NATIONAL BANK"),
+ ("Regularization of workers of one branch seeking benefit of award passed for another branch Food Corporation of India", "FOOD CORPORATION"),
+ ("Revenue record of rights final publication under the Orissa Survey and Settlement Act sections 12 and 15", "LAXMI NARAYAN"),
+ ("Reservation policy for Technical Assistant post in UP, selection process Anupal Singh", "ANUPAL SINGH"),
+ ("Edelweiss Asset Construction v Perumalswamy", "EDELWEISS"),
+ ("Indian Oil Corporation v Sathyanarayana Service Station dealership dispute", "SATHYANARAYANA"),
+ ("Dr P.N. Shukla v Union of India", "SHUKLA"),
+ ("Umashankar Yadav v State of Uttar Pradesh", "Umashankar"),
+ ("Nitaben Dinesh Patel v Dinesh Dahyabhai Patel", "NITABEN"),
+ ("Vikram Bakshi v R.P. Khosla", "Vikram Bakshi"),
+ ("CBI v Arvind Khanna", "ARVIND KHANNA"),
+]
+PROV = [
+ ("What is section 103 BNS?", ("Bharatiya Nyaya Sanhita", "103")),
+ ("section 303 BNS", ("Bharatiya Nyaya Sanhita", "303")),
+ ("BNS 318", ("Bharatiya Nyaya Sanhita", "318")),
+ ("Explain section 63 of the Bharatiya Sakshya Adhiniyam", ("Bharatiya Sakshya", "63")),
+ ("Section 138 of the Negotiable Instruments Act", ("Negotiable Instruments", "138")),
+ ("Section 139 NI Act presumption in favour of holder", ("Negotiable Instruments", "139")),
+ ("section 11 CPC", ("Code of Civil Procedure, 1908", "11")),
+ ("What does section 80 of the Code of Civil Procedure say?", ("Code of Civil Procedure, 1908", "80")),
+ ("punishment for murder", ("Bharatiya Nyaya Sanhita", "103")),
+ ("what is the punishment for theft", ("Bharatiya Nyaya Sanhita", "303")),
+ ("my cheque bounced what can I do", ("Negotiable Instruments", "138")),
+ ("res judicata", ("Code of Civil Procedure, 1908", "11")),
+ ("notice before suing the government", ("Code of Civil Procedure, 1908", "80")),
+ ("admissibility of electronic records certificate", ("Bharatiya Sakshya", "63")),
+ ("cheating and dishonestly inducing delivery of property", ("Bharatiya Nyaya Sanhita", "318")),
+]
+NONE = [
+ "What is the capital of France?",
+ "Give me a recipe for biryani",
+ "What did the Supreme Court hold in Maneka Gandhi v Union of India?",
+ "section 999 BNS",
+ "Who won the cricket world cup in 2011?",
+ "How do I invest in mutual funds?",
+]

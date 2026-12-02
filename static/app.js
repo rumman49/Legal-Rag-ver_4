@@ -802,7 +802,7 @@ window.selectedModel = 'groq';
         const modelIdMap = {
             'groq': 'qwen/qwen3.8-27b',
             'gemini': 'gemini-flash-latest',
-            'ollama': 'qwen2.5:1.5b'
+            'ollama': 'qwen2.5:3b'
         };
         const resolvedModelName = modelIdMap[activeModel] || activeModel;
 
@@ -1503,9 +1503,9 @@ window.selectedModel = 'groq';
             }
             if (DOM.heroStatuteSub) {
                 if (totalDocs > 0 && totalChunks > 0) {
-                    DOM.heroStatuteSub.textContent = `Strictly grounded in Constitution of India (106th Amendment), BNS 2023, BNSS 2023, BSA 2023, and ${totalDocs}+ Bare Acts (${totalChunks.toLocaleString()} indexed provisions).`;
+                    DOM.heroStatuteSub.textContent = `Strictly grounded in BNS 2023, BSA 2023, the Code of Civil Procedure, the Negotiable Instruments Act, and ${totalDocs}+ Bare Acts (${totalChunks.toLocaleString()} indexed provisions).`;
                 } else {
-                    DOM.heroStatuteSub.textContent = `Strictly grounded in Constitution of India (106th Amendment), BNS 2023, BNSS 2023, BSA 2023, and indexed Bare Acts.`;
+                    DOM.heroStatuteSub.textContent = `Strictly grounded in BNS 2023, BSA 2023, the Code of Civil Procedure, the Negotiable Instruments Act, and indexed Bare Acts.`;
                 }
             }
             if (DOM.modalTotalChunks && totalChunks > 0) DOM.modalTotalChunks.textContent = totalChunks.toLocaleString();

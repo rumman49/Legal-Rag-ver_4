@@ -32,9 +32,9 @@ async def lifespan(_app: FastAPI):
         get_vectorstore()
         logger.info("Pre-warming FlashRank reranker...")
         get_shared_reranker()
-        logger.info("Building BM25 keyword index over parent sections...")
+        logger.info("Loading corpus text and building BM25 keyword index...")
         from app.rag.bm25_index import get_bm25_index
-        get_bm25_index(get_vectorstore())
+        get_bm25_index()
         logger.info("Models and vector index pre-warmed.")
     except Exception:
         logger.exception("Model pre-warming failed; the first query will load them instead")

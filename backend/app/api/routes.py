@@ -3,7 +3,7 @@ import json
 import logging
 from pathlib import Path
 from typing import List, Optional, Any
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
+from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -21,14 +21,15 @@ from app.core.corpus_service import get_corpus_meter_stats, invalidate_corpus_ca
 from app.rag.hybrid_retriever import LegalHybridRetriever, reset_retrieval_caches
 from app.rag.rag_pipeline import run_legal_rag_chain, contextualize_query
 from app.rag.chroma_manager import get_vectorstore
-from app.ingestion.pipeline import ingest_file
-
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api")
 
-ALLOWED_UPLOAD_EXTENSIONS = {".pdf", ".docx", ".md", ".txt"}
+ALLOWED_UPLOAD_EXTENSIONS = {".pdf", ".docx", ".md", ".txt", ".json", ".jsonl", ".html", ".htm"}
+ALLOWED_DOC_TYPES = {"act", "rule", "regulation", "notification", "circular", "order", "ordinance", "judgment",
+                     "constitution", "amendment_act", "repeal_act", "statute", "schedule", "form", "document"}
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+MAX_API_RECORDS = 500
 
 # Lazy-loaded vectorstore & retriever singletons
 _vectorstore = None
@@ -139,6 +140,69 @@ def ask_legal_question(req: AskRequest, db: Session = Depends(get_db)):
 
 
 
+@router.post("/agent/ask")
+def ask_agentic(req: AskRequest, db: Session = Depends(get_db)):
+    """Agentic RAG: an LLM planner chooses retrieval tools (exact lookup, filtered statute search, judgment
+    search, delegated legislation, overviews, IPC<->BNS mapping) before the same grounded answer chain as
+    /ask. The response adds `agent.trace` (tool calls), `agent.mode` and the parsed filters."""
+    from app.rag.agent import run_agent
+
+    user_query = (req.query or req.question or "").strip()
+    if not user_query:
+        raise HTTPException(status_code=400, detail="Query string cannot be empty.")
+    selected_provider = (req.provider or req.model or "groq").lower()
+    raw_model = req.model_name or req.model
+    selected_model_name = raw_model if (raw_model and raw_model.lower() not in ["groq", "gemini", "ollama"]) else None
+
+    chat_history = req.history or []
+    if not chat_history and req.session_id:
+        try:
+            chat_history = [{"role": m.role, "content": m.content} for m in get_session_messages(db, req.session_id)]
+        except Exception:
+            chat_history = []
+
+    try:
+        retrieval_query = user_query
+        if chat_history:
+            try:
+                retrieval_query = contextualize_query(user_query, chat_history=chat_history, provider=selected_provider)
+            except Exception:
+                retrieval_query = user_query
+
+        try:
+            agent = run_agent(retrieval_query, get_active_retriever(), provider=selected_provider,
+                              model_name=selected_model_name)
+        except Exception:
+            logger.exception("Agent retrieval failed; answering with no provisions")
+            agent = {"documents": [], "trace": [], "filters": [], "mode": "error"}
+
+        result = run_legal_rag_chain(query=user_query, retrieved_documents=agent["documents"],
+                                     provider=selected_provider, model_name=selected_model_name,
+                                     chat_history=chat_history)
+
+        session_id = req.session_id
+        try:
+            if not session_id:
+                session_id = create_session(db, title=user_query[:40], model=selected_provider).id
+            else:
+                create_session(db, title=user_query[:40], model=selected_provider, session_id=session_id)
+            save_message(db, session_id=session_id, role="user", content=user_query)
+            save_message(db, session_id=session_id, role="assistant", content=result["answer"],
+                         citations=result["citations"])
+        except Exception:
+            db.rollback()
+            logger.exception("Failed to persist chat messages (session=%s)", session_id)
+
+        result["session_id"] = session_id
+        result["sources"] = result.get("citations") or []
+        result["agent"] = {"mode": agent["mode"], "filters": agent["filters"], "trace": agent["trace"]}
+        # result["verification"] comes from run_legal_rag_chain (citation check + one repair pass).
+        return result
+    except Exception:
+        logger.exception("Agentic ask pipeline failed")
+        raise HTTPException(status_code=500, detail="The question could not be processed. See server logs.")
+
+
 @router.get("/sessions")
 def list_sessions(db: Session = Depends(get_db)):
     """Returns list of chat sessions with message counts."""
@@ -223,13 +287,47 @@ def get_messages(session_id: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=503, detail="Chat history database is unavailable.")
 
 
+def _validate_hints(document_type: Optional[str], jurisdiction: Optional[str]):
+    from app.corpus_build.metadata import canonical_state
+    dtype = (document_type or "").strip().lower() or None
+    if dtype and dtype not in ALLOWED_DOC_TYPES:
+        raise HTTPException(status_code=400, detail=f"document_type must be one of {sorted(ALLOWED_DOC_TYPES)}.")
+    juris = None
+    if jurisdiction:
+        juris = canonical_state(jurisdiction)
+        if not juris:
+            raise HTTPException(status_code=400, detail="jurisdiction must be 'Central' or an Indian state/UT name.")
+    return dtype, juris
+
+
+def _ingest_and_refresh(raw_docs, ocr_text: bool, dtype: Optional[str]) -> dict:
+    """Shared tail of the upload and records endpoints: index, refresh caches, report."""
+    from app.corpus_build.live_ingest import ingest_raw_docs
+    report = ingest_raw_docs(raw_docs, ocr_text=ocr_text, type_hint=dtype)
+    if report["chunks_added"]:
+        invalidate_corpus_cache()      # corpus meter
+        reset_retrieval_caches()       # corpus store + BM25 are rebuilt on the next query
+    if not report["documents"]:
+        raise HTTPException(status_code=422, detail={"message": "Nothing was indexed.", "skipped": report["skipped"]})
+    return {"status": "success", **report}
+
+
 @router.post("/documents/upload")
-async def upload_document(file: UploadFile = File(...)):
-    """Uploads and indexes ad-hoc legal document into vector store."""
+async def upload_document(file: UploadFile = File(...), document_type: Optional[str] = Form(None),
+                          jurisdiction: Optional[str] = Form(None), ocr_text: bool = Form(False)):
+    """Uploads a legal document (PDF incl. scanned, DOCX, MD, TXT, HTML, JSON, JSONL) and indexes it with the
+    same cleaning, metadata extraction and chunking as the offline corpus build.
+
+    Optional form fields: document_type (act, rule, notification, judgment, ...), jurisdiction (state or
+    'Central') when the text does not say, ocr_text=true when the text is OCR output.
+    """
+    from app.corpus_build.loaders import load_any
     # Strip any directory parts from the client-supplied name (blocks path traversal)
     safe_name = Path(file.filename or "").name
     if not safe_name or Path(safe_name).suffix.lower() not in ALLOWED_UPLOAD_EXTENSIONS:
-        raise HTTPException(status_code=400, detail="Unsupported file type. Allowed: PDF, DOCX, MD, TXT.")
+        raise HTTPException(status_code=400, detail="Unsupported file type. Allowed: "
+                                                    + ", ".join(sorted(ALLOWED_UPLOAD_EXTENSIONS)))
+    dtype, juris = _validate_hints(document_type, jurisdiction)
 
     content = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(content) > MAX_UPLOAD_BYTES:
@@ -241,26 +339,53 @@ async def upload_document(file: UploadFile = File(...)):
     file_path.write_bytes(content)
 
     try:
-        docs = ingest_file(file_path)
-        vs = get_active_vectorstore()
-
-        texts = [d.page_content for d in docs]
-        metadatas = [d.metadata for d in docs]
-        vs.add_texts(texts=texts, metadatas=metadatas)
-
-        # Invalidate stats cache so meter immediately reflects the new document & chunks
-        invalidate_corpus_cache()
-        # The BM25 index is built from the corpus, so it must be rebuilt to see the new chunks
-        reset_retrieval_caches()
+        raw_docs = list(load_any(file_path, type_hint=dtype))
+        for d in raw_docs:
+            if juris:
+                d.given["jurisdiction"] = juris
+        return {"filename": safe_name, **_ingest_and_refresh(raw_docs, ocr_text, dtype)}
+    except HTTPException:
+        raise
     except Exception:
         logger.exception("Document ingestion failed (file=%s)", safe_name)
         raise HTTPException(status_code=500, detail="Document ingestion failed. See server logs.")
 
-    return {
-        "status": "success",
-        "filename": safe_name,
-        "chunks_added": len(docs)
-    }
+
+class IngestRecordsRequest(BaseModel):
+    records: List[dict]
+    document_type: Optional[str] = None
+    jurisdiction: Optional[str] = None
+    text_field: Optional[str] = None
+    source: Optional[str] = "api"
+    ocr_text: bool = False
+
+
+@router.post("/documents/ingest")
+def ingest_records(req: IngestRecordsRequest):
+    """Direct API ingestion: JSON objects from a scraper, court API or another system. Each record needs a text
+    field (text/content/body/judgment/... or `text_field`); other fields map automatically (title/case_name,
+    court, judgment_date, bench, petitioner, respondent, citation, url, jurisdiction, type, ...)."""
+    from app.corpus_build.loaders import records_to_docs
+    if not req.records:
+        raise HTTPException(status_code=400, detail="records is empty.")
+    if len(req.records) > MAX_API_RECORDS:
+        raise HTTPException(status_code=413, detail=f"At most {MAX_API_RECORDS} records per request.")
+    dtype, juris = _validate_hints(req.document_type, req.jurisdiction)
+    try:
+        raw_docs = records_to_docs(req.records, source=Path(req.source or "api").name, text_field=req.text_field,
+                                   type_hint=dtype)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    for d in raw_docs:
+        if juris and not d.given.get("jurisdiction"):
+            d.given["jurisdiction"] = juris
+    try:
+        return _ingest_and_refresh(raw_docs, req.ocr_text, dtype)
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Record ingestion failed")
+        raise HTTPException(status_code=500, detail="Record ingestion failed. See server logs.")
 
 
 @router.get("/documents/stats")

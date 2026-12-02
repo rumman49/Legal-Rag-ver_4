@@ -2,37 +2,58 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Project conventions (read-only Chroma SQLite, MySQL must be running, Groq as the dev default) are in `AGENTS.md`. This file covers commands and the cross-file architecture.
+Project conventions (MySQL must be running, Groq as the dev default) are in `AGENTS.md`. That file is a generated BMad block and still describes the old SQLite exact lookup; where it disagrees with this file about the corpus or retrieval, this file is current. This file covers commands and the cross-file architecture.
 
 ## Commands
 
 Run everything from the repo root. The root `.venv` has the installed dependencies, not `backend/.venv`.
 
-- Start the app (MySQL must be up first): `uv run main.py`. This starts uvicorn on `0.0.0.0:8000` with reload enabled, watching `backend/app/`. The UI is served at `/`, the OpenAPI docs at `/docs`.
-- Smoke-test the query path: `curl -X POST localhost:8000/api/ask -H "Content-Type: application/json" -d "{\"query\":\"What is Article 44?\"}"`
-- Dependencies are declared in `backend/pyproject.toml`. The repo root has no pyproject.
-- Config is read from `backend/.env` by `backend/app/core/config.py`. Do not print its values. The keys that matter are `GROQ_API_KEY`, `DEFAULT_LLM_PROVIDER`, and the `MYSQL_*` group.
-- First startup downloads the embedding model into `data/models` and the FlashRank reranker into `data/cache`. A slow first start is expected.
+- Start the app (MySQL must be up first): `uv run main.py` (or `.venv\Scripts\python.exe main.py`). This starts uvicorn on `0.0.0.0:8000` with reload enabled, watching `backend/app/`. The UI is served at `/`, the OpenAPI docs at `/docs`. Changes to `backend/.env` are not watched; restart after editing it.
+- Smoke-test the query path: `curl -X POST localhost:8000/api/ask -H "Content-Type: application/json" -d "{\"query\":\"What is section 103 BNS?\"}"`
+- Dependencies are declared in `backend/pyproject.toml` (Python 3.10–3.12). The repo root has no pyproject. To build the venv: `UV_PROJECT_ENVIRONMENT=.venv uv sync --project backend --frozen --python <python3.12>`.
+- On Windows with Smart App Control on, build the venv on the signed python.org Python 3.12. uv's own downloaded Python builds are unsigned and get blocked (`ImportError: DLL load failed while importing _overlapped`).
+- Config is read from `backend/.env` by `backend/app/core/config.py`. Do not print its values. The keys that matter are `GROQ_API_KEY`, `DEFAULT_LLM_PROVIDER`, and the `MYSQL_*` group. Corpus paths and the embedding model have working defaults in `config.py`; set them in `.env` only to override.
+- Startup loads the corpus text and builds BM25 (about 10 seconds). The first ever start also downloads the FlashRank reranker into `data/cache`.
 - There is no build step, lint or format config, or test suite for the application code. The only `test_*.py` files live under `.agents/skills/*/scripts/tests` and belong to the BMad skills, not the app. So there is no single-test command for the app.
+
+## Corpus layout (`data/`, git-ignored)
+
+The index is the output of an external ingestion pipeline, not of this app's ingestion code:
+
+- `data/manifest.json`: its `chunker_hash` names the current chunk file.
+- `data/chunks/<chunker_hash>/chunks.jsonl`: the chunk text and metadata (`act_title`, `section_no`, `section_heading`, `provision_path`, `heading_context`, ...). One record per chunk; a long section or each of its subsections is a separate chunk.
+- `data/indexes/full/chroma`: Chroma collection `chunks`. It stores **only vectors and metadata, no document text**. Chroma ids are the `chunk_id`s in `chunks.jsonl`.
+- `data/models/multilingual-e5-base`: the embedding model. The index was embedded as `"passage: {heading_context}\n{text}"`, normalized, so queries must be embedded as `"query: {text}"`. `PrefixedEmbeddings` in `rag/chroma_manager.py` does this. Using another model or dropping the prefixes degrades search without raising any error.
+- `data/reports/ingestion_report.md` lists what was ingested and which documents failed.
 
 ## Architecture
 
 The whole system is one FastAPI process. Start with `main.py`, which does three things:
 - Puts `backend/` on `sys.path`, so every module is imported as `app.*`.
 - Mounts `app.api.routes.router` under `/api` and serves `static/`.
-- On startup, calls `init_db()`, then pre-warms the embeddings, the Chroma vectorstore, and the reranker. Pre-warm errors are printed, not raised.
+- On startup, calls `init_db()`, then pre-warms the embeddings, the Chroma vectorstore, the reranker, and the corpus store plus BM25. Pre-warm errors are logged, not raised.
 
-Process-wide singletons (the `get_*` functions in `rag/chroma_manager.py` and `rag/reranker.py`, plus `_vectorstore` and `_retriever` in `routes.py`) hold the models and the retriever for the life of the process.
+Process-wide singletons (the `get_*` functions in `rag/chroma_manager.py`, `rag/corpus_store.py`, `rag/bm25_index.py` and `rag/reranker.py`, plus `_vectorstore` and `_retriever` in `routes.py`) hold the models, the corpus and the retriever for the life of the process.
+
+### Corpus store: `rag/corpus_store.py`
+
+Because Chroma holds no text, `CorpusStore` loads `chunks.jsonl` into memory and is the source of document text for every retrieval path:
+- `_normalize` renames the pipeline's fields to the metadata keys the rest of the app uses (`act_title`→`act_name`, `source_file`→`document_name`, `section_heading`→`section_title`, `provision_path`→`hierarchy_path`/`parent_id`). Every chunk is marked `chunk_type="parent"`.
+- Chunks are grouped by provision (act + section/article/rule/regulation number, otherwise `provision_path`). `merged()` joins a provision's chunks into one Document, trimmed to `MAX_PROVISION_CHARS` around the matched chunk.
+- `find_provisions()` is the exact lookup. `vector_search()` queries Chroma for ids and returns the store's text.
+- Documents uploaded later through the API are stored in Chroma with their text and loaded from there.
 
 ### Query path: `POST /api/ask`
 
 1. History comes from the request body or, if a `session_id` is given, from MySQL.
 2. If there is history, `contextualize_query` (`rag/rag_pipeline.py`) rewrites the follow-up into a standalone retrieval query.
 3. `LegalHybridRetriever.retrieve` (`rag/hybrid_retriever.py`) routes on the parsed query:
-   - `rag/legal_refs.py` is the single source for statute references and act aliases (BNS, BNSS, BSA, IPC, CrPC, CPC, IEA, NI, Constitution, Hindi forms). It parses `section 103 BNS`, `BNS 103`, `103 of the BNS`, `Sections 103 and 104`, `Article 21(1)`, `Order 7 rule 11`, and `धारा 103`. `extract_references` is also used by follow-up rewriting in `rag_pipeline.py`.
-   - A reference with a named act is answered only from that act's provision, via a read-only SQLite lookup against Chroma's `chroma.sqlite3`. If the act isn't indexed (BNSS today), `law_mapping_service.lookup_section` gives the old-law section (BNSS 173 → CrPC 154). If nothing matches, the function returns `[]` and never substitutes another act.
-   - A reference with no act is a ranking boost only.
-   - Everything else runs vector search and BM25 (`rag/bm25_index.py`, a compact in-memory index over parent sections, built lazily or at startup). The two are fused with reciprocal rank fusion, restricted to any strongly named act, then reranked by FlashRank.
+   - `rag/legal_refs.py` is the single source for statute references and act aliases (BNS, BNSS, BSA, IPC, CrPC, CPC, IEA, NI, Constitution, Hindi forms). It parses `section 103 BNS`, `BNS 103`, `103 of the BNS`, `Sections 103 and 104`, `Article 21(1)`, `Order 7 rule 11`, and `धारा 103`. `extract_references` is also used by follow-up rewriting in `rag_pipeline.py`. Act `needle`s are matched as substrings of `act_name`.
+   - A section/article with a named act is answered only from that act's provision (`query_exact_provisions` → `CorpusStore.find_provisions`). If the act isn't indexed, `law_mapping_service.lookup_section` would give the old-law section, but that also needs the old act to be indexed. If nothing matches, retrieval returns `[]` and never substitutes another act.
+   - A rule/order/regulation with a named act that has no numbered match falls back to semantic search restricted to that act (the CPC's First Schedule has no rule numbers in this corpus).
+   - A reference with no act is a ranking boost. Afterwards, results are filtered to that number; a bare `Article N` with no matching article returns `[]` instead of citing some act's section N.
+   - Everything else runs vector search and BM25 (`rag/bm25_index.py`, a compact in-memory index over all chunks). The two are fused with reciprocal rank fusion, restricted to any strongly named act, then reranked by FlashRank on `heading_context + text`. Results below `RETRIEVAL_MIN_SCORE` are dropped, then each is expanded to its full provision with `merged()`.
+   - Devanagari queries skip BM25 and the reranker (the corpus and the reranker are English) and use the multilingual vector order.
 4. `run_legal_rag_chain` (`rag/rag_pipeline.py`) builds the answer:
    - Greetings and identity questions return canned replies without retrieval or an LLM call.
    - If retrieval returned nothing, it returns a fixed decline message and makes no LLM call. This is the gate that keeps the model from answering without statutory context.
@@ -46,23 +67,23 @@ The upload is saved to `data/raw/`. Then `ingestion/pipeline.py` runs:
 - `loaders.py` loads PDF, DOCX, MD, or TXT.
 - `metadata_extractor.LegalHierarchyParser` recovers the Act, Chapter, Section, and Article hierarchy.
 - `chunker.HierarchicalChunker` emits parent and child Documents that are linked by `parent_id`.
-- The route calls `vectorstore.add_texts()` and then `invalidate_corpus_cache()` (`core/corpus_service.py`).
+- The route calls `vectorstore.add_texts()` (embedded with the `passage: ` prefix into the same `chunks` collection) and then `invalidate_corpus_cache()` and `reset_retrieval_caches()`, which reloads the corpus store and BM25.
 
-This is the only ingestion entry point. There is no CLI script.
+This is the only ingestion entry point in this repo. The main corpus was built by a separate pipeline (see Corpus layout).
 
 ### State
 
-- ChromaDB persists under `data/chromadb`, collection `indian_legal_corpus`. All writes go through `add_texts()`.
-- MySQL holds chat sessions and messages (`core/database.py`, `core/db_service.py`, `core/models.py`).
-- `core/corpus_service.py` caches corpus stats for `/api/documents/stats`.
+- Chroma: `data/indexes/full/chroma`, collection `chunks`. All writes go through `add_texts()`.
+- Chunk text: `data/chunks/<chunker_hash>/chunks.jsonl`, read-only.
+- MySQL holds chat sessions and messages (`core/database.py`, `core/db_service.py`, `core/models.py`). `init_db()` creates the database and tables.
+- `core/corpus_service.py` reads Chroma's SQLite read-only to cache corpus stats for `/api/documents/stats`.
 
 ### Gotchas
 
-- The BM25 index covers parent chunks only and is rebuilt after `/api/documents/upload` (`reset_retrieval_caches()`). The first build takes about 25 seconds at the current corpus size, and startup pre-warms it.
-- Plain-language queries rerank about 30 candidates on CPU, so they take several seconds. Section-named queries do not reach the reranker.
-- `query_exact_provisions_sqlite` opens Chroma's SQLite file with `mode=ro&immutable=1` only. There is no writable fallback.
+- **Acts missing from the corpus:** IPC, CrPC, the Indian Evidence Act, and the Constitution are not indexed. BNSS failed ingestion (its PDF has no text layer). Queries naming them are declined. BNS, BSA, CPC, the NI Act and about 850 other central acts are present.
+- The CPC's First Schedule (Orders and Rules) was ingested as `Sch. I › Para N`, with no order or rule numbers and with every heading reading "ORDER I", so `Order 7 rule 11` cannot be matched exactly.
+- `data/mappings/transition_mappings.csv` is not present, so `law_mapping_service` runs in offense-catalog fallback mode (it logs a warning at the first query).
+- Plain-language queries rerank about 30 candidates on CPU, so they take one to two seconds. Section-named queries do not reach the reranker.
 - `/api/ask` swallows MySQL persistence errors and returns `session_fallback` as the session id. `AGENTS.md` says the in-memory fallback is a problem to fix, not an acceptable state.
-- Ingestion stores children and parents as separate documents, so retrieval results can contain both. Dedup keys on `parent_id`, `chunk_type`, and the chunk indices.
-- `data/mapping.csv` and `data/mappings/mapping.csv` are unused. Only `data/mappings/transition_mappings.csv` is read.
-- **BNSS is not in the vector store** (no `act_name` matching "Nagarik" in `chroma.sqlite3`). BNS, BSA, IPC, CrPC, and the Constitution are present. Queries about BNSS sections get the old-law mapping plus an honest "not in context" answer until BNSS is ingested.
-- When a section or article is named, `retrieve()` returns only the matching provisions (deduped to one parent chunk per section). It does not pad with unrelated vector hits. Exact-marking requires the act named in the query.
+- The corpus store and BM25 together hold about 90k chunks in memory.
+- When a section or article is named with its act, `retrieve()` returns only the matching provisions (one merged document per provision). It does not pad with unrelated vector hits.
