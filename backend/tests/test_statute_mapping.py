@@ -133,3 +133,67 @@ class LookupAndGatingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FocusTests(unittest.TestCase):
+    def test_subsection_focus_compares_only_the_cited_subsection(self):
+        text = "318. Cheating. (1) Whoever cheats is said to cheat. (2) Whoever cheats shall be punished with three years. (4) Whoever cheats and dishonestly induces delivery shall be punished with seven years. (5) Another rule."
+        out = sm.focus(text, "318", "318(4)")
+        self.assertIn("dishonestly induces delivery", out)
+        self.assertNotIn("Another rule", out)
+        self.assertNotIn("said to cheat", out)
+
+    def test_focus_falls_back_to_the_whole_section_when_layout_is_not_recognised(self):
+        self.assertEqual(sm.focus("Plain text without markers", "10", "10(3)"), "Plain text without markers")
+        self.assertEqual(sm.focus("whole", "10", "10"), "whole")
+
+
+class AgentIntegrationTests(unittest.TestCase):
+    """The mapping drives the compliance decision for questions that name an old Act."""
+
+    def setUp(self):
+        sm.reset_cache()
+        rows = [row("ipc-bns", "379", "Punishment for theft", "303", "Theft", "same"),
+                row("ipc-bns", "506", "Criminal intimidation", "351", "Criminal intimidation", "same")]
+        sm._cache = [sm.cross_check(r, getter).__dict__ for r in rows]
+
+    def tearDown(self):
+        sm.reset_cache()
+
+    def run_q(self, q):
+        from langchain_core.documents import Document
+        from app.agents.orchestrator import run_multi_agent
+        d = Document(page_content="303. Theft. Whoever commits theft shall be punished with imprisonment of either description for a term which may extend to three years, or with fine.",
+                     metadata={"act_name": "The Bharatiya Nyaya Sanhita, 2023", "document_type": "act", "jurisdiction": "Central", "section_no": "303"})
+
+        class R:
+            def retrieve(self, q, top_k=4, filters=None):
+                return [d]
+
+        def dead(agent, system, user):
+            raise ConnectionError("no model")
+        return run_multi_agent(q, retriever=R(), llm_fn=dead)
+
+    def test_plan_extracts_old_law_references_with_their_own_act(self):
+        from app.agents.llm import RunContext
+        from app.agents.research import supervisor_plan
+        p = supervisor_plan("What is the punishment for theft under section 379 IPC?", RunContext(), use_llm=False)
+        self.assertEqual([(a.lower(), s) for a, s in p["old_law_refs"]], [("indian penal code", "379")])
+        p = supervisor_plan("What is the punishment for theft under section 303 BNS?", RunContext(), use_llm=False)
+        self.assertEqual(p["old_law_refs"], [])
+
+    def test_exact_cross_checked_mapping_clears_the_review_and_names_both_acts(self):
+        r = self.run_q("What is the punishment for theft under section 379 IPC?")
+        self.assertEqual(r["status"], "answered")
+        notes = " ".join(r["compliance"]["flags"])
+        self.assertIn("IPC 379", notes)
+        self.assertIn("BNS 303", notes)
+        self.assertIn("not verified by a lawyer", notes)
+
+    def test_changed_mapping_keeps_the_human_review(self):
+        r = self.run_q("What is the punishment for criminal intimidation under section 506 IPC?")
+        self.assertEqual(r["status"], "pending_human_review")
+
+    def test_unmapped_old_law_section_keeps_the_human_review(self):
+        r = self.run_q("What is the punishment under section 9999 IPC?")
+        self.assertIn(r["status"], ("pending_human_review", "declined"))

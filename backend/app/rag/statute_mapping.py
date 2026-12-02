@@ -53,8 +53,16 @@ def quantities(s: str) -> set:
     return out
 
 
-def jaccard(a: str, b: str) -> float:
+# penal/procedural boilerplate that every provision shares; it must not make two unrelated offences look alike
+_BOILER = {"whoever", "shall", "punished", "punishable", "punishment", "imprisonment", "description", "term", "extend", "fine", "liable",
+           "either", "years", "year", "may", "also", "both", "any", "person", "such", "which", "with", "for", "than", "not", "less",
+           "months", "month", "rupees", "provided", "section", "sub", "clause"}
+
+
+def jaccard(a: str, b: str, drop_boilerplate: bool = False) -> float:
     x, y = set(tokens(a)), set(tokens(b))
+    if drop_boilerplate:
+        x, y = x - _BOILER, y - _BOILER
     return len(x & y) / len(x | y) if x | y else 0.0
 
 
@@ -97,6 +105,21 @@ class Mapping:
 ProvisionGetter = Callable[[str, str], Optional[Tuple[str, str]]]   # (act_key 'ipc'|'bns'|.., section) -> (heading, text) or None
 
 
+def focus(text: str, section: str, provision: str) -> str:
+    """When the table points at sub-sections ('318(4)'), compare only those sub-sections' text, not the whole section."""
+    subs = re.findall(rf"\b{re.escape(section)}\((\d+)\)", provision or "")
+    if not subs:
+        return text
+    parts = []
+    for n in dict.fromkeys(subs):
+        m = re.search(rf"\(\s*{n}\s*\)\s", text)
+        if not m:
+            return text                          # layout not recognised: fall back to the whole section
+        nxt = re.search(rf"\(\s*{int(n) + 1}\s*\)\s", text[m.end():])
+        parts.append(text[m.start(): m.end() + nxt.start()] if nxt else text[m.start():])
+    return " ".join(parts)
+
+
 def cross_check(row: Dict[str, str], get: ProvisionGetter) -> Mapping:
     p = PAIRS[row["pair"]]
     old_secs, new_secs = split_sections(row["from_section"]), split_sections(row["to_section"])
@@ -108,13 +131,13 @@ def cross_check(row: Dict[str, str], get: ProvisionGetter) -> Mapping:
     new = [(s, get(p["new"], s)) for s in new_secs]
     missing = [f"{p['old']} {s}" for s, g in old if g is None] + [f"{p['new']} {s}" for s, g in new if g is None]
     old_text = " ".join(g[1] for _, g in old if g)
-    new_text = " ".join(g[1] for _, g in new if g)
+    new_text = " ".join(focus(g[1], sec, row["to_provision"]) for sec, g in new if g)
     old_head = " / ".join(g[0] for _, g in old if g and g[0])
     new_head = " / ".join(g[0] for _, g in new if g and g[0])
     hs_old = jaccard(row["from_heading"], old_head) if old_head else 0.0       # table heading vs the statute's own heading
     hs_new = jaccard(row["to_heading"], new_head) if new_head else 0.0
-    hs_actual = jaccard(old_head, new_head) if old_head and new_head else 0.0   # old statute's heading vs new statute's heading
-    ts = jaccard(old_text[:3000], new_text[:3000]) if old_text and new_text else 0.0
+    hs_actual = jaccard(old_head, new_head, drop_boilerplate=True) if old_head and new_head else 0.0   # old statute's heading vs new statute's heading
+    ts = jaccard(old_text[:3000], new_text[:3000], drop_boilerplate=True) if old_text and new_text else 0.0
     q_old, q_new = quantities(old_text), quantities(new_text)
     m.verification = {"missing_in_corpus": missing, "table_heading_matches_original": round(hs_old, 2),
                       "table_heading_matches_current": round(hs_new, 2), "statute_heading_similarity": round(hs_actual, 2),

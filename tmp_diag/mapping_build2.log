@@ -1,0 +1,18 @@
+{
+ "crpc-bnss:exact": 143,
+ "crpc-bnss:partial": 374,
+ "crpc-bnss:uncertain": 9,
+ "iea-bsa:exact": 4,
+ "iea-bsa:partial": 175,
+ "iea-bsa:uncertain": 8,
+ "ipc-bns:exact": 125,
+ "ipc-bns:partial": 411,
+ "ipc-bns:uncertain": 60
+}
+total 1309 -> C:\Projects\Legal-Rag-ver_4\data\mappings\verified\statute_mapping.jsonl
+exact IPC ['60'] -> BNS ['7'] {'missing_in_corpus': [], 'table_heading_matches_original': 1.0, 'table_heading_matches_current': 1.0, 'statute_heading_similarity': 1.0, 'text_similarity': 0.93, 'original_found': 1, 'current_found': 1} unchanged
+exact IPC ['71'] -> BNS ['9'] {'missing_in_corpus': [], 'table_heading_matches_original': 1.0, 'table_heading_matches_current': 1.0, 'statute_heading_similarity': 1.0, 'text_similarity': 0.96, 'original_found': 1, 'current_found': 1} unchanged
+partial IPC ['3'] -> BNS ['1'] {'missing_in_corpus': [], 'table_heading_matches_original': 0.91, 'table_heading_matches_current': 0.0, 'statute_heading_similarity': 0.0, 'text_similarity': 0.2, 'original_found': 1, 'current_found': 1} modified or restructured: read the table summary and both texts
+partial IPC ['4'] -> BNS ['1'] {'missing_in_corpus': [], 'table_heading_matches_original': 0.5, 'table_heading_matches_current': 0.5, 'statute_heading_similarity': 0.0, 'text_similarity': 0.25, 'original_found': 1, 'current_found': 1} modified or restructured: read the table summary and both texts
+uncertain IPC ['1'] -> BNS ['1'] {'missing_in_corpus': [], 'table_heading_matches_original': 0.17, 'table_heading_matches_current': 1.0, 'statute_heading_similarity': 0.17, 'text_similarity': 0.04, 'original_found': 1, 'current_found': 1} unknown
+uncertain IPC ['2'] -> BNS ['1'] {'missing_in_corpus': [], 'table_heading_matches_original': 1.0, 'table_heading_matches_current': 0.0, 'statute_heading_similarity': 0.0, 'text_similarity': 0.15, 'original_found': 1, 'current_found': 1} unknown
