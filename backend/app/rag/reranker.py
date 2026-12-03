@@ -107,7 +107,8 @@ def legal_rerank(query: str, docs: List[Document], top_k: int = 4, statute_bonus
     for d in docs:
         head = d.metadata.get("heading_context") or d.metadata.get("section_title") or ""
         passages.append((query, (head + chr(10) + d.page_content)[:1800]))
-    logits = ce.predict(passages, show_progress_bar=False, batch_size=8)
+    from app.rag.gpu_guard import guarded
+    logits = guarded(ce.predict, passages, show_progress_bar=False, batch_size=8)
     q_terms = _terms(query)
     for d, z in zip(docs, logits):
         p = 1.0 / (1.0 + math.exp(-float(z)))

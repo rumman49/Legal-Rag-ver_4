@@ -33,6 +33,8 @@ class RunContext:
     tokens: Dict[str, Dict[str, int]] = field(default_factory=dict)       # agent_id -> {prompt, completion} (Ollama counts)
     max_calls: int = 99                      # set by Nexus: total model calls this run may make
     deadline: Optional[float] = None         # epoch seconds after which optional model stages are skipped
+    truncated: Dict[str, bool] = field(default_factory=dict)   # agent_id -> the last generation stopped at its token limit
+    budgets: Dict[str, Dict[str, int]] = field(default_factory=dict)   # agent_id -> {max_tokens, num_ctx} actually used
 
     def can_call(self) -> bool:
         """Optional model stages (counter-argument, revision) check this first. The first analysis call is always allowed."""
@@ -90,7 +92,8 @@ def is_cloud_model(model: str) -> bool:
     return bool(re.search(r"(^|[:\-_])cloud$", (model or "").strip().lower()))
 
 
-def _ollama_chat(agent_id: str, system: str, user: str, ctx: RunContext) -> str:
+def _ollama_chat(agent_id: str, system: str, user: str, ctx: RunContext, max_tokens: Optional[int] = None,
+                 num_ctx: Optional[int] = None) -> str:
     g = registry.global_settings()
     a = registry.get_agent(agent_id)
     base, model = registry.resolve_model(agent_id)
@@ -99,7 +102,8 @@ def _ollama_chat(agent_id: str, system: str, user: str, ctx: RunContext) -> str:
         raise PermissionError(f"cloud model '{model}' refused: Ollama cloud features are disabled (local models only)")
     body = {"model": model, "stream": True, "format": "json", "keep_alive": g.keep_alive,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "options": {"temperature": a.temperature, "num_predict": a.max_tokens, "num_ctx": g.num_ctx}}
+            "options": {"temperature": a.temperature, "num_predict": max_tokens or a.max_tokens, "num_ctx": num_ctx or g.num_ctx}}
+    ctx.budgets[agent_id] = {"max_tokens": max_tokens or a.max_tokens, "num_ctx": num_ctx or g.num_ctx}
     if THINKING_FAMILY.search(model):
         body["think"] = False        # reasoning tokens would burn the context and the JSON budget
     # Streamed so the live view sees real generation progress: one model_token event per TOKEN_EVERY tokens received.
@@ -122,13 +126,15 @@ def _ollama_chat(agent_id: str, system: str, user: str, ctx: RunContext) -> str:
     t = ctx.tokens.setdefault(agent_id, {"prompt": 0, "completion": 0})
     t["prompt"] += int(last.get("prompt_eval_count") or 0)
     t["completion"] += int(last.get("eval_count") or n)
+    ctx.truncated[agent_id] = last.get("done_reason") == "length"
     return "".join(parts)
 
 
 ANSWER_TOKEN_EVERY = 6          # pieces per answer_token event: small enough to look live, large enough to keep the log small
 
 
-def stream_text(ctx: RunContext, agent_id: str, system: str, user: str, max_tokens: Optional[int] = None) -> Optional[str]:
+def stream_text(ctx: RunContext, agent_id: str, system: str, user: str, max_tokens: Optional[int] = None,
+                num_ctx: Optional[int] = None) -> Optional[str]:
     """Plain-text generation whose pieces are forwarded AS THE MODEL PRODUCES THEM (one `answer_token` event per few
     pieces, carrying the text and its running offset). Returns the full text, or None on failure/cancel.
     With an injected `ctx.llm_fn` (tests) the function's text is delivered in the same chunked form."""
@@ -137,6 +143,7 @@ def stream_text(ctx: RunContext, agent_id: str, system: str, user: str, max_toke
     base, model = registry.resolve_model(agent_id)
     ctx.models_used[agent_id] = model
     buf, offset, parts, n = [], 0, [], 0
+    ctx.truncated[agent_id] = False
 
     def flush():
         nonlocal buf, offset
@@ -169,7 +176,8 @@ def stream_text(ctx: RunContext, agent_id: str, system: str, user: str, max_toke
                 raise PermissionError(f"cloud model '{model}' refused: local models only")
             body = {"model": model, "stream": True, "keep_alive": g.keep_alive,
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                    "options": {"temperature": a.temperature, "num_predict": max_tokens or a.max_tokens, "num_ctx": g.num_ctx}}
+                    "options": {"temperature": a.temperature, "num_predict": max_tokens or a.max_tokens, "num_ctx": num_ctx or g.num_ctx}}
+            ctx.budgets[agent_id] = {"max_tokens": max_tokens or a.max_tokens, "num_ctx": num_ctx or g.num_ctx}
             if THINKING_FAMILY.search(model):
                 body["think"] = False
             with httpx.stream("POST", base.rstrip("/") + "/api/chat", json=body, timeout=g.timeout_s) as r:
@@ -183,6 +191,7 @@ def stream_text(ctx: RunContext, agent_id: str, system: str, user: str, max_toke
                     if p:
                         piece(p)
                     if j.get("done"):
+                        ctx.truncated[agent_id] = j.get("done_reason") == "length"
                         t = ctx.tokens.setdefault(agent_id, {"prompt": 0, "completion": 0})
                         t["prompt"] += int(j.get("prompt_eval_count") or 0)
                         t["completion"] += int(j.get("eval_count") or n)
@@ -200,8 +209,11 @@ def stream_text(ctx: RunContext, agent_id: str, system: str, user: str, max_toke
 
 
 def call_agent(ctx: RunContext, agent_id: str, user: str, schema: Type[BaseModel],
-               system_override: Optional[str] = None, essential: bool = False) -> Tuple[Optional[BaseModel], Optional[str]]:
-    """Returns (validated model, None) or (None, error). Retries once on invalid JSON/schema with the error fed back."""
+               system_override: Optional[str] = None, essential: bool = False, max_tokens: Optional[int] = None,
+               num_ctx: Optional[int] = None) -> Tuple[Optional[BaseModel], Optional[str]]:
+    """Returns (validated model, None) or (None, error). Retries once on invalid JSON/schema with the error fed back.
+    `max_tokens`/`num_ctx` are the caller's adaptive budgets; when a generation stopped at its token limit the retry gets a
+    larger budget (a cut-off JSON is not a reason to ask for the same thing again)."""
     agent = registry.get_agent(agent_id)
     g = registry.global_settings()
     system = system_override or agent.system_prompt
@@ -216,7 +228,8 @@ def call_agent(ctx: RunContext, agent_id: str, user: str, schema: Type[BaseModel
                  attempt=attempt + 1, **({"error": err} if err else {}))
         try:
             ctx.llm_calls += 1
-            raw = (ctx.llm_fn(agent_id, system, prompt) if ctx.llm_fn else _ollama_chat(agent_id, system, prompt, ctx))
+            raw = (ctx.llm_fn(agent_id, system, prompt) if ctx.llm_fn else
+                   _ollama_chat(agent_id, system, prompt, ctx, max_tokens, num_ctx))
             parsed = schema.model_validate(extract_json(raw))
             ctx.llm_ms += (time.time() - t0) * 1000
             ctx.step(agent_id, "ok", (time.time() - t0) * 1000, attempt=attempt,
@@ -224,6 +237,10 @@ def call_agent(ctx: RunContext, agent_id: str, user: str, schema: Type[BaseModel
             return parsed, None
         except (ValidationError, ValueError) as e:
             err = f"invalid output: {str(e)[:200]}"
+            if ctx.truncated.get(agent_id) and max_tokens:
+                max_tokens = int(max_tokens * 1.5)
+                if num_ctx:
+                    num_ctx = max(num_ctx, min(num_ctx + 1024, 8192))
             prompt = user + f"\n\nYour previous output was rejected ({err}). Return ONLY valid JSON matching the schema."
         except RunCancelled:
             raise

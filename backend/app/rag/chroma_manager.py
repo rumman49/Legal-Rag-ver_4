@@ -86,11 +86,13 @@ class PrefixedEmbeddings(Embeddings):
         self.passage_prefix = passage_prefix
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
-        vecs = self.model.encode([self.passage_prefix + t for t in texts], normalize_embeddings=True)
+        from app.rag.gpu_guard import guarded
+        vecs = guarded(self.model.encode, [self.passage_prefix + t for t in texts], normalize_embeddings=True)
         return vecs.tolist()
 
     def embed_query(self, text: str) -> List[float]:
-        return self.model.encode(self.query_prefix + text, normalize_embeddings=True).tolist()
+        from app.rag.gpu_guard import guarded
+        return guarded(self.model.encode, self.query_prefix + text, normalize_embeddings=True).tolist()
 
 
 def get_embedding_function() -> PrefixedEmbeddings:

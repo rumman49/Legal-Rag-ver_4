@@ -124,17 +124,48 @@ def _attribution_problems(claim: Claim, evidence: List[EvidenceItem]) -> List[st
         ok = any(str(e.meta.get(kind) or "").lower() == num.lower() for e in same_act) or any(
             re.search(rf"\b(?:sections?|articles?|s\.)\s*{re.escape(num)}\b", e.text, re.I) for e in same_act)
         if not ok:
+            # a judgment restating "Article 21 of the Constitution" / "section 406 of the IPC": the judgment's own words must pair the
+            # provision with the SAME Act (its name, a key word of it, or its initials), so IPC 406 still cannot pass as BNS 406
+            words = [w for w in re.findall(r"[a-z]{4,}", needle) if w not in ("code", "india", "indian", "act")]
+            initials = "".join(w[0] for w in needle.split() if w not in ("of", "the"))
+            alts = "|".join(map(re.escape, words + ([initials] if len(initials) >= 3 else [])))
+            ok = any(e.kind == "judgment" and re.search(
+                rf"\b(?:sections?|articles?|s\.)\s*{re.escape(num)}\b[^.]{{0,100}}?\b(?:{alts})\b", e.text, re.I) for e in evidence)
+        if not ok:
             have = ", ".join(sorted({f"{e.title} {e.provision}".strip() for e in evidence}))[:160]
             out.append(f"{kind[:-3]} {num} is attributed to '{r.get('act_needle')}' but the cited evidence is: {have}")
     return sorted(set(out))
 
 
+_PENALTY_ROOTS = ("death", "life", "imprison", "fine", "rigorous", "transportation", "whipping", "forfeit", "confiscat", "compensation")
+
+
+def _penalty_problems(claim_text: str, evidence_text: str) -> List[str]:
+    """Punishment terms are operative facts, like numbers. 'Punishable with death' cannot rest on a text that never says death,
+    however many of the claim's other words the text shares."""
+    c, e = claim_text.lower(), evidence_text.lower()
+    return [f"penalty term '{r}' is not in the cited evidence" for r in _PENALTY_ROOTS if r in c and r not in e]
+
+
+# Outcome-defining words: a claim that says "death" / "life" / "rigorous" / "non-bailable" must find that word in the evidence,
+# however well the rest of the sentence is covered (otherwise "punishable with imprisonment up to three years" would also
+# validate "punishable with death" at 2/3 coverage).
+_OPERATIVE = {"death", "life", "rigor", "simpl", "fine", "capit", "baila", "cogni", "compo", "acqui", "convi", "forfe", "solit"}
+
+
+def _operative_problems(claim: Claim, evidence_text: str) -> List[str]:
+    have = {w[:5] for w in norm(evidence_text) if len(w) >= 4}
+    miss = sorted({w[:5] for w in norm(claim.text) if len(w) >= 4 and w[:5] in _OPERATIVE} - have)
+    return [f"outcome term(s) not in cited evidence: {miss}"] if miss else []
+
+
 def _identifier_problems(claim: Claim, full: str) -> List[str]:
     """Hard checks, independent of wording: numbers, provision numbers and act names must exist in the evidence."""
-    out: List[str] = []
+    out: List[str] = _operative_problems(claim, full)
     missing_nums = numbers(claim.text) - numbers(full)
     if missing_nums:
         out.append(f"numbers not in cited evidence: {sorted(missing_nums)}")
+    out += _penalty_problems(claim.text, full)
     missing_dur = durations(claim.text) - durations(full)
     if missing_dur and not missing_nums:
         out.append(f"duration not stated in cited evidence: {sorted(missing_dur)}")

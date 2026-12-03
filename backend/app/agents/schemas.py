@@ -109,6 +109,7 @@ class GlobalSettings(BaseModel):
     ollama_base_url: str = "http://localhost:11434"
     shared_model: str = "qwen2.5:7b"
     num_ctx: int = 4096      # 6144 stalls a 7B model on an 8 GB GPU shared with the embedder
+    max_num_ctx: int = 4096  # the context window an adaptive call may grow to (raise only if the GPU has room)
     timeout_s: float = 150.0
     retries: int = 1
     max_parallel_research: int = 3

@@ -56,3 +56,7 @@ _bmad-output
 
 # Frontend build tooling (the built bundle in static/agents3d is committed)
 frontend/**/node_modules/
+
+# local server output
+server.out.log
+server.err.log

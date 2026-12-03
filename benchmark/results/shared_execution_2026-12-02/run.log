@@ -9,25 +9,176 @@ retriever ready in 167s; 40 questions
 [baseline 8/40] punishment full        8.6s calls=1
 [baseline 9/40] punishment full       14.9s calls=1
 [baseline 10/40] punishment full       16.4s calls=1
-[baseline 11/40] judgment   incorrect  10.4s calls=0
-[baseline 12/40] judgment   incorrect   6.0s calls=0
-[baseline 13/40] judgment   incorrect   5.9s calls=0
-[baseline 14/40] judgment   incorrect   5.8s calls=0
-[baseline 15/40] judgment   incorrect   5.5s calls=0
-[baseline 16/40] judgment   incorrect   5.3s calls=0
-[baseline 17/40] judgment   incorrect   5.2s calls=0
-[baseline 18/40] judgment   incorrect   5.7s calls=0
-[baseline 19/40] judgment   incorrect   5.6s calls=0
-[baseline 20/40] judgment   incorrect   3.1s calls=0
-[baseline 21/40] lay        incorrect   1.6s calls=0
-[baseline 22/40] lay        incorrect   2.1s calls=0
-[baseline 23/40] lay        incorrect   1.8s calls=0
-[baseline 24/40] lay        incorrect   1.7s calls=0
-[baseline 25/40] lay        incorrect   1.5s calls=0
-[baseline 26/40] lay        incorrect   1.8s calls=0
-[baseline 27/40] lay        incorrect   1.8s calls=0
-[baseline 28/40] lay        incorrect   2.0s calls=0
-[baseline 29/40] lay        incorrect   9.0s calls=0
-[baseline 30/40] lay        incorrect   7.5s calls=0
-[baseline 31/40] refusal    incorrect   1.9s calls=0
+[baseline 11/40] judgment   full      305.1s calls=1
+[baseline 12/40] judgment   full        8.7s calls=1
+[baseline 13/40] judgment   full        7.8s calls=1
+[baseline 14/40] judgment   full        7.9s calls=1
+[baseline 15/40] judgment   full        8.6s calls=1
+[baseline 16/40] judgment   full        8.0s calls=1
+[baseline 17/40] judgment   full        7.9s calls=1
+[baseline 18/40] judgment   full        7.5s calls=1
+[baseline 19/40] judgment   full        7.4s calls=1
+[baseline 20/40] judgment   full        8.7s calls=1
+[baseline 21/40] lay        full       11.5s calls=1
+[baseline 22/40] lay        full       35.9s calls=1
+[baseline 23/40] lay        full       24.7s calls=1
+[baseline 24/40] lay        full       12.7s calls=1
+[baseline 25/40] lay        full       13.1s calls=1
+[baseline 26/40] lay        full       22.2s calls=1
+[baseline 27/40] lay        full       15.3s calls=1
+[baseline 28/40] lay        full       12.9s calls=1
+[baseline 29/40] lay        full       27.2s calls=1
+[baseline 30/40] lay        full       12.1s calls=1
+[baseline 31/40] refusal    incorrect   4.7s calls=0
 [baseline 32/40] refusal    incorrect   0.0s calls=0
+[baseline 33/40] refusal    incorrect  17.6s calls=1
+[baseline 34/40] refusal    incorrect  11.8s calls=1
+[baseline 35/40] refusal    full        6.8s calls=0
+[baseline 36/40] refusal    full       10.0s calls=0
+[baseline 37/40] refusal    incorrect  15.9s calls=1
+[baseline 38/40] refusal    incorrect  15.6s calls=1
+[baseline 39/40] refusal    incorrect  10.9s calls=1
+[baseline 40/40] refusal    full        6.6s calls=0
+[agents 1/40] punishment full       13.9s calls=3
+[agents 2/40] punishment full       15.2s calls=3
+[agents 3/40] punishment full        4.6s calls=1
+[agents 4/40] punishment full        3.9s calls=1
+[agents 5/40] punishment full        5.1s calls=1
+[agents 6/40] punishment full        4.1s calls=1
+[agents 7/40] punishment partial     7.1s calls=1
+[agents 8/40] punishment full        5.1s calls=1
+[agents 9/40] punishment full        4.2s calls=1
+[agents 10/40] punishment full        4.4s calls=1
+[agents 11/40] judgment   full       35.8s calls=3
+[agents 12/40] judgment   full       16.4s calls=2
+[agents 13/40] judgment   full       16.9s calls=2
+[agents 14/40] judgment   full       15.7s calls=2
+[agents 15/40] judgment   full       35.7s calls=5
+[agents 16/40] judgment   full       16.0s calls=2
+[agents 17/40] judgment   full       27.7s calls=4
+[agents 18/40] judgment   full       26.9s calls=3
+[agents 19/40] judgment   full       16.2s calls=2
+[agents 20/40] judgment   full       21.8s calls=3
+[agents 21/40] lay        incorrect  27.1s calls=4
+[agents 22/40] lay        incorrect  16.8s calls=3
+[agents 23/40] lay        full       18.3s calls=3
+[agents 24/40] lay        full       27.9s calls=3
+[agents 25/40] lay        full       24.4s calls=4
+[agents 26/40] lay        full       30.2s calls=3
+[agents 27/40] lay        incorrect  21.5s calls=3
+[agents 28/40] lay        full       25.1s calls=3
+[agents 29/40] lay        incorrect  22.9s calls=3
+[agents 30/40] lay        incorrect  29.9s calls=3
+[agents 31/40] refusal    full        0.0s calls=0
+[agents 32/40] refusal    full        0.0s calls=0
+[agents 33/40] refusal    full        0.0s calls=0
+[agents 34/40] refusal    full        0.0s calls=0
+[agents 35/40] refusal    full        0.0s calls=0
+[agents 36/40] refusal    full       15.7s calls=0
+[agents 37/40] refusal    full        0.0s calls=0
+[agents 38/40] refusal    full        0.0s calls=0
+[agents 39/40] refusal    full       33.4s calls=4
+[agents 40/40] refusal    full        0.0s calls=0
+[agents_fixed 1/40] punishment full       13.4s calls=3
+[agents_fixed 2/40] punishment full       14.4s calls=3
+[agents_fixed 3/40] punishment full       11.3s calls=2
+[agents_fixed 4/40] punishment full        7.8s calls=2
+[agents_fixed 5/40] punishment full        9.4s calls=2
+[agents_fixed 6/40] punishment full        7.3s calls=2
+[agents_fixed 7/40] punishment full        9.7s calls=2
+[agents_fixed 8/40] punishment full        8.4s calls=2
+[agents_fixed 9/40] punishment full        8.6s calls=2
+[agents_fixed 10/40] punishment full        7.9s calls=2
+[agents_fixed 11/40] judgment   full       31.1s calls=4
+[agents_fixed 12/40] judgment   full       19.8s calls=3
+[agents_fixed 13/40] judgment   full       21.8s calls=3
+[agents_fixed 14/40] judgment   full       19.9s calls=3
+[agents_fixed 15/40] judgment   full       27.1s calls=5
+[agents_fixed 16/40] judgment   full       19.7s calls=3
+[agents_fixed 17/40] judgment   incorrect  29.8s calls=4
+[agents_fixed 18/40] judgment   full       31.0s calls=3
+[agents_fixed 19/40] judgment   full       19.1s calls=3
+[agents_fixed 20/40] judgment   full       27.5s calls=4
+[agents_fixed 21/40] lay        incorrect  29.1s calls=4
+[agents_fixed 22/40] lay        incorrect  18.4s calls=3
+[agents_fixed 23/40] lay        full       18.1s calls=3
+[agents_fixed 24/40] lay        full       28.1s calls=4
+[agents_fixed 25/40] lay        full       28.6s calls=5
+[agents_fixed 26/40] lay        full       37.6s calls=3
+[agents_fixed 27/40] lay        full       20.8s calls=3
+[agents_fixed 28/40] lay        full       25.1s calls=3
+[agents_fixed 29/40] lay        full       20.1s calls=3
+[agents_fixed 30/40] lay        incorrect  32.8s calls=5
+[agents_fixed 31/40] refusal    full        0.0s calls=0
+[agents_fixed 32/40] refusal    full        0.0s calls=0
+[agents_fixed 33/40] refusal    full        0.0s calls=0
+[agents_fixed 34/40] refusal    full        0.0s calls=0
+[agents_fixed 35/40] refusal    full        0.0s calls=0
+[agents_fixed 36/40] refusal    full       14.5s calls=0
+[agents_fixed 37/40] refusal    full        0.0s calls=0
+[agents_fixed 38/40] refusal    full        0.0s calls=0
+[agents_fixed 39/40] refusal    full       30.2s calls=4
+[agents_fixed 40/40] refusal    full        0.0s calls=0
+[agents_styled 1/40] punishment full       13.3s calls=3
+[agents_styled 2/40] punishment full       14.2s calls=3
+[agents_styled 3/40] punishment full        5.5s calls=1
+[agents_styled 4/40] punishment full        3.9s calls=1
+[agents_styled 5/40] punishment full        5.3s calls=1
+[agents_styled 6/40] punishment full        4.3s calls=1
+[agents_styled 7/40] punishment partial     4.9s calls=1
+[agents_styled 8/40] punishment full        5.0s calls=1
+[agents_styled 9/40] punishment full        4.7s calls=1
+[agents_styled 10/40] punishment full        4.7s calls=1
+[agents_styled 11/40] judgment   full       26.9s calls=3
+[agents_styled 12/40] judgment   full       14.8s calls=2
+[agents_styled 13/40] judgment   full       16.8s calls=2
+[agents_styled 14/40] judgment   full       15.8s calls=2
+[agents_styled 15/40] judgment   full       32.1s calls=5
+[agents_styled 16/40] judgment   full       21.5s calls=3
+[agents_styled 17/40] judgment   incorrect  23.8s calls=3
+[agents_styled 18/40] judgment   full       42.8s calls=3
+[agents_styled 19/40] judgment   full       14.2s calls=2
+[agents_styled 20/40] judgment   full       22.7s calls=3
+[agents_styled 21/40] lay        incorrect  29.7s calls=4
+[agents_styled 22/40] lay        incorrect  12.6s calls=2
+[agents_styled 23/40] lay        full       18.2s calls=3
+[agents_styled 24/40] lay        full       29.8s calls=4
+[agents_styled 25/40] lay        full       17.6s calls=3
+[agents_styled 26/40] lay        full       40.9s calls=3
+[agents_styled 27/40] lay        full       21.4s calls=3
+[agents_styled 28/40] lay        full       24.9s calls=3
+[agents_styled 29/40] lay        incorrect  27.4s calls=3
+[agents_styled 30/40] lay        incorrect  35.7s calls=4
+[agents_styled 31/40] refusal    full        0.0s calls=0
+[agents_styled 32/40] refusal    full        0.0s calls=0
+[agents_styled 33/40] refusal    full        0.0s calls=0
+[agents_styled 34/40] refusal    full        0.0s calls=0
+[agents_styled 35/40] refusal    full        0.0s calls=0
+[agents_styled 36/40] refusal    full       15.2s calls=0
+[agents_styled 37/40] refusal    full        0.0s calls=0
+[agents_styled 38/40] refusal    full        0.0s calls=0
+[agents_styled 39/40] refusal    full       34.1s calls=4
+[agents_styled 40/40] refusal    full        0.0s calls=0
+
+model=qwen2.5:3b mode=shared assign=- n=40 gpu_peak_mib=7798
+baseline  FULL 33/40 = 82.5%  partial 0  incorrect 7  cite 100.0%  false-decline 0.0%  refusal 30.0%  held 0 (content-correct 0; NOT counted; would be 82.5% if approved)  support None  lat 21.0s (p95 27.2)  calls 0.88  tokens None  recall None  agent-error runs 0  invalid-json 0  scribe-text None
+    judgment   full 10/10 partial 0 incorrect 0
+    lay        full 10/10 partial 0 incorrect 0
+    punishment full 10/10 partial 0 incorrect 0
+    refusal    full 3/10 partial 0 incorrect 7
+agents    FULL 34/40 = 85.0%  partial 1  incorrect 5  cite 96.2%  false-decline 13.3%  refusal 100.0%  held 4 (content-correct 4; NOT counted; would be 95.0% if approved)  support 70.4  lat 14.7s (p95 33.4)  calls 1.95  tokens 3636.0  recall 100.0  agent-error runs 4  invalid-json 4  scribe-text None
+    judgment   full 10/10 partial 0 incorrect 0
+    lay        full 5/10 partial 0 incorrect 5
+    punishment full 9/10 partial 1 incorrect 0
+    refusal    full 10/10 partial 0 incorrect 0
+agents_fixed FULL 36/40 = 90.0%  partial 0  incorrect 4  cite 96.3%  false-decline 10.0%  refusal 100.0%  held 2 (content-correct 2; NOT counted; would be 95.0% if approved)  support 73.1  lat 16.2s (p95 31.1)  calls 2.42  tokens 3957.0  recall 100.0  agent-error runs 6  invalid-json 7  scribe-text 13.3
+    judgment   full 9/10 partial 0 incorrect 1
+    lay        full 7/10 partial 0 incorrect 3
+    punishment full 10/10 partial 0 incorrect 0
+    refusal    full 10/10 partial 0 incorrect 0
+agents_styled FULL 34/40 = 85.0%  partial 1  incorrect 5  cite 92.6%  false-decline 10.0%  refusal 100.0%  held 2 (content-correct 2; NOT counted; would be 90.0% if approved)  support 72.9  lat 15.1s (p95 35.7)  calls 1.95  tokens 3773.0  recall 100.0  agent-error runs 3  invalid-json 4  scribe-text 0.0
+    judgment   full 9/10 partial 0 incorrect 1
+    lay        full 6/10 partial 0 incorrect 4
+    punishment full 9/10 partial 1 incorrect 0
+    refusal    full 10/10 partial 0 incorrect 0
+-> C:\Projects\Legal-Rag-ver_4\benchmark\results\answer_bench_shared_exec.json

@@ -226,7 +226,7 @@ class FinalValidationTests(unittest.TestCase):
         self.assertNotIn("E7", out)
         self.assertNotIn("E9", out)
         self.assertIn("[E1]", out)
-        self.assertEqual(len(viol), 2)
+        self.assertEqual(len(viol), 3)       # two bad tags + one statement left without any citation
 
     def test_pipeline_answer_has_only_verified_citations(self):
         r = run_multi_agent("What is the punishment for theft under section 303 BNS?", retriever=Retr([statute()]), llm_fn=script())
@@ -238,3 +238,83 @@ class FinalValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GpuGuardTests(unittest.TestCase):
+    """The ablation lost 76 retrievals to CUDA out-of-memory raised by parallel research threads."""
+
+    def test_transient_oom_is_retried_once_and_succeeds(self):
+        from app.rag.gpu_guard import STATS, guarded
+        n = {"c": 0}
+
+        def fn():
+            n["c"] += 1
+            if n["c"] == 1:
+                raise RuntimeError("CUDA error: out of memory")
+            return "ok"
+        before = STATS["oom_retries"]
+        self.assertEqual(guarded(fn), "ok")
+        self.assertEqual((n["c"], STATS["oom_retries"] - before), (2, 1))
+
+    def test_persistent_oom_is_raised_not_swallowed(self):
+        from app.rag.gpu_guard import guarded
+
+        def fn():
+            raise RuntimeError("cudaErrorMemoryAllocation")
+        with self.assertRaises(RuntimeError):
+            guarded(fn)
+
+    def test_other_errors_are_not_retried(self):
+        from app.rag.gpu_guard import guarded
+        n = {"c": 0}
+
+        def fn():
+            n["c"] += 1
+            raise ValueError("bad input")
+        with self.assertRaises(ValueError):
+            guarded(fn)
+        self.assertEqual(n["c"], 1)
+
+    def test_gpu_calls_never_overlap_across_threads(self):
+        import threading
+        import time
+        from app.rag.gpu_guard import guarded
+        active, peak = {"n": 0}, {"n": 0}
+
+        def fn():
+            active["n"] += 1
+            peak["n"] = max(peak["n"], active["n"])
+            time.sleep(0.05)
+            active["n"] -= 1
+        ts = [threading.Thread(target=lambda: guarded(fn)) for _ in range(6)]
+        [t.start() for t in ts]
+        [t.join() for t in ts]
+        self.assertEqual(peak["n"], 1)
+
+
+class PenaltyAndJudgmentActTests(unittest.TestCase):
+    def test_penalty_term_missing_from_the_evidence_is_a_hard_rejection(self):
+        v = check_claim(Claim(text="Theft is punishable with death", evidence_ids=["E1"]), store(statute()).by_id())
+        self.assertEqual(v.status, "rejected")
+        self.assertTrue(any("penalty term 'death'" in r for r in v.reasons), v.reasons)
+
+    def test_penalty_term_present_in_the_evidence_is_fine(self):
+        v = check_claim(Claim(text="Theft is punishable with imprisonment or fine", evidence_ids=["E1"]), store(statute()).by_id())
+        self.assertTrue(v.supported, v.reasons)
+
+    def judg(self, text):
+        s = EvidenceStore()
+        s.add_documents([judgment("A v. B", text)], "case_law_research")
+        return s.by_id()
+
+    def test_judgment_restating_the_same_act_is_accepted(self):
+        ev = self.judg("The accused was charged under section 406 of the Indian Penal Code for criminal breach of trust.")
+        c = Claim(text="The accused was charged under section 406 of the Indian Penal Code for criminal breach of trust", evidence_ids=["E1"])
+        self.assertTrue(check_claim(c, ev).supported)
+
+    def test_judgment_citing_the_ipc_cannot_support_a_bns_section(self):
+        ev = self.judg("The accused was charged under section 406 of the Indian Penal Code for criminal breach of trust.")
+        c = Claim(text="The accused was charged under section 406 of the Bharatiya Nyaya Sanhita for criminal breach of trust", evidence_ids=["E1"])
+        v = check_claim(c, ev)
+        self.assertFalse(v.supported)
+        self.assertTrue(any("attributed" in r or "not in cited" in r for r in v.reasons), v.reasons)
